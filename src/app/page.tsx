@@ -1,21 +1,14 @@
 import Image from "next/image";
-import {
-  FaYoutube,
-  FaInstagram,
-  FaTiktok,
-  FaLinkedin,
-  FaXTwitter,
-} from "react-icons/fa6";
 import Navbar from "@/components/Navbar";
 import { VerticalGuides } from "@/components/Section";
 import WhatWeClip from "@/components/WhatWeClip";
 import WhatWeDo from "@/components/WhatWeDo";
+import MultiFormatShowcase from "@/components/MultiFormatShowcase";
 import HowItWorks from "@/components/HowItWorks";
 
 import WeeklyRadar from "@/components/WeeklyRadar";
 import Results from "@/components/Results";
 import CaseStudies from "@/components/CaseStudies";
-import Comparison from "@/components/Comparison";
 import FAQSection from "./FAQSection";
 import ClosingCta from "@/components/ClosingCta";
 import Footer from "./Footer";
@@ -23,24 +16,11 @@ import {
   BEYOND_SEARCH_URL,
   BOOKING_URL,
   CONTACT_EMAIL,
-  PLATFORMS,
   PLATFORMS_LIST_TEXT,
   SITE_NAME,
   SITE_URL,
-  type Platform,
 } from "@/config/site";
 import { FAQS } from "@/content/faq";
-
-const PLATFORM_ICON_MAP: Record<
-  Platform,
-  React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>
-> = {
-  "YouTube Shorts": FaYoutube,
-  "Instagram Reels": FaInstagram,
-  TikTok: FaTiktok,
-  LinkedIn: FaLinkedin,
-  X: FaXTwitter,
-};
 
 function HeroChevron() {
   return (
@@ -133,10 +113,10 @@ export default function Home() {
 
           <VerticalGuides theme="dark" />
 
-          <div className="relative z-20 flex h-full w-full flex-col justify-between">
+          <div className="relative z-20 flex h-full w-full flex-col">
             <div className="h-24 shrink-0" />
 
-            <div className="flex flex-1 items-center">
+            <div className="flex flex-1 items-center pb-12">
               <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-14">
                 <div className="hero-fade-in max-w-[720px] text-left">
                   <h1 className="-ml-[0.04em] text-[44px] sm:text-[52px] lg:text-[60px] font-normal tracking-[-0.03em] leading-[1.05] text-white">
@@ -171,39 +151,16 @@ export default function Home() {
                 </div>
               </div>
             </div>
-
-            <div className="w-full pb-8 md:pb-12 pt-2">
-              <div className="mx-auto flex w-full max-w-[1240px] flex-col items-center px-6 sm:px-10 lg:px-14">
-                <p className="text-[14px] font-normal tracking-normal text-white/60">
-                  Distributed on
-                </p>
-                <ul className="mt-4 flex items-center gap-6 sm:gap-8">
-                  {PLATFORMS.map((platform) => {
-                    const Icon = PLATFORM_ICON_MAP[platform];
-                    return (
-                      <li key={platform}>
-                        <span
-                          aria-label={platform}
-                          className="inline-flex h-6 w-6 items-center justify-center text-white/[0.72] transition-colors duration-150 ease-out hover:text-white"
-                        >
-                          <Icon size={20} aria-hidden />
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
           </div>
         </section>
 
         <WhatWeClip />
         <WeeklyRadar />
         <WhatWeDo />
+        <MultiFormatShowcase />
         <CaseStudies />
         <HowItWorks />
         <Results />
-        <Comparison />
         <FAQSection />
         <ClosingCta />
       </main>

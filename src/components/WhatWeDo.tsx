@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { FaXTwitter, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { BOOKING_URL, BEYOND_SEARCH_URL } from "@/config/site";
+import { CASE_STUDIES } from "@/content/case-studies";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
@@ -42,27 +44,30 @@ function EyeFilledIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
-function TrendingUpIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function ScissorsIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg
-      width="14"
-      height="14"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-      <polyline points="16 7 22 7 22 13" />
+      <circle cx="6" cy="6" r="3" />
+      <path d="M8.12 8.12 12 12" />
+      <path d="M20 4 8.12 15.88" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M14.8 14.8 20 20" />
     </svg>
   );
 }
 
-function LayersIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function ClapperboardIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
     <svg
       width="14"
@@ -70,20 +75,21 @@ function LayersIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+      <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+      <path d="m6.2 5.3 3.1 3.9" />
+      <path d="m12.4 3.4 3.1 4" />
+      <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
     </svg>
   );
 }
 
-function FilmIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function ClockIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
     <svg
       width="14"
@@ -91,20 +97,63 @@ function FilmIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <rect width="18" height="18" x="3" y="3" rx="2" />
-      <path d="M7 3v18" />
-      <path d="M3 7.5h4" />
-      <path d="M3 12h18" />
-      <path d="M3 16.5h4" />
-      <path d="M17 3v18" />
-      <path d="M17 7.5h4" />
-      <path d="M17 16.5h4" />
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
+function Share2Icon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+      <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+    </svg>
+  );
+}
+
+function MonitorSmartphoneIcon({
+  className = "h-3.5 w-3.5",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
+      <path d="M10 19v-3.96 3.15" />
+      <path d="M7 19h5" />
+      <rect width="6" height="10" x="16" y="12" rx="2" />
     </svg>
   );
 }
@@ -196,23 +245,38 @@ interface LaunchSlide {
   bookmarks: string;
 }
 
-const LAUNCH_SLIDES: LaunchSlide[] = [
+const VIRAL_CASE_CONFIG: Array<{
+  id: string;
+  localPoster?: string;
+  localVideo?: string;
+  views: string;
+  replies: string;
+  reposts: string;
+  likes: string;
+  bookmarks: string;
+}> = [
   {
     id: "gpt-6-astra",
-    label: "GPT-6 Astra launch clip preview",
-    image: "/case-studies/gpt-6-astra-thumb.jpg",
-    video: "/case-studies/gpt-6-astra-clip.mp4",
-    views: "13M",
-    replies: "2.1K",
-    reposts: "8.4K",
-    likes: "96K",
-    bookmarks: "14K",
+    localPoster: "/case-studies/gpt-6-astra-thumb.jpg",
+    localVideo: "/case-studies/gpt-6-astra-clip.mp4",
+    views: "140M",
+    replies: "8.2K",
+    reposts: "24K",
+    likes: "312K",
+    bookmarks: "48K",
+  },
+  {
+    id: "subvocal",
+    views: "12.2M",
+    replies: "2.4K",
+    reposts: "2.8K",
+    likes: "26.1K",
+    bookmarks: "12.5K",
   },
   {
     id: "manus",
-    label: "Manus launch clip preview",
-    image: "/case-studies/manus-poster.jpg",
-    video: "/case-studies/manus.mp4",
+    localPoster: "/case-studies/manus-poster.jpg",
+    localVideo: "/case-studies/manus.mp4",
     views: "5.7M",
     replies: "1.4K",
     reposts: "6.2K",
@@ -221,27 +285,30 @@ const LAUNCH_SLIDES: LaunchSlide[] = [
   },
   {
     id: "rabbit-r1",
-    label: "Rabbit R1 launch clip preview",
-    image: "/case-studies/rabbit-r1-poster.jpg",
-    video: "/case-studies/rabbit-r1.mp4",
-    views: "8.2M",
+    localPoster: "/case-studies/rabbit-r1-poster.jpg",
+    localVideo: "/case-studies/rabbit-r1.mp4",
+    views: "5.4M",
     replies: "1.9K",
     reposts: "5.1K",
     likes: "62K",
     bookmarks: "9.4K",
   },
-  {
-    id: "devin",
-    label: "Devin launch clip preview",
-    image: "/case-studies/devin-poster.jpg",
-    video: "/case-studies/devin.mp4",
-    views: "11.4M",
-    replies: "2.8K",
-    reposts: "9.3K",
-    likes: "84K",
-    bookmarks: "18K",
-  },
 ];
+
+const LAUNCH_SLIDES: LaunchSlide[] = VIRAL_CASE_CONFIG.map((cfg) => {
+  const cs = CASE_STUDIES.find((entry) => entry.id === cfg.id);
+  return {
+    id: cfg.id,
+    label: cs ? `${cs.company} launch clip preview` : `${cfg.id} launch clip`,
+    image: cfg.localPoster ?? cs?.mediaUrl ?? "/case-studies/gpt-6-astra-thumb.jpg",
+    video: cfg.localVideo ?? cs?.videoUrl ?? "/case-studies/gpt-6-astra-clip.mp4",
+    views: cfg.views,
+    replies: cfg.replies,
+    reposts: cfg.reposts,
+    likes: cfg.likes,
+    bookmarks: cfg.bookmarks,
+  };
+});
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -255,6 +322,27 @@ function usePrefersReducedMotion() {
   }, []);
 
   return reduced;
+}
+
+function FlipNumber({
+  value,
+  className = "",
+}: {
+  value: string;
+  className?: string;
+}) {
+  return (
+    <span className={`inline-flex overflow-hidden tabular-nums ${className}`}>
+      {value.split("").map((ch, i) => (
+        <span
+          key={`${i}-${ch}`}
+          className="clipvault-flip-digit inline-block whitespace-pre motion-reduce:animate-none"
+        >
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 function MetricBar() {
@@ -463,14 +551,14 @@ function LaunchPreview() {
             className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] bg-black/30 backdrop-blur-[24px] [mask-image:linear-gradient(to_bottom,transparent_48%,black_80%)]"
           />
 
-          {/* Top-left Frosted Views Pill with Keyed Roll */}
+          {/* Top-left Frosted Views Pill (clean eye + count only) */}
           <div className="pointer-events-none absolute left-4 top-4 z-30 flex h-[30px] items-center gap-1.5 overflow-hidden rounded-full bg-white/85 px-3 text-[14px] font-semibold leading-none text-black shadow-[0_0_16px_rgba(0,0,0,0.3)] backdrop-blur-xs tabular-nums">
             <EyeFilledIcon className="h-[15px] w-[15px] shrink-0 text-black" />
             <span
               key={`views-${currentSlide.id}`}
               className="clipvault-stat-tick inline-block"
             >
-              Benchmark · {currentSlide.views}
+              {currentSlide.views}
             </span>
           </div>
 
@@ -558,9 +646,6 @@ function LaunchPreview() {
             );
           })}
         </div>
-        <p className="relative z-10 -mt-3 text-[11px] font-normal text-white/40">
-          Launch formats we study &amp; model
-        </p>
 
         {/* Peeking Skeleton Cards Inside Bottom of Phone */}
         <div
@@ -575,18 +660,12 @@ function LaunchPreview() {
   );
 }
 
-const ONGOING_METRICS = [
-  { label: "Monthly output", value: "60+ clips", Icon: FilmIcon },
-  { label: "Turnaround", value: "48 hours", Icon: TrendingUpIcon },
-  { label: "Active channels", value: "X · IG · YT", Icon: LayersIcon },
-  { label: "Formats", value: "9:16 & 16:9", Icon: FilmIcon },
-];
-
 function OngoingVisual() {
   const ref = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [autoPct, setAutoPct] = useState(84);
-  const [manualPct, setManualPct] = useState<number | null>(null);
+  const [capacity, setCapacity] = useState(75);
+  const [isDragging, setIsDragging] = useState(false);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -600,33 +679,52 @@ function OngoingVisual() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (reduced || !inView || manualPct !== null) return;
-    let frameId = 0;
-    const start = performance.now();
-    const cycleMs = 7200;
-    const easeInOut = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const updateCapacityFromClientX = (clientX: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const rect = track.getBoundingClientRect();
+    const rawPct = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.round(Math.max(25, Math.min(100, rawPct)));
+    setCapacity(clamped);
+  };
 
-    const tick = (now: number) => {
-      const m = (now - start) % cycleMs;
-      let r = 1;
-      if (m < 2600) r = easeInOut(m / 2600);
-      else if (m < 4800) r = 1;
-      else if (m < 6400) r = 1 - easeInOut((m - 4800) / 1600);
-      else r = 0;
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    updateCapacityFromClientX(e.clientX);
+  };
 
-      setAutoPct(32 + (84 - 32) * r);
-      frameId = requestAnimationFrame(tick);
-    };
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    updateCapacityFromClientX(e.clientX);
+  };
 
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [inView, reduced, manualPct]);
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setIsDragging(false);
+  };
 
-  const pct = reduced ? 84 : (manualPct ?? autoPct);
-  const displayPct = Math.round(pct);
-  const weeklyClips = Math.round(5 + ((pct - 32) / (84 - 32)) * (13 - 5));
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setCapacity((c) => Math.min(100, c + 5));
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      setCapacity((c) => Math.max(25, c - 5));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setCapacity(25);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setCapacity(100);
+    }
+  };
+
+  const monthlyClips = Math.round((capacity / 100) * 120);
+  const weeklyClips = Math.round(monthlyClips / 4);
 
   const staggerStyle = (step: number) => ({
     opacity: reduced || inView ? 1 : 0,
@@ -642,24 +740,23 @@ function OngoingVisual() {
       style={{
         opacity: reduced || inView ? 1 : 0,
         transform:
-          reduced || inView
-            ? undefined
-            : "translateY(8px) scale(0.97)",
+          reduced || inView ? undefined : "translateY(8px) scale(0.97)",
         transition: reduced
           ? "none"
-          : "opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease",
+          : "opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className="mx-auto mt-4 w-full max-w-[350px] overflow-hidden rounded-2xl border border-white/[0.15] bg-[rgba(26,26,26,0.75)] shadow-[0_24px_50px_rgba(0,0,0,0.45)] backdrop-blur-[7px] hover:border-white/25 sm:mt-0 sm:absolute sm:left-1/2 sm:top-[calc(50%-62px)] sm:z-10 sm:-translate-x-1/2 sm:-translate-y-1/2"
+      className="relative mx-auto mt-4 w-full max-w-[335px] divide-y divide-white/[0.08] overflow-hidden rounded-[20px] bg-gradient-to-b from-[#1C1F26]/85 via-[#111318]/82 to-[#0A0B0E]/90 shadow-[0_28px_64px_-12px_rgba(0,0,0,0.8),0_6px_20px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/[0.14] backdrop-blur-2xl sm:mt-0 sm:absolute sm:left-1/2 sm:top-[calc(50%-62px)] sm:z-10 sm:-translate-x-1/2 sm:-translate-y-1/2"
     >
+      {/* Top-edge specular sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+      />
+
+      {/* Header with monochrome Clip Vault mark */}
       <div className="flex items-center gap-3.5 p-4" style={staggerStyle(0)}>
-        <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-white/15">
-          <Image
-            src="/case-studies/avatars/scott-wu.png"
-            alt="Founder avatar"
-            width={36}
-            height={36}
-            className="h-full w-full object-cover"
-          />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-white/15 to-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] ring-1 ring-white/15">
+          <ScissorsIcon className="h-4 w-4 text-white" />
         </div>
         <div className="flex min-w-0 flex-col gap-0.5 leading-normal">
           <p className="truncate text-[14px] font-medium text-white">
@@ -671,70 +768,124 @@ function OngoingVisual() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 border-t border-white/[0.15]">
-        {ONGOING_METRICS.map((m, i) => {
-          const CellIcon = m.Icon;
-          return (
-            <div
-              key={m.label}
-              style={staggerStyle(i + 1)}
-              className={`group/cell flex min-w-0 flex-col items-start gap-1.5 p-4 transition-colors duration-150 hover:bg-white/[0.04] ${
-                i < 2 ? "border-b border-white/[0.15]" : ""
-              } ${i % 2 === 0 ? "border-r border-white/[0.15]" : ""}`}
-            >
-              <div className="flex w-full items-center justify-between gap-2">
-                <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
-                  {m.label}
-                </p>
-                <CellIcon className="h-[14px] w-[14px] shrink-0 text-white/60 transition-colors duration-150 group-hover/cell:text-white/95" />
-              </div>
-              <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
-                {m.value}
-              </p>
-            </div>
-          );
-        })}
+      {/* 2x2 Metric Grid with unique icons & platform badges */}
+      <div className="grid grid-cols-2">
+        <div
+          style={staggerStyle(1)}
+          className="group/cell flex min-w-0 flex-col items-start gap-1.5 border-b border-r border-white/[0.08] p-4 transition-colors duration-150 hover:bg-white/[0.04]"
+        >
+          <div className="flex w-full items-center justify-between gap-2">
+            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
+              Monthly output
+            </p>
+            <ClapperboardIcon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
+          </div>
+          <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
+            <FlipNumber value={`${monthlyClips}`} /> clips
+          </p>
+        </div>
+
+        <div
+          style={staggerStyle(2)}
+          className="group/cell flex min-w-0 flex-col items-start gap-1.5 border-b border-white/[0.08] p-4 transition-colors duration-150 hover:bg-white/[0.04]"
+        >
+          <div className="flex w-full items-center justify-between gap-2">
+            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
+              Turnaround
+            </p>
+            <ClockIcon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
+          </div>
+          <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
+            48 hours
+          </p>
+        </div>
+
+        <div
+          style={staggerStyle(3)}
+          className="group/cell flex min-w-0 flex-col items-start gap-1.5 border-r border-white/[0.08] p-4 transition-colors duration-150 hover:bg-white/[0.04]"
+        >
+          <div className="flex w-full items-center justify-between gap-2">
+            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
+              Active channels
+            </p>
+            <Share2Icon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
+          </div>
+          <div className="flex items-center gap-1.5 pt-0.5 text-white/90">
+            <FaXTwitter size={13} aria-label="X" />
+            <span className="text-[11px] text-white/35" aria-hidden="true">
+              ·
+            </span>
+            <FaInstagram size={13} aria-label="Instagram" />
+            <span className="text-[11px] text-white/35" aria-hidden="true">
+              ·
+            </span>
+            <FaYoutube size={14} aria-label="YouTube" />
+          </div>
+        </div>
+
+        <div
+          style={staggerStyle(4)}
+          className="group/cell flex min-w-0 flex-col items-start gap-1.5 p-4 transition-colors duration-150 hover:bg-white/[0.04]"
+        >
+          <div className="flex w-full items-center justify-between gap-2">
+            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
+              Formats
+            </p>
+            <MonitorSmartphoneIcon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
+          </div>
+          <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
+            9:16 &amp; 16:9
+          </p>
+        </div>
       </div>
 
-      <div className="flex flex-col gap-[11px] border-t border-white/[0.15] p-5 sm:p-6">
+      {/* Pointer-Draggable Weekly Ship Queue Slider */}
+      <div className="flex flex-col gap-[11px] p-5 sm:p-6">
         <div
           className="flex items-center justify-between whitespace-nowrap text-xs leading-none text-white"
           style={staggerStyle(5)}
         >
           <span className="font-medium">Weekly ship queue</span>
-          <span className="font-medium tabular-nums">{displayPct}%</span>
+          <FlipNumber value={`${capacity}%`} className="font-medium" />
         </div>
+
         <div
+          ref={trackRef}
+          role="slider"
+          tabIndex={0}
+          aria-label="Weekly ship queue capacity"
+          aria-valuemin={25}
+          aria-valuemax={100}
+          aria-valuenow={capacity}
+          aria-valuetext={`${capacity}% — ${weeklyClips} clips per week`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onKeyDown={handleKeyDown}
           style={staggerStyle(6)}
-          className="group/slider relative h-2 w-full rounded-[32px] bg-white/10 transition-shadow has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/80 has-[:focus-visible]:ring-offset-4 has-[:focus-visible]:ring-offset-[#1a1a1a]"
+          className="relative flex h-6 w-full touch-none select-none cursor-grab items-center outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#111318] rounded-full"
         >
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 rounded-[64px] bg-white/30"
-            style={{ width: `${pct.toFixed(2)}%` }}
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 h-2 w-4 -translate-x-1/2 -translate-y-1/2 rounded-[64px] bg-white shadow-[0_0_0_3px_rgba(255,255,255,0.3)]"
-            style={{ left: `${pct.toFixed(2)}%` }}
-          />
-          <input
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={displayPct}
-            aria-label="Weekly ship queue"
-            aria-valuetext={`${displayPct}% — ${weeklyClips} / 15 clips this week`}
-            onChange={(e) => setManualPct(Number(e.target.value))}
-            onBlur={() => setManualPct(null)}
-            className="absolute inset-x-0 -inset-y-3 z-10 h-8 w-full cursor-pointer opacity-0"
-          />
+          <div className="pointer-events-none relative h-2 w-full rounded-[32px] bg-white/10">
+            <div
+              className="absolute inset-y-0 left-0 rounded-[64px] bg-white/30"
+              style={{ width: `${capacity}%` }}
+            />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-1/2 h-2 w-4 -translate-x-1/2 -translate-y-1/2 rounded-[64px] bg-white shadow-[0_0_0_3px_rgba(255,255,255,0.3)] transition-transform duration-150 ${
+                isDragging ? "scale-110" : "scale-100"
+              }`}
+              style={{ left: `${capacity}%` }}
+            />
+          </div>
         </div>
+
         <p
-          className="whitespace-nowrap text-xs font-medium leading-none text-white tabular-nums"
+          className="whitespace-nowrap text-xs font-medium leading-none text-white/85 tabular-nums"
           style={staggerStyle(7)}
         >
-          {weeklyClips} / 15 clips this week
+          <FlipNumber value={`${weeklyClips}`} /> clips / week
         </p>
       </div>
     </div>
@@ -780,7 +931,7 @@ export default function WhatWeDo() {
         </Reveal>
 
         <div className="flex flex-col gap-2.5">
-          {/* Card 1: Launch Week Virality */}
+          {/* Card 1: Launch Week Sprints */}
           <Reveal delay={40}>
             <article className="group relative overflow-hidden rounded-[16px] bg-[#06101a] text-white ring-1 ring-inset ring-white/[0.08] transition-[box-shadow] duration-300 hover:ring-white/[0.16] lg:h-[560px]">
               <div
@@ -810,9 +961,8 @@ export default function WhatWeDo() {
                       Launch Week Sprints
                     </h3>
                     <p className="text-[15px] font-normal leading-[1.5] text-white/70">
-                      You ship the product. We take your demo, keynote, or
-                      funding drop and turn it into a week of native clips
-                      built for X, Reels, Shorts &amp; LinkedIn.
+                      We turn your product drop, demo, or keynote into a full
+                      week of native clips for X, Reels, Shorts &amp; LinkedIn.
                     </p>
                     <MetricBar />
                     <a
@@ -834,7 +984,7 @@ export default function WhatWeDo() {
 
           {/* Bottom 2-Column Square Bento Cards */}
           <div className="grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-2">
-            {/* Card 2: Ongoing Clipping */}
+            {/* Card 2: Clipping */}
             <Reveal delay={60} className="h-full">
               <article className="group relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-[16px] bg-black p-6 text-white ring-1 ring-inset ring-white/[0.08] transition-[box-shadow] duration-300 hover:ring-white/[0.16] sm:aspect-square sm:min-h-0 sm:p-8">
                 <div
@@ -861,13 +1011,12 @@ export default function WhatWeDo() {
 
                 <div className="relative z-20 mt-auto flex flex-col gap-3 pt-6">
                   <h3 className="text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] leading-normal text-white">
-                    Ongoing Clipping
+                    Clipping
                   </h3>
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <p className="max-w-[330px] text-[14px] sm:text-[15px] font-normal leading-[1.5] text-white/80">
-                      Send us your raw demos, podcasts, or founder calls. We
-                      pull the sharpest moments and ship them daily across X,
-                      Reels &amp; Shorts.
+                      Drop your raw demos, podcasts, or founder calls. We cut
+                      the sharpest moments and ship daily.
                     </p>
                     <a
                       href={BOOKING_URL}

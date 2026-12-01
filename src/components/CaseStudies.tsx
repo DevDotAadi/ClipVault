@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Section, SegmentedLine } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { CASE_STUDIES, type CaseStudy } from "@/content/case-studies";
@@ -159,118 +159,41 @@ function CaseStudyVideo({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const playPromiseRef = useRef<Promise<void> | null>(null);
-  const isHoveringRef = useRef(false);
-  const isLockedRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [hasPaintedFrame, setHasPaintedFrame] = useState(false);
-  const [shouldPreload, setShouldPreload] = useState(false);
-
-  const setLocked = (value: boolean) => {
-    isLockedRef.current = value;
-    setIsLocked(value);
-  };
-
-  // Pre-buffer when within 300px of viewport so hover playback is instant
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldPreload(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const markFramePainted = (video: HTMLVideoElement) => {
-    if (video.readyState >= 2 && (video.currentTime > 0 || !video.paused)) {
-      setHasPaintedFrame(true);
-    }
-  };
-
-  const safePlay = (video: HTMLVideoElement) => {
-    try {
-      const p = video.play();
-      if (p && typeof p.then === "function") {
-        playPromiseRef.current = p;
-        p.catch(() => {})
-          .finally(() => {
-            if (playPromiseRef.current === p) playPromiseRef.current = null;
-            // Guard against play resolving after hover-off/unlock.
-            if (!isHoveringRef.current && !isLockedRef.current && !video.paused) {
-              video.pause();
-            }
-          });
-      }
-    } catch {
-      // Ignore play interruptions (AbortError etc.)
-    }
-  };
-
-  const safePause = (video: HTMLVideoElement) => {
-    const p = playPromiseRef.current;
-    if (p && typeof p.then === "function") {
-      p.catch(() => {}).finally(() => {
-        if (playPromiseRef.current === p) {
-          video.pause();
-          playPromiseRef.current = null;
-        } else {
-          video.pause();
-        }
-      });
-      return;
-    }
-    video.pause();
-  };
 
   const handleMouseEnter = () => {
-    isHoveringRef.current = true;
-    const video = videoRef.current;
-    if (!video || isLockedRef.current) return;
-    const p = video.play();
-    if (p && typeof p.then === "function") {
-      p.catch(() => {}).finally(() => {
-        if (!isHoveringRef.current && !isLockedRef.current && !video.paused) {
-          video.pause();
-        }
-      });
+    if (!isLocked) {
+      videoRef.current?.play().catch(() => {});
     }
   };
 
   const handleMouseLeave = () => {
-    isHoveringRef.current = false;
-    const video = videoRef.current;
-    if (!video || isLockedRef.current) return;
-    video.pause();
+    if (!isLocked) {
+      videoRef.current?.pause();
+    }
   };
 
   const handleVideoClick = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (!isLockedRef.current) {
+    if (!isLocked) {
       video.muted = false;
       setIsMuted(false);
-      setLocked(true);
+      setIsLocked(true);
       if (video.paused) {
-        safePlay(video);
+        video.play().catch(() => {});
       }
     } else {
       if (video.paused) {
-        safePlay(video);
+        video.play().catch(() => {});
       } else {
-        safePause(video);
-        setLocked(false);
+        video.pause();
+        setIsLocked(false);
       }
     }
   };
@@ -281,11 +204,11 @@ function CaseStudyVideo({
     if (!video) return;
 
     if (video.paused) {
-      setLocked(true);
-      safePlay(video);
+      setIsLocked(true);
+      video.play().catch(() => {});
     } else {
-      safePause(video);
-      setLocked(false);
+      video.pause();
+      setIsLocked(false);
     }
   };
 
@@ -304,7 +227,6 @@ function CaseStudyVideo({
     const next = Number(e.currentTarget.value);
     video.currentTime = (next / 100) * video.duration;
     setProgress(next);
-    markFramePainted(video);
   };
 
   const toggleFullscreen = (e: React.MouseEvent) => {
@@ -328,48 +250,30 @@ function CaseStudyVideo({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={handleVideoClick}
-      className="group relative isolate block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[16px] bg-[#0B0B0C] shadow-[0_4px_16px_rgba(0,0,0,0.07)] transform-gpu [mask-image:radial-gradient(white,black)]"
+      style={{ WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}
+      className="group relative isolate block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[16px] bg-transparent shadow-[0_4px_16px_rgba(0,0,0,0.07)]"
     >
       <video
         ref={videoRef}
         src={src}
+        poster={poster}
         muted={isMuted}
         loop
         playsInline
-        preload={shouldPreload ? "auto" : "metadata"}
+        preload="auto"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onPlaying={(e) => markFramePainted(e.currentTarget)}
-        onLoadedData={(e) => {
-          const v = e.currentTarget as HTMLVideoElement & {
-            requestVideoFrameCallback?: (cb: () => void) => number;
-          };
-          if (typeof v.requestVideoFrameCallback === "function") {
-            v.requestVideoFrameCallback(() => markFramePainted(v));
-          }
-        }}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
           if (v.duration) setProgress((v.currentTime / v.duration) * 100);
-          markFramePainted(v);
         }}
-        className="block h-full w-full object-cover [transform:translateZ(0)]"
-      />
-      <img
-        src={poster}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        decoding="async"
-        className={`pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover transition-opacity duration-200 ease-out ${
-          hasPaintedFrame ? "opacity-0" : "opacity-100"
-        }`}
+        className="block h-full w-full object-cover"
       />
 
       <div
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-3.5 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-4 pt-10 pb-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-center gap-3.5 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-4 pt-10 pb-3.5 opacity-[0.001] will-change-[opacity] transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100"
       >
         <button
           type="button"
@@ -434,7 +338,7 @@ function CaseStudyMedia({ item }: { item: CaseStudy }) {
   }
 
   return (
-    <div className="relative isolate block aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-[#EFEFEF] shadow-[0_4px_16px_rgba(0,0,0,0.07)] transform-gpu [mask-image:radial-gradient(white,black)]">
+    <div className="relative block aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-transparent shadow-[0_4px_16px_rgba(0,0,0,0.07)]">
       <img
         src={item.mediaUrl}
         alt={`${item.company} launch`}
@@ -444,7 +348,7 @@ function CaseStudyMedia({ item }: { item: CaseStudy }) {
             e.currentTarget.src = item.fallbackMediaUrl;
           }
         }}
-        className="block h-full w-full object-cover"
+        className="block h-full w-full scale-[1.01] object-cover"
       />
     </div>
   );
