@@ -4,16 +4,22 @@ import { Reveal } from "@/components/Reveal";
 import { CASE_STUDIES, COMBINED_VIEWS, LAUNCH_PLAYBOOK } from "@/content/case-studies";
 
 function FounderAvatar({ name, src }: { name: string; src?: string }) {
-  if (!src) return null;
+  if (src) {
+    return (
+      <Image
+        src={src}
+        alt={name}
+        width={36}
+        height={36}
+        unoptimized
+        className="h-9 w-9 shrink-0 rounded-full object-cover bg-[#EFEFEF]"
+      />
+    );
+  }
   return (
-    <Image
-      src={src}
-      alt={name}
-      width={36}
-      height={36}
-      unoptimized
-      className="h-9 w-9 shrink-0 rounded-full object-cover bg-[#EFEFEF]"
-    />
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[13px] font-medium text-white">
+      {name.charAt(0).toUpperCase()}
+    </div>
   );
 }
 
@@ -69,27 +75,27 @@ export default function CaseStudies() {
 
       <div className="mt-6 -mx-3 sm:-mx-4 grid grid-cols-1 gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         {CASE_STUDIES.map((cs) => {
-          const [firstTitlePart, ...titleRest] = cs.founderTitle.split(", ");
+          const showFounderName = cs.founderName !== cs.company;
           return (
             <article
               key={cs.id}
-              className="group/card relative isolate flex w-full cursor-pointer flex-col rounded-[8px] p-3 sm:p-4 text-left outline-none transition-colors duration-150 ease-[ease] hover:bg-[#F5F5F5] has-[.card-link:focus-visible]:bg-[#F5F5F5] motion-reduce:transition-none"
+              className="group/card relative isolate flex w-full cursor-pointer flex-col rounded-[8px] p-3 sm:p-4 text-left outline-none transition-colors duration-150 ease-[ease] hover:bg-[#F5F5F5] motion-reduce:transition-none"
             >
               {/* Header row: avatar + company + date + service tag */}
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-2.5 min-w-0">
-                  {cs.founderAvatar && (
-                    <FounderAvatar name={cs.founderName} src={cs.founderAvatar} />
-                  )}
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <FounderAvatar name={cs.founderName} src={cs.founderAvatar} />
                   <div className="min-w-0">
-                    <span
-                      className="cursor-pointer truncate text-left text-[14px] font-medium text-[#171717] outline-none card-link after:absolute after:inset-0 after:z-[1] after:rounded-[8px] focus-visible:after:ring-2 focus-visible:after:ring-black/20"
-                    >
-                      {cs.company}
-                    </span>
-                    <p className="mt-0.5 shrink-0 truncate text-[12px] text-[#7d7d7d] leading-none">
-                      {cs.date}
-                    </p>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span
+                        className="cursor-pointer truncate text-left text-[14px] font-medium text-[#171717] outline-none card-link after:absolute after:inset-0 after:z-[1] after:rounded-[8px] focus-visible:after:ring-2 focus-visible:after:ring-black/20"
+                      >
+                        {cs.company}
+                      </span>
+                      <span className="shrink-0 truncate text-[12px] text-[#7d7d7d]">
+                        {cs.date}
+                      </span>
+                    </div>
                   </div>
                 </div>
                 <ServiceTag service={cs.service} />
@@ -107,18 +113,17 @@ export default function CaseStudies() {
                 ))}
               </ul>
 
-              {/* Founder row */}
-              <div className="mt-5 flex items-start justify-between gap-3 pt-3 border-t border-black/10">
+              {/* Founder row: name + title + links */}
+              <div className="mt-5 flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2 min-w-0">
-                  {cs.founderAvatar && (
-                    <FounderAvatar name={cs.founderName} src={cs.founderAvatar} />
-                  )}
                   <div className="min-w-0">
-                    <span className="text-[13px] font-medium text-[#171717] leading-none">
-                      {cs.founderName}
-                    </span>
+                    {showFounderName && (
+                      <span className="text-[13px] font-medium text-[#171717] leading-none block">
+                        {cs.founderName}
+                      </span>
+                    )}
                     <p className="mt-0.5 text-[12px] text-[#7d7d7d] leading-none">
-                      {titleRest.length > 0 ? titleRest.join(", ") : firstTitlePart}
+                      {cs.founderTitle}
                     </p>
                   </div>
                 </div>
