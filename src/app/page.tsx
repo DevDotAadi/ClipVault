@@ -14,6 +14,7 @@ import HowItWorks from "@/components/HowItWorks";
 import Playbooks from "@/components/Playbooks";
 import WeeklyRadar from "@/components/WeeklyRadar";
 import Results from "@/components/Results";
+import CaseStudies from "@/components/CaseStudies";
 import Comparison from "@/components/Comparison";
 import FAQSection from "./FAQSection";
 import ClosingCta from "@/components/ClosingCta";
@@ -202,6 +203,7 @@ export default function Home() {
         <Playbooks />
         <WeeklyRadar />
         <Results />
+        <CaseStudies />
         <Comparison />
         <FAQSection />
         <ClosingCta />
