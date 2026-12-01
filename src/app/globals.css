@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-black: #000000;
+  --color-ink: #0A0A0A;
+  --color-paper: #FAFAFA;
+  --color-dark-text: #111111;
+  --color-muted-light: #6B6B6B;
+  --color-muted-dark: rgba(255, 255, 255, 0.65);
+  --color-line-light: #E6E6E6;
+  --color-line-dark: rgba(255, 255, 255, 0.12);
+  --color-accent: #FF5A1F;
+  --color-accent-hover: #FF7340;
+  --grid-line-size: 10px;
+  --grid-line-duration: 0.8s;
+  --grid-line-light: rgba(0, 0, 0, 0.15);
+  --grid-line-dark: rgba(255, 255, 255, 0.16);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-black);
+  color: #ffffff;
+  margin: 0;
+  overflow-x: clip;
+}
+
+.tracking-tighter-custom {
+  letter-spacing: -0.025em;
+}
+
+.animate-scroll-left {
+  animation: scroll-left 20s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 120s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinReverseSlow 180s linear infinite;
+}
+
+.mask-gradient {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-fade-in {
+  animation: heroFadeIn 400ms ease-out both;
+}
+
+@keyframes railMoveV {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 var(--grid-line-size, 10px);
+  }
+}
+
+@keyframes railMoveH {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: var(--grid-line-size, 10px) 0;
+  }
+}
+
+.rail-v {
+  width: 1px;
+  height: 100%;
+  background-size: 1px var(--grid-line-size, 10px);
+  background-repeat: repeat-y;
+  animation: railMoveV var(--grid-line-duration, 0.8s) linear infinite;
+  will-change: background-position;
+}
+
+.rail-v--light {
+  background-image: linear-gradient(
+    to bottom,
+    var(--grid-line-light, rgba(0, 0, 0, 0.15)) 50%,
+    transparent 50%
+  );
+}
+
+.rail-v--dark {
+  background-image: linear-gradient(
+    to bottom,
+    var(--grid-line-dark, rgba(255, 255, 255, 0.16)) 50%,
+    transparent 50%
+  );
+}
+
+.rail-h {
+  width: 100%;
+  height: 1px;
+  background-size: var(--grid-line-size, 10px) 1px;
+  background-repeat: repeat-x;
+  animation: railMoveH var(--grid-line-duration, 0.8s) linear infinite;
+  will-change: background-position;
+}
+
+.rail-h--light {
+  background-image: linear-gradient(
+    to right,
+    var(--grid-line-light, rgba(0, 0, 0, 0.15)) 50%,
+    transparent 50%
+  );
+}
+
+.rail-h--dark {
+  background-image: linear-gradient(
+    to right,
+    var(--grid-line-dark, rgba(255, 255, 255, 0.16)) 50%,
+    transparent 50%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scroll-left,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .hero-fade-in,
+  .rail-v,
+  .rail-h {
+    animation: none;
+  }
 }
