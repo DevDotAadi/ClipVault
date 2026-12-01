@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export const CONTAINER_CLASS =
   "mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-14";
@@ -18,6 +18,33 @@ export function VerticalGuides({ theme }: { theme: "light" | "dark" }) {
         </div>
       </div>
     </div>
+  );
+}
+
+type SegmentedLineProps = {
+  orientation?: "horizontal" | "vertical";
+  theme?: "light" | "dark";
+  className?: string;
+  style?: CSSProperties;
+};
+
+export function SegmentedLine({
+  orientation = "horizontal",
+  theme = "light",
+  className = "",
+  style,
+}: SegmentedLineProps) {
+  const base =
+    orientation === "horizontal" ? "segmented-line-x" : "segmented-line-y";
+  const tone =
+    theme === "light" ? "segmented-line-light" : "segmented-line-dark";
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`${base} ${tone} ${className}`}
+      style={style}
+    />
   );
 }
 
@@ -69,13 +96,14 @@ export function Section({
 }: SectionProps) {
   const bg =
     theme === "light" ? "bg-[var(--color-paper)]" : "bg-[var(--color-black)]";
+  const text = theme === "light" ? "text-neutral-950" : "text-white";
 
   return (
     <section
       id={id}
       data-theme={theme}
       aria-labelledby={labelledBy}
-      className={`relative w-full py-20 sm:py-24 lg:py-28 ${bg} ${
+      className={`relative w-full py-20 sm:py-24 lg:py-28 ${bg} ${text} ${
         withScrollMargin ? "scroll-mt-[96px]" : ""
       } ${className}`}
     >

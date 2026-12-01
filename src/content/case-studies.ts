@@ -1,14 +1,16 @@
 export interface CaseStudy {
   id: string;
   company: string;
-  companyIcon: string;
+  companyIcon: string; // logo/avatar URL
   date: string;
-  headline: string;
+  headline: string; // punchy 2-line outcome headline
   playbookTag: string;
-  resultMetric: string;
-  ourPlaybook: string;
-  mediaUrl: string;
-  viewsBadge?: string;
+  resultMetric: string; // specific viral driver/metric for the launch
+  ourPlaybook: string; // how Clip Vault replicates the distribution playbook
+  mediaUrl: string; // 16:9 poster/thumbnail
+  fallbackMediaUrl?: string; // fallback thumbnail
+  videoUrl?: string; // local self-hosted video
+  platform: "youtube" | "x";
   founderName: string;
   founderRole: string;
   founderAvatar: string;
@@ -18,91 +20,129 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "truffle",
-    company: "Truffle",
-    companyIcon:
-      "https://pbs.twimg.com/profile_images/2124991442066305024/YW56KMaS_200x200.jpg",
-    date: "Nov 30, 2026",
-    headline:
-      "Truffle turned a silent-night computer into a 2.3M-view launch.",
-    playbookTag: "Clipped distribution",
-    resultMetric: "2.3M views on X in 48 hours across founder + clip network",
+    id: "manus",
+    company: "Manus",
+    companyIcon: "/case-studies/logos/manus.png",
+    date: "Mar 2025",
+    headline: "General AI agent demo that pulled 5.7M views on YouTube.",
+    playbookTag: "Demo-first wave",
+    resultMetric:
+      "5.7M YouTube views + global X feed takeover via real-task clips",
     ourPlaybook:
-      "How we replicate it: 30+ high-retention cuts deployed across X, Reels & Shorts on launch day",
-    mediaUrl: "/thumbnails/truffle-computer.jpg",
-    viewsBadge: "2.3M",
-    founderName: "truffle",
-    founderRole: "AI hardware",
-    founderAvatar:
-      "https://pbs.twimg.com/profile_images/2124991442066305024/YW56KMaS_200x200.jpg",
-    launchUrl:
-      "https://x.com/itsalltruffles/status/2127462674107859063",
-    breakdownHref: "/case-studies/truffle",
+      "Our playbook: slice 1 flagship demo into 30+ hook-first short clips across X, Reels & Shorts",
+    mediaUrl: "https://i.ytimg.com/vi/K27diMbCsuw/maxresdefault.jpg",
+    fallbackMediaUrl: "https://i.ytimg.com/vi/K27diMbCsuw/hqdefault.jpg",
+    videoUrl: "/case-studies/manus.mp4?v=2",
+    platform: "youtube",
+    founderName: "Yichao 'Peak' Ji",
+    founderRole: "Co-founder & Chief Scientist, Manus",
+    founderAvatar: "/case-studies/avatars/manus.png",
+    launchUrl: "https://www.youtube.com/watch?v=K27diMbCsuw",
+    breakdownHref: "#book-call",
   },
   {
-    id: "aidan",
-    company: "Aidan",
-    companyIcon:
-      "https://pbs.twimg.com/profile_images/2077265663870349312/qkJvVqUz_200x200.jpg",
-    date: "Nov 30, 2026",
-    headline:
-      "Aidan launched to GA with a 2.4M-view AI OS distribution sprint.",
+    id: "rabbit-r1",
+    company: "Rabbit R1",
+    companyIcon: "/case-studies/logos/rabbit.png",
+    date: "Jan 2024",
+    headline: "A CES hardware keynote turned into a pre-order frenzy.",
+    playbookTag: "Keynote-to-clips engine",
+    resultMetric:
+      "5.4M YouTube keynote views and rapid multi-batch hardware sellouts",
+    ourPlaybook:
+      "Our playbook: cut founder keynotes into tight 20–45s moments built for algorithmic replay",
+    mediaUrl: "https://i.ytimg.com/vi/22wlLy7hKP4/maxresdefault.jpg",
+    fallbackMediaUrl: "https://i.ytimg.com/vi/22wlLy7hKP4/hqdefault.jpg",
+    videoUrl: "/case-studies/rabbit-r1.mp4?v=2",
+    platform: "youtube",
+    founderName: "Jesse Lyu",
+    founderRole: "Founder & CEO, Rabbit",
+    founderAvatar: "/case-studies/avatars/jesse-lyu.png",
+    launchUrl: "https://www.youtube.com/watch?v=22wlLy7hKP4",
+    breakdownHref: "#book-call",
+  },
+  {
+    id: "gpt-6-astra",
+    company: "OpenAI",
+    companyIcon: "/case-studies/logos/openai.png",
+    date: "Sep 2026",
+    headline: "Flagship GPT-6 Astra reveal that took over every tech feed.",
+    playbookTag: "Clipped launch distribution",
+    resultMetric:
+      "140M views on the official X launch post + clipped short-form wave across X, Reels & Shorts",
+    ourPlaybook:
+      "Our playbook: real-time clipping sprints that turn flagship product demos into day-one feed saturation",
+    mediaUrl: "/case-studies/gpt-6-astra-thumb.jpg",
+    fallbackMediaUrl: "/case-studies/gpt-6-astra.jpg",
+    videoUrl: "/case-studies/gpt-6-astra-web.mp4",
+    platform: "x",
+    founderName: "OpenAI",
+    founderRole: "GPT-6 Astra Launch",
+    founderAvatar: "/case-studies/avatars/openai.png",
+    launchUrl: "https://x.com/OpenAI/status/2095595741528125780",
+    breakdownHref: "#book-call",
+  },
+  {
+    id: "humane-ai-pin",
+    company: "Humane AI Pin",
+    companyIcon: "/case-studies/logos/humane.png",
+    date: "Nov 2023",
+    headline: "Cinematic hardware reveal that sparked a cycle-defining debate.",
+    playbookTag: "Cinematic narrative launch",
+    resultMetric:
+      "557K official YouTube views + massive quote-tweet and reaction-clip velocity on X",
+    ourPlaybook:
+      "Our playbook: engineer high-contrast visual hooks that trigger quote-tweets, stitches, and organic debate",
+    mediaUrl: "https://i.ytimg.com/vi/9lNIwOOMVHk/maxresdefault.jpg",
+    fallbackMediaUrl: "https://i.ytimg.com/vi/9lNIwOOMVHk/hqdefault.jpg",
+    videoUrl: "/case-studies/humane.mp4?v=2",
+    platform: "youtube",
+    founderName: "Imran Chaudhri & Bethany Bongiorno",
+    founderRole: "Co-founders, Humane",
+    founderAvatar: "/case-studies/avatars/imran-chaudhri.png",
+    launchUrl: "https://www.youtube.com/watch?v=9lNIwOOMVHk",
+    breakdownHref: "#book-call",
+  },
+  {
+    id: "devin",
+    company: "Devin",
+    companyIcon: "/case-studies/logos/devin.png",
+    date: "Mar 2024",
+    headline: "The first AI software engineer reveal that broke developer X.",
     playbookTag: "Founder-led launch",
-    resultMetric: "2.4M views on X in 48 hours",
+    resultMetric:
+      "1.2M+ YouTube views and instant developer-community takeover overnight",
     ourPlaybook:
-      "How we replicate it: native cuts across X, Reels & Shorts timed to the GA announcement",
-    mediaUrl: "/thumbnails/nim-ravid-aidan.jpg",
-    viewsBadge: "2.4M",
-    founderName: "Nim Ravid",
-    founderRole: "Founder, Aidan",
-    founderAvatar:
-      "https://pbs.twimg.com/profile_images/2077265663870349312/qkJvVqUz_200x200.jpg",
-    launchUrl:
-      "https://x.com/Nim_Ravid1/status/2127448394058871148",
-    breakdownHref: "/case-studies/aidan",
+      "Our playbook: pair a bold category-defining claim with fast-paced proof clips shipped across dev feeds",
+    mediaUrl: "/case-studies/devin-poster.jpg",
+    fallbackMediaUrl: "https://i.ytimg.com/vi/fjHtjT7GO1c/hqdefault.jpg",
+    videoUrl: "/case-studies/devin.mp4?v=2",
+    platform: "youtube",
+    founderName: "Scott Wu",
+    founderRole: "Co-founder & CEO, Cognition",
+    founderAvatar: "/case-studies/avatars/scott-wu.png",
+    launchUrl: "https://www.youtube.com/watch?v=fjHtjT7GO1c",
+    breakdownHref: "#book-call",
   },
   {
-    id: "scaledown",
-    company: "Scaledown",
-    companyIcon:
-      "https://pbs.twimg.com/profile_images/2062400562964869120/w91MqYxM_200x200.jpg",
-    date: "Dec 1, 2026",
+    id: "subvocal",
+    company: "Subvocal",
+    companyIcon: "/case-studies/logos/subvocal.png",
+    date: "Oct 30, 2026",
     headline:
-      "Scaledown's $5M pre-seed hit 110K views with a founder-first clip rollout.",
-    playbookTag: "Multi-format wave",
-    resultMetric: "110K views on X across founder + clip network",
+      "A silent-speech glasses reveal that hit 12.2M views on X.",
+    playbookTag: "Hardware launch sprint",
+    resultMetric:
+      "12.2M X views, 26.1K likes & 12.5K bookmarks on the $1.3M YC announcement",
     ourPlaybook:
-      "How we replicate it: short-form cuts distributed natively on X, Reels & Shorts",
-    mediaUrl: "/thumbnails/neal-patel-scaledown.jpg",
-    viewsBadge: "110K",
-    founderName: "Neal Patel",
-    founderRole: "Founder, Scaledown",
-    founderAvatar:
-      "https://pbs.twimg.com/profile_images/2062400562964869120/w91MqYxM_200x200.jpg",
-    launchUrl:
-      "https://x.com/neal_k_patel/status/2127764874721706490",
-    breakdownHref: "/case-studies/scaledown",
-  },
-  {
-    id: "tacit",
-    company: "Tacit",
-    companyIcon:
-      "https://pbs.twimg.com/profile_images/1964143181697863682/thjv7Fb8_200x200.jpg",
-    date: "Dec 1, 2026",
-    headline:
-      "Tacit's silent-speech wearable drove 109K views on launch day.",
-    playbookTag: "Multi-format wave",
-    resultMetric: "109K views on X from founder + clip network",
-    ourPlaybook:
-      "How we replicate it: high-retention demo cuts across X, TikTok & Shorts",
-    mediaUrl: "/thumbnails/tbenst-tacit.jpg",
-    viewsBadge: "109K",
-    founderName: "Tyler Benster",
-    founderRole: "Founder, Tacit",
-    founderAvatar:
-      "https://pbs.twimg.com/profile_images/1964143181697863682/thjv7Fb8_200x200.jpg",
-    launchUrl:
-      "https://x.com/tbenst/status/2127779433050501417",
-    breakdownHref: "/case-studies/tacit",
+      "Our playbook: pair a counter-intuitive hardware hook with live demo clips across founder feeds",
+    mediaUrl: "/case-studies/subvocal-poster.jpg",
+    videoUrl: "/case-studies/subvocal.mp4",
+    platform: "x",
+    founderName: "Aarush Yadav",
+    founderRole: "Co-founder & CEO, Subvocal",
+    founderAvatar: "/case-studies/subvocal-avatar.jpg",
+    launchUrl: "https://x.com/AarushYadav47/status/2116198463847408066",
+    breakdownHref: "#book-call",
   },
 ];

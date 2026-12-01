@@ -306,6 +306,60 @@ export const WEEKLY_RADAR_POOL: WeeklyVideoEntry[] = [
       "X",
     ],
   },
+  {
+    id: "shivanipod-fo",
+    platform: "X",
+    platformUrl: "https://x.com/shivanipod/status/2127825056449388811",
+    thumbnailUrl: "/thumbnails/shivanipod-fo.jpg",
+    avatarUrl: "/avatars/shivanipod.jpg",
+    mp4Url: "/videos/shivanipod-fo.mp4",
+    authorName: "Shivani Poddar",
+    handle: "@shivanipod",
+    followers: "15.2K followers",
+    dateLabel: "Dec 1, 2026",
+    postCopy:
+      "Can AI assistants actually get sh*t done for you in the real world? That's why I built Fo, the first AI assistant that gives AI humans.",
+    views: "276K",
+    replies: "47",
+    reposts: "27",
+    likes: "245",
+    bookmarks: "165",
+    tags: [
+      "AI assistant",
+      "Product launch",
+      "Human-in-the-loop",
+      "Founder-led",
+      "Consumer AI",
+      "X",
+    ],
+  },
+  {
+    id: "katibmoe-one",
+    platform: "X",
+    platformUrl: "https://x.com/katibmoe/status/2127825428555428028",
+    thumbnailUrl: "/thumbnails/katibmoe-one.jpg",
+    avatarUrl: "/avatars/katibmoe.jpg",
+    mp4Url: "/videos/katibmoe-one.mp4",
+    authorName: "Moe",
+    handle: "@katibmoe",
+    followers: "3.3K followers",
+    dateLabel: "Dec 1, 2026",
+    postCopy:
+      "We raised $7M for this moment. Introducing One, the world's first trust layer for AI agents. 160,000+ tools. 1,100+ platforms.",
+    views: "87.9K",
+    replies: "77",
+    reposts: "32",
+    likes: "201",
+    bookmarks: "108",
+    tags: [
+      "AI agents",
+      "Fundraise",
+      "Trust layer",
+      "Developer tools",
+      "Product launch",
+      "X",
+    ],
+  },
 ];
 
 function getIsoWeekInfo(date: Date): {
@@ -366,7 +420,7 @@ export function getWeeklyRadar(date: Date) {
   );
   const general = WEEKLY_RADAR_POOL.filter((entry) => !entry.weekKey);
 
-  const items = [...overrides, ...general].slice(0, 9);
+  const items = [...overrides, ...general];
 
   return {
     weekKey,

@@ -11,7 +11,7 @@ import { VerticalGuides } from "@/components/Section";
 import WhatWeClip from "@/components/WhatWeClip";
 import WhatWeDo from "@/components/WhatWeDo";
 import HowItWorks from "@/components/HowItWorks";
-import Playbooks from "@/components/Playbooks";
+
 import WeeklyRadar from "@/components/WeeklyRadar";
 import Results from "@/components/Results";
 import CaseStudies from "@/components/CaseStudies";
@@ -198,12 +198,11 @@ export default function Home() {
         </section>
 
         <WhatWeClip />
-        <WhatWeDo />
-        <HowItWorks />
-        <Playbooks />
         <WeeklyRadar />
-        <Results />
+        <WhatWeDo />
         <CaseStudies />
+        <HowItWorks />
+        <Results />
         <Comparison />
         <FAQSection />
         <ClosingCta />
