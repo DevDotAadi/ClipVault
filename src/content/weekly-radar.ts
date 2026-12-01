@@ -337,7 +337,7 @@ export const WEEKLY_RADAR_POOL: WeeklyVideoEntry[] = [
     id: "katibmoe-one",
     platform: "X",
     platformUrl: "https://x.com/katibmoe/status/2127825428555428028",
-    thumbnailUrl: "/thumbnails/katibmoe-one.jpg",
+    thumbnailUrl: "/thumbnails/katibmoe-one-07.jpg",
     avatarUrl: "/avatars/katibmoe.jpg",
     mp4Url: "/videos/katibmoe-one.mp4",
     authorName: "Moe",

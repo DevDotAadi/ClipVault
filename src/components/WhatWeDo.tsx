@@ -300,7 +300,7 @@ function MetricBar() {
   return (
     <div ref={ref} className="flex w-full flex-col gap-3">
       <div className="flex w-full items-center justify-between px-0.5 text-[13px] font-medium leading-none text-[#f2f2f2]">
-        <span className="truncate">Launch-week clip velocity</span>
+        <span className="truncate">Launch-week output</span>
         <span className="ml-3 shrink-0 tabular-nums">
           {reduced ? 30 : cutCount}+ cuts / 48h
         </span>
@@ -470,7 +470,7 @@ function LaunchPreview() {
               key={`views-${currentSlide.id}`}
               className="clipvault-stat-tick inline-block"
             >
-              {currentSlide.views}
+              Benchmark · {currentSlide.views}
             </span>
           </div>
 
@@ -558,6 +558,9 @@ function LaunchPreview() {
             );
           })}
         </div>
+        <p className="relative z-10 -mt-3 text-[11px] font-normal text-white/40">
+          Launch formats we study &amp; model
+        </p>
 
         {/* Peeking Skeleton Cards Inside Bottom of Phone */}
         <div
@@ -573,10 +576,10 @@ function LaunchPreview() {
 }
 
 const ONGOING_METRICS = [
-  { label: "Views delivered", value: "12.4M", Icon: EyeFilledIcon },
-  { label: "Avg. retention", value: "68%", Icon: TrendingUpIcon },
+  { label: "Monthly output", value: "60+ clips", Icon: FilmIcon },
+  { label: "Turnaround", value: "48 hours", Icon: TrendingUpIcon },
   { label: "Active channels", value: "X · IG · YT", Icon: LayersIcon },
-  { label: "Monthly output", value: "60+ Clips", Icon: FilmIcon },
+  { label: "Formats", value: "9:16 & 16:9", Icon: FilmIcon },
 ];
 
 function OngoingVisual() {
@@ -623,7 +626,7 @@ function OngoingVisual() {
 
   const pct = reduced ? 84 : (manualPct ?? autoPct);
   const displayPct = Math.round(pct);
-  const displayClips = Math.round((pct / 100) * 760);
+  const weeklyClips = Math.round(5 + ((pct - 32) / (84 - 32)) * (13 - 5));
 
   const staggerStyle = (step: number) => ({
     opacity: reduced || inView ? 1 : 0,
@@ -660,10 +663,10 @@ function OngoingVisual() {
         </div>
         <div className="flex min-w-0 flex-col gap-0.5 leading-normal">
           <p className="truncate text-[14px] font-medium text-white">
-            Clip Vault × Founders
+            Clip Vault Engine
           </p>
           <p className="text-xs font-normal text-white/60">
-            Active distribution
+            Standard monthly cadence
           </p>
         </div>
       </div>
@@ -698,7 +701,7 @@ function OngoingVisual() {
           className="flex items-center justify-between whitespace-nowrap text-xs leading-none text-white"
           style={staggerStyle(5)}
         >
-          <span className="font-medium">Views Progress</span>
+          <span className="font-medium">Weekly ship queue</span>
           <span className="font-medium tabular-nums">{displayPct}%</span>
         </div>
         <div
@@ -720,8 +723,8 @@ function OngoingVisual() {
             max={100}
             step={1}
             value={displayPct}
-            aria-label="Views progress"
-            aria-valuetext={`${displayPct}% — ${displayClips} clips`}
+            aria-label="Weekly ship queue"
+            aria-valuetext={`${displayPct}% — ${weeklyClips} / 15 clips this week`}
             onChange={(e) => setManualPct(Number(e.target.value))}
             onBlur={() => setManualPct(null)}
             className="absolute inset-x-0 -inset-y-3 z-10 h-8 w-full cursor-pointer opacity-0"
@@ -731,7 +734,7 @@ function OngoingVisual() {
           className="whitespace-nowrap text-xs font-medium leading-none text-white tabular-nums"
           style={staggerStyle(7)}
         >
-          {displayClips} Clips
+          {weeklyClips} / 15 clips this week
         </p>
       </div>
     </div>
@@ -804,12 +807,12 @@ export default function WhatWeDo() {
                 <div className="flex shrink-0 justify-center px-8 py-12 sm:px-12 lg:h-full lg:items-center lg:py-0">
                   <div className="flex w-full max-w-[400px] flex-col items-start gap-7">
                     <h3 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] leading-normal text-white">
-                      Launch Week Virality
+                      Launch Week Sprints
                     </h3>
                     <p className="text-[15px] font-normal leading-[1.5] text-white/70">
-                      Product launches and funding drops engineered for millions
-                      of native impressions across X, Reels, Shorts &amp;
-                      LinkedIn.
+                      You ship the product. We take your demo, keynote, or
+                      funding drop and turn it into a week of native clips
+                      built for X, Reels, Shorts &amp; LinkedIn.
                     </p>
                     <MetricBar />
                     <a
@@ -862,8 +865,9 @@ export default function WhatWeDo() {
                   </h3>
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <p className="max-w-[330px] text-[14px] sm:text-[15px] font-normal leading-[1.5] text-white/80">
-                      High-retention short-form clips cut from founder footage
-                      and shipped daily across X, IG &amp; Shorts.
+                      Send us your raw demos, podcasts, or founder calls. We
+                      pull the sharpest moments and ship them daily across X,
+                      Reels &amp; Shorts.
                     </p>
                     <a
                       href={BOOKING_URL}
@@ -908,8 +912,9 @@ export default function WhatWeDo() {
                   </h3>
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <p className="max-w-[330px] text-[14px] sm:text-[15px] font-normal leading-[1.5] text-white/80">
-                      Pair launch-day video spikes with compounding AI search
-                      visibility so buyers find you weeks later.
+                      Launch spikes fade in a week. We pair your video engine
+                      with AI search visibility so buyers still find you months
+                      later.
                     </p>
                     <a
                       href={BEYOND_SEARCH_URL}

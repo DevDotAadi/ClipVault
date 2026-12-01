@@ -145,4 +145,25 @@ export const CASE_STUDIES: CaseStudy[] = [
     launchUrl: "https://x.com/AarushYadav47/status/2116198463847408066",
     breakdownHref: "#book-call",
   },
+  {
+    id: "clicky",
+    company: "Clicky",
+    companyIcon: "/case-studies/logos/clicky.png",
+    date: "Apr 22, 2026",
+    headline:
+      "A 'hi, I'm Clicky' debut intro that pulled 18K views on X.",
+    playbookTag: "Character-led launch",
+    resultMetric:
+      "18K X views, 220 likes & 41 bookmarks on the debut @heyclicky intro post",
+    ourPlaybook:
+      "Our playbook: turn a character-led product intro into short, replayable clips across founder and product feeds",
+    mediaUrl: "/case-studies/clicky-poster.jpg",
+    videoUrl: "/case-studies/clicky.mp4",
+    platform: "x",
+    founderName: "heyclicky",
+    founderRole: "Your friendly neighborhood cursor",
+    founderAvatar: "/case-studies/clicky-avatar.jpg",
+    launchUrl: "https://x.com/heyclicky/status/2047030910252691693",
+    breakdownHref: "#book-call",
+  },
 ];

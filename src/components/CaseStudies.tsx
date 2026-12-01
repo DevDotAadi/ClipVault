@@ -160,6 +160,8 @@ function CaseStudyVideo({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const playPromiseRef = useRef<Promise<void> | null>(null);
+  const isHoveringRef = useRef(false);
+  const isLockedRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
@@ -167,6 +169,11 @@ function CaseStudyVideo({
   const [progress, setProgress] = useState(0);
   const [hasPaintedFrame, setHasPaintedFrame] = useState(false);
   const [shouldPreload, setShouldPreload] = useState(false);
+
+  const setLocked = (value: boolean) => {
+    isLockedRef.current = value;
+    setIsLocked(value);
+  };
 
   // Pre-buffer when within 300px of viewport so hover playback is instant
   useEffect(() => {
@@ -196,9 +203,14 @@ function CaseStudyVideo({
       const p = video.play();
       if (p && typeof p.then === "function") {
         playPromiseRef.current = p;
-        p.catch(() => {}).finally(() => {
-          if (playPromiseRef.current === p) playPromiseRef.current = null;
-        });
+        p.catch(() => {})
+          .finally(() => {
+            if (playPromiseRef.current === p) playPromiseRef.current = null;
+            // Guard against play resolving after hover-off/unlock.
+            if (!isHoveringRef.current && !isLockedRef.current && !video.paused) {
+              video.pause();
+            }
+          });
       }
     } catch {
       // Ignore play interruptions (AbortError etc.)
@@ -222,25 +234,34 @@ function CaseStudyVideo({
   };
 
   const handleMouseEnter = () => {
+    isHoveringRef.current = true;
     const video = videoRef.current;
-    if (!video || isLocked) return;
-    safePlay(video);
+    if (!video || isLockedRef.current) return;
+    const p = video.play();
+    if (p && typeof p.then === "function") {
+      p.catch(() => {}).finally(() => {
+        if (!isHoveringRef.current && !isLockedRef.current && !video.paused) {
+          video.pause();
+        }
+      });
+    }
   };
 
   const handleMouseLeave = () => {
+    isHoveringRef.current = false;
     const video = videoRef.current;
-    if (!video || isLocked) return;
-    safePause(video);
+    if (!video || isLockedRef.current) return;
+    video.pause();
   };
 
   const handleVideoClick = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (!isLocked) {
+    if (!isLockedRef.current) {
       video.muted = false;
       setIsMuted(false);
-      setIsLocked(true);
+      setLocked(true);
       if (video.paused) {
         safePlay(video);
       }
@@ -249,7 +270,7 @@ function CaseStudyVideo({
         safePlay(video);
       } else {
         safePause(video);
-        setIsLocked(false);
+        setLocked(false);
       }
     }
   };
@@ -260,11 +281,11 @@ function CaseStudyVideo({
     if (!video) return;
 
     if (video.paused) {
-      setIsLocked(true);
+      setLocked(true);
       safePlay(video);
     } else {
       safePause(video);
-      setIsLocked(false);
+      setLocked(false);
     }
   };
 
@@ -307,7 +328,7 @@ function CaseStudyVideo({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={handleVideoClick}
-      className="group relative isolate block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[16px] bg-[#EFEFEF] shadow-[0_4px_16px_rgba(0,0,0,0.07)] transform-gpu [mask-image:radial-gradient(white,black)]"
+      className="group relative isolate block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[16px] bg-[#0B0B0C] shadow-[0_4px_16px_rgba(0,0,0,0.07)] transform-gpu [mask-image:radial-gradient(white,black)]"
     >
       <video
         ref={videoRef}
@@ -332,7 +353,7 @@ function CaseStudyVideo({
           if (v.duration) setProgress((v.currentTime / v.duration) * 100);
           markFramePainted(v);
         }}
-        className="block h-full w-full object-cover"
+        className="block h-full w-full object-cover [transform:translateZ(0)]"
       />
       <img
         src={poster}
