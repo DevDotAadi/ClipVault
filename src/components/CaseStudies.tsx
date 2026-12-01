@@ -28,7 +28,10 @@ function ServiceTag({ service }: { service: string }) {
 function Bullet({ text }: { text: string }) {
   return (
     <li className="flex items-start gap-2 text-[13px] leading-[1.45] text-[#6B6B6B]">
-      <span aria-hidden="true" className="mt-0.5 h-1 w-1 shrink-0 rounded-full bg-black/25" />
+      <span
+        aria-hidden="true"
+        className="mt-0.5 h-1 w-1 shrink-0 rounded-full bg-black/25"
+      />
       <span>{text}</span>
     </li>
   );
@@ -66,29 +69,34 @@ export default function CaseStudies() {
 
       <div className="mt-6 -mx-3 sm:-mx-4 grid grid-cols-1 gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         {CASE_STUDIES.map((cs) => {
-          const [, ...titleRest] = cs.founderTitle.split(", ");
+          const [firstTitlePart, ...titleRest] = cs.founderTitle.split(", ");
           return (
             <article
               key={cs.id}
-              className="group/card relative isolate flex w-full cursor-pointer flex-col rounded-[8px] p-3 sm:p-4 text-left outline-none transition-colors duration-150 ease-[ease] hover:bg-[#F5F5F5] motion-reduce:transition-none"
+              className="group/card relative isolate flex w-full cursor-pointer flex-col rounded-[8px] p-3 sm:p-4 text-left outline-none transition-colors duration-150 ease-[ease] hover:bg-[#F5F5F5] has-[.card-link:focus-visible]:bg-[#F5F5F5] motion-reduce:transition-none"
             >
-              {/* Header row: company + date + service tag */}
+              {/* Header row: avatar + company + date + service tag */}
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
-                    className="cursor-pointer truncate text-left text-[14px] font-medium text-[#171717] outline-none"
-                  >
-                    {cs.company}
-                  </span>
-                  <span className="shrink-0 truncate text-[12px] text-[#7d7d7d]">
-                    {cs.date}
-                  </span>
+                <div className="flex items-start gap-2.5 min-w-0">
+                  {cs.founderAvatar && (
+                    <FounderAvatar name={cs.founderName} src={cs.founderAvatar} />
+                  )}
+                  <div className="min-w-0">
+                    <span
+                      className="cursor-pointer truncate text-left text-[14px] font-medium text-[#171717] outline-none card-link after:absolute after:inset-0 after:z-[1] after:rounded-[8px] focus-visible:after:ring-2 focus-visible:after:ring-black/20"
+                    >
+                      {cs.company}
+                    </span>
+                    <p className="mt-0.5 shrink-0 truncate text-[12px] text-[#7d7d7d] leading-none">
+                      {cs.date}
+                    </p>
+                  </div>
                 </div>
                 <ServiceTag service={cs.service} />
               </div>
 
               {/* Headline outcome */}
-              <p className="mt-3 min-h-[40px] text-[14px] font-normal leading-[1.45] text-[#444444] line-clamp-2">
+              <p className="mt-4 min-h-[44px] text-[14px] font-normal leading-[1.45] text-[#444444] line-clamp-2">
                 {cs.headline}
               </p>
 
@@ -100,15 +108,17 @@ export default function CaseStudies() {
               </ul>
 
               {/* Founder row */}
-              <div className="mt-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <FounderAvatar name={cs.founderName} src={cs.founderAvatar} />
+              <div className="mt-5 flex items-start justify-between gap-3 pt-3 border-t border-black/10">
+                <div className="flex items-start gap-2 min-w-0">
+                  {cs.founderAvatar && (
+                    <FounderAvatar name={cs.founderName} src={cs.founderAvatar} />
+                  )}
                   <div className="min-w-0">
-                    <span className="text-[13px] font-medium text-[#171717]">
+                    <span className="text-[13px] font-medium text-[#171717] leading-none">
                       {cs.founderName}
                     </span>
-                    <p className="text-[12px] text-[#7d7d7d] leading-none">
-                      {titleRest.join(", ") || cs.founderTitle}
+                    <p className="mt-0.5 text-[12px] text-[#7d7d7d] leading-none">
+                      {titleRest.length > 0 ? titleRest.join(", ") : firstTitlePart}
                     </p>
                   </div>
                 </div>
@@ -170,10 +180,7 @@ export default function CaseStudies() {
           </p>
           <div className="mt-6 space-y-4">
             {LAUNCH_PLAYBOOK.map((step) => (
-              <div
-                key={step.num}
-                className="flex items-start gap-3"
-              >
+              <div key={step.num} className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
                   className="shrink-0 w-6 h-6 rounded-full border border-black/20 flex items-center justify-center text-[13px] font-medium text-[#171717] bg-white"
