@@ -4,22 +4,16 @@ import { Reveal } from "@/components/Reveal";
 import { CASE_STUDIES, COMBINED_VIEWS, LAUNCH_PLAYBOOK } from "@/content/case-studies";
 
 function FounderAvatar({ name, src }: { name: string; src?: string }) {
-  if (src) {
-    return (
-      <Image
-        src={src}
-        alt={name}
-        width={36}
-        height={36}
-        unoptimized
-        className="h-9 w-9 shrink-0 rounded-full object-cover bg-[#EFEFEF]"
-      />
-    );
-  }
+  if (!src) return null;
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[13px] font-medium text-white">
-      {name.charAt(0).toUpperCase()}
-    </div>
+    <Image
+      src={src}
+      alt={name}
+      width={36}
+      height={36}
+      unoptimized
+      className="h-9 w-9 shrink-0 rounded-full object-cover bg-[#EFEFEF]"
+    />
   );
 }
 
