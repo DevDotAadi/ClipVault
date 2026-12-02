@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BOOKING_URL } from "@/config/site";
 import { CONTAINER_CLASS, VerticalGuides } from "@/components/Section";
-import { ActionButton } from "@/components/ui/ActionButton";
 
 type Step = {
   id: string;
@@ -19,32 +17,32 @@ const STEPS: Step[] = [
   {
     id: "01",
     number: "01",
-    title: "Raw Footage & Hook Mapping",
-    body: "Send us your demo, keynote, or founder Loom. We audit every second and map the highest-retention hooks for X, Reels, and Shorts.",
+    title: "Footage & hook mapping",
+    body: "Send us your demo, keynote, or founder Loom. We audit every second and map the highest retention hooks for X, Reels, and Shorts.",
     image: "/process/step-1-hook-mapping.jpg",
     alt: "Astronauts reviewing a glowing holographic film strip and timeline blueprint in orbit",
   },
   {
     id: "02",
     number: "02",
-    title: "Native Editing & Motion",
-    body: "We cut, pace, caption, and design platform-native edits—not lazy auto-crops—so every clip feels built for the feed it lands in.",
+    title: "Native editing & motion",
+    body: "We cut, pace, and design every clip natively for each feed with crisp typography, motion, and clean sound.",
     image: "/process/step-2-native-editing.jpg",
     alt: "Astronaut floating in dark space adjusting vertical, portrait, and widescreen light frames",
   },
   {
     id: "03",
     number: "03",
-    title: "Distribution & Clip Network",
-    body: "We coordinate launch-day timing, creator/clip seeding, and multi-channel sequencing so your drop hits critical mass in the first 48 hours.",
+    title: "Creator & feed rollout",
+    body: "Clips ship across founder accounts, brand channels, and vetted UGC creators in one coordinated launch wave.",
     image: "/process/step-3-distribution.jpg",
     alt: "Orbital satellite relay transmitting focused light beams toward Earth's horizon",
   },
   {
     id: "04",
     number: "04",
-    title: "Launch Day & Compounding",
-    body: "We monitor retention curves in real time, double down on winning angles, and roll momentum into ongoing founder distribution.",
+    title: "Testing & compounding",
+    body: "We track retention, double down on winning hooks, and keep shipping daily clips long after launch day.",
     image: "/process/step-4-launch-day.jpg",
     alt: "Spacesuit-gloved finger pressing a warmly glowing amber launch ignition button",
   },
@@ -67,17 +65,25 @@ function getReducedMotionServerSnapshot() {
 }
 
 export default function HowItWorks() {
+  const STEP_DURATION = 6500;
   const sectionRef = useRef<HTMLElement>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [inView, setInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [hasClicked, setHasClicked] = useState(false);
+  const activeStepRef = useRef(0);
+  const startTimeRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+  const fillRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot
   );
+
+  useEffect(() => {
+    activeStepRef.current = activeStep;
+  }, [activeStep]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -94,19 +100,78 @@ export default function HowItWorks() {
     return () => observer.disconnect();
   }, []);
 
+  const setProgress = (index: number, value: number) => {
+    const fill = fillRefs.current[index];
+    if (fill) fill.style.transform = `scaleX(${Math.min(1, Math.max(0, value))})`;
+  };
+
+  const resetProgress = (index: number) => {
+    fillRefs.current.forEach((fill, i) => {
+      if (!fill) return;
+      fill.style.transform = i === index ? "scaleX(0)" : "scaleX(0)";
+    });
+  };
+
+  const goToStep = (index: number) => {
+    const total = STEPS.length;
+    const normalized = ((index % total) + total) % total;
+    activeStepRef.current = normalized;
+    setActiveStep(normalized);
+    startTimeRef.current = performance.now();
+    resetProgress(normalized);
+  };
+
+  const progressRef = useRef(0);
+
   useEffect(() => {
-    if (!inView || isHovered || hasClicked || reducedMotion) return;
+    startTimeRef.current = performance.now();
+    progressRef.current = 0;
+  }, []);
 
-    const id = window.setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % STEPS.length);
-    }, 6500);
+  useEffect(() => {
+    if (reducedMotion) {
+      fillRefs.current.forEach((fill) => {
+        if (fill) fill.style.transform = "scaleX(0)";
+      });
+      progressRef.current = 0;
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      return;
+    }
 
-    return () => window.clearInterval(id);
-  }, [inView, isHovered, hasClicked, reducedMotion]);
+    const tick = (now: number) => {
+      const paused = !inView || isHovered || document.hidden;
+      if (paused) {
+        startTimeRef.current = now - progressRef.current * STEP_DURATION;
+      } else {
+        const elapsed = now - startTimeRef.current;
+        const progress = Math.min(1, Math.max(0, elapsed / STEP_DURATION));
+        progressRef.current = progress;
+        setProgress(activeStepRef.current, progress);
+        if (progress >= 1) {
+          const next = (activeStepRef.current + 1) % STEPS.length;
+          activeStepRef.current = next;
+          setActiveStep(next);
+          startTimeRef.current = now;
+          progressRef.current = 0;
+          resetProgress(next);
+        }
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    };
+  }, [inView, isHovered, reducedMotion]);
 
   const handleStepSelect = (index: number) => {
-    setHasClicked(true);
-    setActiveStep(index);
+    progressRef.current = 0;
+    goToStep(index);
   };
 
   return (
@@ -115,29 +180,29 @@ export default function HowItWorks() {
       id="how-it-works"
       data-theme="dark"
       aria-labelledby="how-it-works-heading"
-      className="relative overflow-hidden bg-black py-20 text-white sm:py-28 scroll-mt-[96px]"
+      className="relative overflow-hidden bg-black py-24 text-white sm:py-32 scroll-mt-[96px]"
     >
       <VerticalGuides theme="dark" />
 
       <div className={`relative z-10 ${CONTAINER_CLASS}`}>
         <div
-          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-12"
+          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* Left Column: Typography, Accordion & CTA */}
-          <div>
-            <p className="text-[13px] font-medium tracking-[-0.01em] text-white/45">
+          <div className="lg:col-span-5">
+            <p className="mb-4 text-[13px] font-medium tracking-[0.01em] text-white/45">
               How it works
             </p>
             <h2
               id="how-it-works-heading"
-              className="mt-2 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[42px]"
+              className="text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[38px] lg:text-[42px]"
             >
-              How we run launches end-to-end.
+              <span className="block">How we take launches</span>
+              <span className="block">from footage to feed.</span>
             </h2>
 
-            <div className="mt-10 space-y-5 lg:min-h-[270px]">
+            <div className="mt-8 flex flex-col gap-5">
               {STEPS.map((step, i) => {
                 const isActive = i === activeStep;
                 return (
@@ -146,130 +211,118 @@ export default function HowItWorks() {
                     type="button"
                     onClick={() => handleStepSelect(i)}
                     className="block w-full text-left"
+                    aria-label={`Go to step ${step.number}: ${step.title}`}
                     aria-current={isActive ? "step" : undefined}
                   >
-                    <span
-                      className={`block text-[17px] font-medium transition-colors duration-200 ${isActive
-                        ? "text-white"
-                        : "text-white/30 hover:text-white/60"
+                    <span className="flex items-baseline gap-3">
+                      <span className="w-7 shrink-0 font-sans text-[15px] font-normal tabular-nums text-white/40">
+                        {step.number}
+                      </span>
+                      <span
+                        className={`text-[18px] font-medium tracking-[-0.02em] transition-colors sm:text-[20px] ${
+                          isActive
+                            ? "text-white"
+                            : "text-white/45 hover:text-white/75"
                         }`}
-                    >
-                      {step.number} — {step.title}
+                      >
+                        {step.title}
+                      </span>
                     </span>
 
                     <AnimatePresence initial={false}>
                       {isActive && (
-                        <motion.div
+                        <motion.span
                           key="body"
-                          initial={
-                            reducedMotion
-                              ? false
-                              : { height: 0, opacity: 0 }
-                          }
+                          initial={reducedMotion ? false : { height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
-                          exit={
-                            reducedMotion
-                              ? undefined
-                              : { height: 0, opacity: 0 }
-                          }
-                          transition={{
-                            duration: 0.26,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="overflow-hidden"
+                          exit={reducedMotion ? undefined : { height: 0, opacity: 0 }}
+                          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          className="block overflow-hidden"
                         >
-                          <p className="mt-2.5 max-w-[380px] text-[14px] leading-[1.6] text-white/55">
+                          <span className="mt-2.5 block max-w-[44ch] pl-10 text-[15px] leading-[1.55] text-white/65">
                             {step.body}
-                          </p>
-                        </motion.div>
+                          </span>
+                        </motion.span>
                       )}
                     </AnimatePresence>
                   </button>
                 );
               })}
             </div>
-
-            <div className="mt-10">
-              <ActionButton href={BOOKING_URL} variant="secondary-dark" external>
-                Book a call
-              </ActionButton>
-            </div>
           </div>
 
-          {/* Right Column: Borderless Edge-Blended Image Stage */}
-          <div>
-            <div className="relative aspect-[4/3] w-full select-none overflow-hidden bg-black">
+          <div className="lg:col-span-7">
+            <div
+              className="grid aspect-[4/3] w-full max-h-[540px] place-items-center overflow-hidden lg:aspect-[5/4]"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 76% 74% at 50% 50%, #000 54%, transparent 98%)",
+                maskImage:
+                  "radial-gradient(ellipse 76% 74% at 50% 50%, #000 54%, transparent 98%)",
+              }}
+            >
               {STEPS.map((step, i) => {
                 const isActive = i === activeStep;
+                const deepTone = i === 2 || i === 3;
                 return (
-                  <motion.img
+                  <div
                     key={step.id}
-                    src={step.image}
-                    alt={step.alt}
-                    initial={false}
-                    animate={{
-                      opacity: isActive ? 1 : 0,
-                      scale: isActive || reducedMotion ? 1 : 1.03,
-                    }}
-                    transition={{
-                      duration: reducedMotion ? 0 : 0.45,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className={`absolute inset-0 h-full w-full object-cover brightness-[1.08] contrast-[1.04] ${isActive ? "" : "pointer-events-none"
+                    aria-hidden={!isActive}
+                    className={`col-start-1 row-start-1 h-full w-full transition-all ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      reducedMotion ? "duration-[180ms]" : "duration-[450ms]"
+                    } ${
+                      isActive
+                        ? "pointer-events-auto z-10 opacity-100 scale-100 blur-0"
+                        : "pointer-events-none z-0 opacity-0 scale-[0.97] blur-[10px]"
+                    } ${reducedMotion && !isActive ? "scale-100 blur-0" : ""}`}
+                    style={{ willChange: "opacity, transform, filter" }}
+                  >
+                    <img
+                      src={step.image}
+                      alt={step.alt}
+                      className={`h-full w-full scale-[1.08] object-cover object-center ${
+                        deepTone
+                          ? "brightness-[0.94] contrast-[1.08]"
+                          : "brightness-[1.08] contrast-[1.04]"
                       }`}
-                  />
+                    />
+                  </div>
                 );
               })}
-
-              {/* Tight Edge-Only #000000 Linear Fades (10% stops, center untouched) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#000000_0%,transparent_10%,transparent_90%,#000000_100%)]"
-              />
+                className="pointer-events-none col-start-1 row-start-1 z-20 h-full w-full"
+              >
+                <div className="h-full w-full bg-[linear-gradient(to_bottom,#000_0%,transparent_14%,transparent_86%,#000_100%)]" />
+              </div>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#000000_0%,transparent_10%,transparent_90%,#000000_100%)]"
+                className="pointer-events-none col-start-1 row-start-1 z-20 h-full w-full bg-[linear-gradient(to_right,#000_0%,transparent_12%,transparent_88%,#000_100%)]"
               />
             </div>
 
-            {/* Minimal 4-Segment Progress Bar */}
-            <div className="mt-6 flex items-center justify-center gap-2">
+            <div className="mt-4 flex items-center justify-center gap-2" aria-label="How it works progress">
               {STEPS.map((step, i) => {
                 const isActive = i === activeStep;
-                const isAutoAdvancing =
-                  inView && !isHovered && !hasClicked && !reducedMotion;
-
-                if (!isActive) {
-                  return (
-                    <button
-                      key={step.id}
-                      type="button"
-                      onClick={() => handleStepSelect(i)}
-                      aria-label={`Go to step ${step.number}`}
-                      className="h-[2.5px] w-7 cursor-pointer rounded-full bg-white/15 transition-colors hover:bg-white/35"
-                    />
-                  );
-                }
-
                 return (
                   <button
                     key={step.id}
                     type="button"
                     onClick={() => handleStepSelect(i)}
-                    aria-label={`Go to step ${step.number}`}
-                    className="relative h-[2.5px] w-12 cursor-pointer overflow-hidden rounded-full bg-white/20"
+                    aria-label={`Go to step ${step.number}: ${step.title}`}
+                    aria-pressed={isActive}
+                    className={`relative h-1.5 cursor-pointer overflow-hidden rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+                      isActive ? "w-10 bg-white/20" : "w-5 bg-white/25 hover:bg-white/45"
+                    }`}
                   >
-                    {isAutoAdvancing ? (
-                      <motion.span
-                        key={`fill-${activeStep}`}
-                        initial={{ width: "0%" }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: 6.5, ease: "linear" }}
-                        className="absolute inset-y-0 left-0 rounded-full bg-white"
-                      />
-                    ) : (
-                      <span className="absolute inset-y-0 left-0 w-full rounded-full bg-white" />
-                    )}
+                    <span
+                      ref={(el) => {
+                        fillRefs.current[i] = el;
+                      }}
+                      aria-hidden="true"
+                      className="absolute inset-0 origin-left bg-white"
+                      style={{ transform: "scaleX(0)" }}
+                    />
                   </button>
                 );
               })}

@@ -3,7 +3,7 @@
   max-width: 1240px;
   height: 92px;
   margin-inline: auto;
-  padding-inline: 8px;
+  padding-inline: 0;
 }
 
 .cv-top-inner {
@@ -12,16 +12,12 @@
   align-items: center;
   width: 100%;
   height: 100%;
-  padding-inline: 16px;
+  padding-inline: 24px;
 }
 
 @media (min-width: 640px) {
-  .cv-top-shell {
-    padding-inline: 16px;
-  }
-
   .cv-top-inner {
-    padding-inline: 24px;
+    padding-inline: 40px;
   }
 }
 
@@ -31,7 +27,7 @@
   }
 
   .cv-top-inner {
-    padding-inline: 40px;
+    padding-inline: 48px;
   }
 }
 
@@ -50,7 +46,7 @@
   justify-content: center;
   gap: 1rem;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -196,63 +192,3 @@
   }
 }
 
-.cv-dropdown-panel {
-  width: 238px;
-  max-width: calc(100vw - 48px);
-  border-radius: 12px;
-  padding: 4px;
-  outline: none;
-}
-
-.cv-dropdown-panel--dark {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: rgba(23, 23, 23, 0.95);
-  color: #ffffff;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.cv-dropdown-panel--light {
-  border: 1px solid #ebebeb;
-  background-color: #ffffff;
-  color: #666666;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-}
-
-.cv-dropdown-item {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 32px;
-  border-radius: 6px;
-  padding: 0 12px 0 8px;
-  font-size: 13px;
-  font-weight: 450;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  outline: none;
-  user-select: none;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.cv-dropdown-panel--dark .cv-dropdown-item {
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.cv-dropdown-panel--dark .cv-dropdown-item:hover,
-.cv-dropdown-panel--dark .cv-dropdown-item:focus-visible {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-}
-
-.cv-dropdown-panel--light .cv-dropdown-item {
-  color: #666666;
-}
-
-.cv-dropdown-panel--light .cv-dropdown-item:hover,
-.cv-dropdown-panel--light .cv-dropdown-item:focus-visible {
-  background-color: #f2f2f2;
-  color: #171717;
-}

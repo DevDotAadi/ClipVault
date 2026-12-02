@@ -3,12 +3,12 @@ import { PLATFORMS_LIST_TEXT } from "@/config/site";
 export const FAQS = [
   {
     q: "What does Clip Vault do?",
-    a: `Clip Vault is the short-form distribution arm of Beyond Search. We turn demos, launch videos and founder footage into short clips and post them natively across ${PLATFORMS_LIST_TEXT}.`,
+    a: `Clip Vault is the short-form distribution arm of The Beyond Search. We turn demos, launch videos and founder footage into short clips and post them natively across ${PLATFORMS_LIST_TEXT}.`,
   },
   {
-    q: "Do I need to build with Beyond Search to work with Clip Vault?",
+    q: "Do I need to build with The Beyond Search to work with Clip Vault?",
     a:
-      "No. Clip Vault works with any product or founder. If you build with Beyond Search, we plan the launch alongside the build.",
+      "No. Clip Vault works with any product or founder. If you build with The Beyond Search, we plan the launch alongside the build.",
   },
   {
     q: "What footage do I need?",

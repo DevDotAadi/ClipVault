@@ -7,9 +7,9 @@ import Footer from "@/app/Footer";
 import { BEYOND_SEARCH_URL, BOOKING_URL } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "About — Clip Vault",
+  title: "About | Clip Vault",
   description:
-    "Clip Vault is the short-form distribution arm of Beyond Search—turning launch films, demos, and founder Looms into native reach.",
+    "Clip Vault is the short-form distribution arm of The Beyond Search, turning launch films, demos, and founder Looms into native reach.",
 };
 
 const PRINCIPLES = [
@@ -23,11 +23,11 @@ const PRINCIPLES = [
     number: "02",
     title: "Speed over bloat",
     description:
-      "48h turnaround from raw footage to publish-ready clips with 0h founder editing.",
+      "48h turnaround from raw footage to ready to publish clips with 0h founder editing.",
   },
   {
     number: "03",
-    title: "Built by Beyond Search",
+    title: "Built by The Beyond Search",
     description:
       "Backed by the team building AI search and distribution systems for modern startups.",
   },
@@ -59,9 +59,9 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
               >
-                Beyond Search
+                The Beyond Search
               </a>
-              —turning launch films, demos, and founder Looms into native reach
+              , turning launch films, demos, and founder Looms into native reach
               across X, Reels, Shorts, TikTok, and LinkedIn.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -87,7 +87,7 @@ export default function AboutPage() {
             <div className="flex flex-col gap-6 text-[16px] sm:text-[17px] leading-[1.65] text-black/70">
               <p>
                 Shipping great software used to be the hard part. Today, product
-                velocity is table stakes—distribution is the moat. Too many
+                velocity is table stakes, distribution is the moat. Too many
                 launch films, customer demos, and sharp founder insights get
                 posted once, seen for twelve hours, and buried forever.
               </p>
@@ -107,7 +107,7 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        {/* 3. How We Operate — 3 Core Principles (Light, dashed grid) */}
+        {/* 3. How We Operate: 3 Core Principles (Light, dashed grid) */}
         <Section theme="light" withTopDivider className="py-20 sm:py-24">
           <div className="max-w-[540px]">
             <p className="text-[12.5px] font-medium uppercase tracking-[0.1em] text-black/45">
@@ -139,7 +139,7 @@ export default function AboutPage() {
         <ClosingCta />
       </main>
 
-      <Footer />
+      <Footer withTopDivider={false} />
     </div>
   );
 }

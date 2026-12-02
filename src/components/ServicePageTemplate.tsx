@@ -164,7 +164,7 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
         <ClosingCta />
       </main>
 
-      <Footer />
+      <Footer withTopDivider={false} />
     </div>
   );
 }

@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { FaXTwitter, FaLinkedin } from "react-icons/fa6";
+import { Maximize2 } from "lucide-react";
 import {
   getWeeklyRadar,
   type RadarPlatform,
@@ -10,6 +14,7 @@ import {
 } from "@/content/weekly-radar";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
+import { ActionButton } from "@/components/ui/ActionButton";
 
 const DEFAULT_DATE = new Date("2026-12-01T12:00:00Z");
 
@@ -21,15 +26,9 @@ const PLATFORM_ICON: Record<
   LinkedIn: FaLinkedin,
 };
 
-function ViewsBarIcon() {
+function ViewsBarIcon({ className = "" }: { className?: string }) {
   return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 16 16"
-      fill="currentColor"
-      aria-hidden="true"
-    >
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
       <rect x="2" y="8" width="2.2" height="6" rx="0.6" />
       <rect x="6.9" y="3" width="2.2" height="11" rx="0.6" />
       <rect x="11.8" y="6" width="2.2" height="8" rx="0.6" />
@@ -37,7 +36,239 @@ function ViewsBarIcon() {
   );
 }
 
-export default function WeeklyRadar() {
+function CloseIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  );
+}
+
+function StatIcon({ type }: { type: "replies" | "reposts" | "likes" | "bookmarks" }) {
+  const common = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, className: "text-[#8A8A8A]" };
+  if (type === "replies") return <svg {...common}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>;
+  if (type === "reposts") return <svg {...common}><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>;
+  if (type === "likes") return <svg {...common}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>;
+  return <svg {...common}><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>;
+}
+
+function MetricRow({ entry }: { entry: WeeklyVideoEntry }) {
+  return (
+    <div className="flex items-center justify-between px-0.5 text-[13px] font-normal leading-none text-[#6B6B6B] tabular-nums">
+      {entry.replies && <span className="inline-flex items-center gap-1.5"><StatIcon type="replies" />{entry.replies}</span>}
+      {entry.reposts && <span className="inline-flex items-center gap-1.5"><StatIcon type="reposts" />{entry.reposts}</span>}
+      {entry.likes && <span className="inline-flex items-center gap-1.5"><StatIcon type="likes" />{entry.likes}</span>}
+      {entry.bookmarks && <span className="inline-flex items-center gap-1.5"><StatIcon type="bookmarks" />{entry.bookmarks}</span>}
+    </div>
+  );
+}
+
+function PreviewModal({
+  entry,
+  onClose,
+}: {
+  entry: WeeklyVideoEntry;
+  onClose: () => void;
+}) {
+  const [mounted, setMounted] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const hasPlayableVideo = Boolean(entry.mp4Url) && !videoError;
+  const poster = entry.thumbnailUrl;
+
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      bodyOverflow: body.style.overflow,
+    };
+
+    html.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop?.();
+
+    const preventScroll = (e: Event) => {
+      if (panelRef.current?.contains(e.target as Node)) return;
+      e.preventDefault();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      const blocked = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", " "];
+      if (!blocked.includes(e.key)) return;
+      const target = e.target as HTMLElement | null;
+      const isInteractive = !!target?.closest(
+        'button, a, input, textarea, select, [role="button"]'
+      );
+      if (e.key === " " && isInteractive) return;
+      e.preventDefault();
+    };
+
+    const backdrop = backdropRef.current;
+    backdrop?.addEventListener("wheel", preventScroll, { passive: false });
+    backdrop?.addEventListener("touchmove", preventScroll, { passive: false });
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      backdrop?.removeEventListener("wheel", preventScroll);
+      backdrop?.removeEventListener("touchmove", preventScroll);
+      document.removeEventListener("keydown", onKeyDown);
+
+      html.style.overflow = prev.htmlOverflow;
+      body.style.position = prev.bodyPosition;
+      body.style.top = prev.bodyTop;
+      body.style.left = prev.bodyLeft;
+      body.style.right = prev.bodyRight;
+      body.style.width = prev.bodyWidth;
+      body.style.overflow = prev.bodyOverflow;
+
+      lenis?.start?.();
+      window.scrollTo({ top: scrollY, behavior: "instant" as ScrollBehavior });
+    };
+  }, [onClose]);
+
+  if (!mounted) return null;
+
+  const modal = (
+    <motion.div
+      ref={backdropRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${entry.authorName} launch preview`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-4 backdrop-blur-xl sm:p-6 overscroll-contain"
+    >
+      <motion.div
+        ref={panelRef}
+        initial={{ opacity: 0, scale: 0.965, y: 10, filter: "blur(10px)" }}
+        animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+        exit={{ opacity: 0, scale: 0.985, y: 6, filter: "blur(6px)" }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-[560px] max-h-[92vh] overflow-hidden max-sm:overflow-y-auto sm:overflow-visible rounded-[22px] bg-white/95 backdrop-blur-2xl shadow-[0_32px_80px_rgba(0,0,0,0.28)] ring-1 ring-black/[0.08]"
+        style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-dashed border-black/[0.08] px-5 py-3.5">
+          <div className="flex min-w-0 items-center gap-3">
+            {entry.avatarUrl ? (
+              <Image src={entry.avatarUrl} alt={entry.authorName} width={32} height={32} unoptimized className="h-8 w-8 shrink-0 rounded-full bg-[#EFEFEF] object-cover" />
+            ) : (
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[12px] font-medium text-white">{entry.authorName.charAt(0).toUpperCase()}</div>
+            )}
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="truncate text-[14px] font-medium text-[#171717]">{entry.authorName}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#1D9BF0" aria-hidden="true" className="shrink-0"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z" /></svg>
+              </div>
+              <p className="truncate text-[12.5px] text-black/45">{entry.handle} · {entry.dateLabel}{entry.followers ? ` · ${entry.followers}` : ""}</p>
+            </div>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close preview" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.05] text-black/60 transition-colors hover:bg-black/[0.10] hover:text-black cursor-pointer">
+            <CloseIcon />
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-3 px-5 py-3.5">
+          <p className="text-[14px] leading-[1.45] tracking-[-0.01em] text-black/90">{entry.postCopy}</p>
+
+          <div className="relative aspect-video max-h-[38vh] w-full overflow-hidden rounded-[14px] bg-black">
+            {hasPlayableVideo ? (
+              <video
+                src={entry.mp4Url}
+                poster={poster}
+                muted
+                autoPlay
+                loop
+                playsInline
+                controls={false}
+                onError={() => setVideoError(true)}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <>
+                <Image src={poster} alt={entry.postCopy} fill unoptimized className="object-cover" />
+                {entry.views && (
+                  <span className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold leading-none tabular-nums text-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur-sm">
+                    <ViewsBarIcon />
+                    {entry.views}
+                  </span>
+                )}
+              </>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4 text-[12.5px] text-black/45 tabular-nums">
+              {entry.replies && <span className="inline-flex items-center gap-1.5"><StatIcon type="replies" />{entry.replies}</span>}
+              {entry.reposts && <span className="inline-flex items-center gap-1.5"><StatIcon type="reposts" />{entry.reposts}</span>}
+              {entry.likes && <span className="inline-flex items-center gap-1.5"><StatIcon type="likes" />{entry.likes}</span>}
+              {entry.bookmarks && <span className="inline-flex items-center gap-1.5"><StatIcon type="bookmarks" />{entry.bookmarks}</span>}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {entry.tags.slice(0, 3).map((tag) => (
+                <span key={tag} className="inline-flex h-[21px] items-center rounded-[6px] bg-black/[0.06] px-2 text-[11px] font-medium text-[#666666]">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-dashed border-black/[0.08] px-5 py-3">
+          <p className="mb-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-black/50">WHY IT WORKED</p>
+          <p className="font-sans text-[14px] font-normal leading-[1.55] tracking-[-0.01em] text-black/80">{entry.summary}</p>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t border-dashed border-black/[0.08] px-5 py-3.5">
+          <a
+            href={entry.platformUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-sans text-[13.5px] font-normal tracking-[-0.01em] text-[#525252] transition-colors hover:text-[#111111] sm:text-[14px]"
+          >
+            View original post
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <ActionButton href={`/radar/${entry.slug}`} variant="primary-light" onClick={onClose}>
+            Read full breakdown
+          </ActionButton>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+
+  return createPortal(modal, document.body);
+}
+
+export default function WeeklyRadar({
+  variant = "home",
+  hideHeading = false,
+}: {
+  variant?: "home" | "page";
+  hideHeading?: boolean;
+}) {
   const [radar, setRadar] = useState(() => getWeeklyRadar(DEFAULT_DATE));
   const [expanded, setExpanded] = useState(false);
   const [expandedTags, setExpandedTags] = useState<Record<string, boolean>>({});
@@ -48,24 +279,8 @@ export default function WeeklyRadar() {
     return () => clearTimeout(id);
   }, []);
 
-  useEffect(() => {
-    if (!activeVideo) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveVideo(null);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [activeVideo]);
-
-  const visibleItems = expanded ? radar.items : radar.items.slice(0, 3);
-
-  const handleCardAction = (entry: WeeklyVideoEntry) => {
-    if (entry.mp4Url) {
-      setActiveVideo(entry);
-      return;
-    }
-    window.open(entry.platformUrl, "_blank", "noopener,noreferrer");
-  };
+  const isHome = variant === "home";
+  const visibleItems = isHome && !expanded ? radar.items.slice(0, 3) : radar.items;
 
   return (
     <Section
@@ -74,20 +289,21 @@ export default function WeeklyRadar() {
       labelledBy="weekly-radar-heading"
       withTopDivider
     >
-      <Reveal>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2
-            id="weekly-radar-heading"
-            className="text-[clamp(22px,2vw,26px)] font-medium tracking-[-0.03em] leading-[1.15] text-[#171717]"
-          >
-            Launches on our radar
-          </h2>
-
-          <p className="text-[12px] font-normal text-[#7d7d7d]">
-            {radar.weekLabel}
-          </p>
-        </div>
-      </Reveal>
+      {!hideHeading && (
+        <Reveal>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2
+              id="weekly-radar-heading"
+              className="text-[clamp(22px,2vw,26px)] font-medium tracking-[-0.03em] leading-[1.15] text-[#171717]"
+            >
+              Launches on our radar
+            </h2>
+            <p className="text-[12px] font-normal text-[#7d7d7d]">
+              {radar.weekLabel}
+            </p>
+          </div>
+        </Reveal>
+      )}
 
       <div className="mt-6 -mx-3 sm:-mx-4 grid grid-cols-1 gap-x-4 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         {visibleItems.map((entry) => {
@@ -95,96 +311,45 @@ export default function WeeklyRadar() {
           return (
             <article
               key={entry.id}
-              className="group/card relative isolate flex w-full cursor-pointer flex-col rounded-[8px] p-3 sm:p-4 text-left outline-none transition-colors duration-150 ease-[ease] hover:bg-[#F5F5F5] has-[.card-trigger:focus-visible]:bg-[#F5F5F5] motion-reduce:transition-none"
+              onClick={() => setActiveVideo(entry)}
+              className="group/card relative isolate flex w-full cursor-pointer flex-col rounded-[8px] p-3 sm:p-4 text-left outline-none transition-colors duration-150 ease-[ease] hover:bg-[#F5F5F5] has-[.card-trigger:focus-visible]:bg-[#F5F5F5] focus-visible:ring-2 focus-visible:ring-black/20 motion-reduce:transition-none"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveVideo(entry); } }}
+              aria-label={`Open ${entry.authorName} launch preview`}
             >
-              {/* Header row */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {entry.avatarUrl ? (
-                    <Image
-                      src={entry.avatarUrl}
-                      alt={entry.authorName}
-                      width={36}
-                      height={36}
-                      unoptimized
-                      className="h-9 w-9 shrink-0 rounded-full object-cover bg-[#EFEFEF]"
-                    />
+                    <Image src={entry.avatarUrl} alt={entry.authorName} width={36} height={36} unoptimized className="h-9 w-9 shrink-0 rounded-full object-cover bg-[#EFEFEF]" />
                   ) : (
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[13px] font-medium text-white">
-                      {entry.authorName.charAt(0).toUpperCase()}
-                    </div>
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[13px] font-medium text-white">{entry.authorName.charAt(0).toUpperCase()}</div>
                   )}
-
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <button
-                        type="button"
-                        onClick={() => handleCardAction(entry)}
-                        aria-label={`Play ${entry.authorName} launch video`}
-                        className="card-trigger cursor-pointer truncate text-left text-[14px] font-medium text-[#171717] outline-none after:absolute after:inset-0 after:z-[1] after:rounded-[8px] focus-visible:after:ring-2 focus-visible:after:ring-black/20"
-                      >
-                        {entry.authorName}
-                      </button>
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="#1D9BF0"
-                        aria-hidden="true"
-                        className="shrink-0"
-                      >
-                        <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z" />
-                      </svg>
-                      <span className="shrink-0 truncate text-[12px] text-[#7d7d7d]">
-                        {entry.dateLabel}
-                      </span>
+                      <span className="truncate text-left text-[14px] font-medium text-[#171717]">{entry.authorName}</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="#1D9BF0" aria-hidden="true" className="shrink-0"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z" /></svg>
+                      <span className="shrink-0 truncate text-[12px] text-[#7d7d7d]">{entry.dateLabel}</span>
                     </div>
-                    <p className="truncate text-[12px] text-[#7d7d7d]">
-                      {entry.handle}
-                      {entry.followers ? ` · ${entry.followers}` : ""}
-                    </p>
+                    <p className="truncate text-[12px] text-[#7d7d7d]">{entry.handle}{entry.followers ? ` · ${entry.followers}` : ""}</p>
                   </div>
                 </div>
-
-                {/* Top-right platform -> expand icon morph (1:1 launchvideo.com) */}
-                <span
-                  aria-hidden="true"
-                  className="relative mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center"
-                >
-                  <span className="absolute inset-0 flex items-center justify-center text-[#7d7d7d] opacity-70 transition-[opacity,filter,transform] duration-150 ease-[ease] group-hover/card:scale-95 group-hover/card:blur-[1px] group-hover/card:opacity-0 group-has-[.card-trigger:focus-visible]/card:scale-95 group-has-[.card-trigger:focus-visible]/card:blur-[1px] group-has-[.card-trigger:focus-visible]/card:opacity-0 motion-reduce:transition-none">
+                <span aria-hidden="true" className="relative mt-1 h-4 w-4 shrink-0 text-[#7d7d7d]">
+                  <span className="absolute inset-0 flex items-center justify-center opacity-100 scale-100 transition-all duration-200 group-hover/card:opacity-0 group-hover/card:scale-75">
                     <Icon size={14} aria-hidden />
                   </span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 18 18"
-                    aria-hidden="true"
-                    className="absolute inset-0 h-3.5 w-3.5 scale-95 text-[#666666] opacity-0 blur-[1px] transition-[opacity,filter,transform] duration-150 ease-[ease] group-hover/card:scale-100 group-hover/card:opacity-100 group-hover/card:blur-none group-has-[.card-trigger:focus-visible]/card:scale-100 group-has-[.card-trigger:focus-visible]/card:opacity-100 group-has-[.card-trigger:focus-visible]/card:blur-none motion-reduce:transition-none"
-                  >
-                    <path
-                      fill="currentColor"
-                      d="M15.25 2h-4.5a.75.75 0 0 0 0 1.5h2.69l-3.22 3.22a.75.75 0 0 0 1.06 1.061l3.22-3.22V7.25a.75.75 0 0 0 1.5 0v-4.5a.75.75 0 0 0-.75-.75M7.781 10.22a.75.75 0 0 0-1.061 0L3.5 13.44v-2.689a.75.75 0 0 0-1.5 0v4.5c0 .414.336.75.75.75h4.501a.75.75 0 0 0 0-1.5H4.562l3.22-3.22a.75.75 0 0 0-.001-1.06"
-                    />
-                  </svg>
+                  <span className="absolute inset-0 flex items-center justify-center opacity-0 scale-75 text-black/60 transition-all duration-200 group-hover/card:opacity-100 group-hover/card:scale-100">
+                    <Maximize2 className="h-3.5 w-3.5 stroke-[2]" aria-hidden />
+                  </span>
                 </span>
               </div>
 
-              {/* Clean 2-line copy */}
               <p className="mt-3 min-h-[40px] text-[14px] font-normal leading-[1.45] text-[#444444] line-clamp-2">
                 {entry.postCopy}
               </p>
 
-              {/* Clean curved thumbnail (no zoom on hover, no dark outline, Safari-safe clipping) */}
               <div className="relative isolate mt-4 block aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-[#EFEFEF] shadow-[0_4px_16px_rgba(0,0,0,0.07)]">
-                <Image
-                  src={entry.thumbnailUrl}
-                  alt={entry.postCopy}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover"
-                />
-
+                <Image src={entry.thumbnailUrl} alt={entry.postCopy} fill unoptimized sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
                 {entry.views && (
                   <span className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold leading-none tabular-nums text-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
                     <ViewsBarIcon />
@@ -193,125 +358,21 @@ export default function WeeklyRadar() {
                 )}
               </div>
 
-              {/* Engagement stats row (1:1 with launchvideo.com) */}
-              <div className="mt-4 flex items-center justify-between px-0.5 text-[13px] font-normal leading-none text-[#6B6B6B] tabular-nums">
-                {entry.replies && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      className="text-[#8A8A8A]"
-                    >
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                    {entry.replies}
-                  </span>
-                )}
-                {entry.reposts && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      className="text-[#8A8A8A]"
-                    >
-                      <polyline points="17 1 21 5 17 9" />
-                      <path d="M3 11V9a4 4 0 0 1 4-4h14" />
-                      <polyline points="7 23 3 19 7 15" />
-                      <path d="M21 13v2a4 4 0 0 1-4 4H3" />
-                    </svg>
-                    {entry.reposts}
-                  </span>
-                )}
-                {entry.likes && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      className="text-[#8A8A8A]"
-                    >
-                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                    </svg>
-                    {entry.likes}
-                  </span>
-                )}
-                {entry.bookmarks ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      className="text-[#8A8A8A]"
-                    >
-                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                    </svg>
-                    {entry.bookmarks}
-                  </span>
-                ) : (
-                  <a
-                    href={entry.platformUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[12px] hover:text-[#171717] transition-colors"
-                  >
-                    View post ↗
-                  </a>
-                )}
+              <div className="mt-4">
+                <MetricRow entry={entry} />
               </div>
 
-              {/* Tags (2 + overflow pill) */}
               <div className="mt-4 flex flex-wrap gap-1.5">
-                {(expandedTags[entry.id]
-                  ? entry.tags
-                  : entry.tags.slice(0, 2)
-                ).map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex h-[21px] items-center rounded-[6px] bg-black/[0.06] px-2 text-[11px] font-medium text-[#666666]"
-                  >
-                    {tag}
-                  </span>
+                {(expandedTags[entry.id] ? entry.tags : entry.tags.slice(0, 2)).map((tag) => (
+                  <span key={tag} className="inline-flex h-[21px] items-center rounded-[6px] bg-black/[0.06] px-2 text-[11px] font-medium text-[#666666]">{tag}</span>
                 ))}
                 {entry.tags.length > 2 && (
                   <button
                     type="button"
-                    onClick={() =>
-                      setExpandedTags((prev) => ({
-                        ...prev,
-                        [entry.id]: !prev[entry.id],
-                      }))
-                    }
+                    onClick={(e) => { e.stopPropagation(); setExpandedTags((prev) => ({ ...prev, [entry.id]: !prev[entry.id] })); }}
                     className="relative z-10 inline-flex h-[21px] cursor-pointer items-center rounded-[6px] bg-black/[0.06] px-2 text-[11px] font-medium text-[#666666] outline-none transition-colors duration-150 ease-[ease] hover:bg-black/[0.12] hover:text-[#171717] focus-visible:ring-2 focus-visible:ring-black/25 motion-reduce:transition-none"
                   >
-                    {expandedTags[entry.id]
-                      ? "Less"
-                      : `+${entry.tags.length - 2}`}
+                    {expandedTags[entry.id] ? "Less" : `+${entry.tags.length - 2}`}
                   </button>
                 )}
               </div>
@@ -320,87 +381,17 @@ export default function WeeklyRadar() {
         })}
       </div>
 
-      {radar.items.length > 3 && (
+      {isHome && (
         <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[40px] bg-[#F2F2F2] px-4 text-[13px] leading-none font-medium text-[#171717] outline-none transition-colors duration-150 ease-[ease] hover:bg-[#EBEBEB] focus-visible:ring-[3px] focus-visible:ring-black/20 motion-reduce:transition-none"
-          >
-            {expanded ? "Show less" : "View more"}
-          </button>
+          <ActionButton href="/radar" variant="secondary-light">
+            View more
+          </ActionButton>
         </div>
       )}
 
-      {/* Clean Video Player Modal */}
-      {activeVideo && activeVideo.mp4Url && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeVideo.authorName} launch video player`}
-          onClick={() => setActiveVideo(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-6 backdrop-blur-md"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[880px] rounded-[20px] border border-white/20 bg-white/10 p-2.5 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
-          >
-            <div className="flex items-center justify-between gap-4 px-2.5 pb-2.5 pt-1 text-white">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="truncate text-[13px] font-medium">
-                  {activeVideo.authorName}
-                </span>
-                <span className="text-[12px] text-white/65">
-                  {activeVideo.handle}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <a
-                  href={activeVideo.platformUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-7 items-center gap-1 rounded-full border border-white/25 bg-white/15 px-3 text-[12px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/25"
-                >
-                  Open on {activeVideo.platform}
-                </a>
-                <button
-                  type="button"
-                  aria-label="Close video player"
-                  onClick={() => setActiveVideo(null)}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25 cursor-pointer"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[10px] bg-black">
-              <video
-                src={activeVideo.mp4Url}
-                poster={activeVideo.thumbnailUrl}
-                controls
-                autoPlay
-                playsInline
-                className="absolute inset-0 h-full w-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {activeVideo && <PreviewModal entry={activeVideo} onClose={() => setActiveVideo(null)} />}
+      </AnimatePresence>
     </Section>
   );
 }

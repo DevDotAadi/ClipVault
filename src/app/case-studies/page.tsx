@@ -9,7 +9,7 @@ import {
 } from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "Case Studies — Clip Vault",
+  title: "Case Studies | Clip Vault",
   description:
     "Distribution breakdowns and measurable launch outcomes across AI, SaaS, and consumer products.",
 };
@@ -43,7 +43,7 @@ export default function CaseStudiesPage() {
         <ClosingCta />
       </main>
 
-      <Footer />
+      <Footer withTopDivider={false} />
     </div>
   );
 }

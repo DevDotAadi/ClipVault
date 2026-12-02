@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { AskAiRow } from "@/components/AskAiRow";
-import { CONTACT_EMAIL, PLATFORMS_LIST_TEXT } from "@/config/site";
+import AskAISummary from "@/components/AskAISummary";
+import { CONTACT_EMAIL } from "@/config/site";
 import {
   CONTAINER_CLASS,
   HorizontalDivider,
   VerticalGuides,
 } from "@/components/Section";
-import "./faq.css";
 
 interface FAQItemData {
   id: string;
@@ -20,36 +19,36 @@ const FAQS: FAQItemData[] = [
   {
     id: "what-we-do",
     q: "What does Clip Vault do?",
-    a: `Clip Vault turns your startup's launch video, product demo, or founder interview into high-retention short-form clips and distributes them natively across ${PLATFORMS_LIST_TEXT}.`,
+    a: "We turn product launches, demos, and founder footage into native distribution across every major feed. We run three core programs: Launch Sprints for major releases, Clipping & UGC for daily volume, and Founder Media to build executive reach.",
   },
   {
     id: "new-footage",
-    q: "Do I need to shoot new footage?",
-    a: "No. Send us your existing launch video, Loom demo, podcast episode, or raw screen recording. We handle clipping, pacing, captions, hooks, and platform-native formatting end to end.",
+    q: "Do we need to shoot new footage?",
+    a: "No. Most teams start by sending existing product demos, keynotes, podcasts, or quick founder Looms. If you want fresh footage for a launch or founder series, we handle the brief and framing so recording takes minutes.",
   },
   {
     id: "platforms",
     q: "Which platforms do you distribute on?",
-    a: `We tailor and publish every clip natively for ${PLATFORMS_LIST_TEXT}, each formatted for that platform's aspect ratio, pacing, and algorithm.`,
+    a: "X, Instagram Reels, TikTok, YouTube Shorts, and LinkedIn. Every cut is edited, paced, and formatted natively for each feed rather than reposted blindly.",
   },
   {
     id: "turnaround",
     q: "How fast is the turnaround?",
-    a: "Your first batch of launch-ready clips is delivered within 48 to 72 hours of receiving your source footage, timed to hit peak momentum around your launch window.",
+    a: "48 hours from raw footage to final cuts. For Launch Sprints, we map hooks ahead of release day so every clip is queued and ready before your announcement goes live.",
   },
   {
     id: "approval",
     q: "Do we approve clips before they go live?",
-    a: "Yes. Every clip goes through a clean review queue where you can approve, request tweaks, or swap hooks before anything is published.",
+    a: "Yes. Every clip lands in a simple review queue where you can approve or leave timestamped notes in seconds. Once you sign off, we handle scheduling, publishing, and ongoing hook testing.",
   },
   {
     id: "get-started",
-    q: "How do I get started with Clip Vault?",
-    a: "Book a quick intro call. We'll review your upcoming launch or existing video assets, map out your clip volume and distribution cadence, and get your first batch rolling.",
+    q: "How do we get started?",
+    a: "Book a call with our team. We audit your upcoming launch or existing footage, map the right sprint or monthly cadence, and start shipping within your first week.",
   },
 ];
 
-function PlusMinusIcon() {
+function PlusMinusIcon({ open }: { open: boolean }) {
   return (
     <svg
       width="16"
@@ -61,9 +60,20 @@ function PlusMinusIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className="shrink-0 text-black/45"
     >
       <line x1="5" y1="12" x2="19" y2="12" />
-      <line className="faq-icon-vertical" x1="12" y1="5" x2="12" y2="19" />
+      <line
+        x1="12"
+        y1="5"
+        x2="12"
+        y2="19"
+        className="origin-center transition-[transform,opacity] duration-[420ms,300ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{
+          transform: open ? "rotate(90deg)" : "rotate(0deg)",
+          opacity: open ? 0 : 1,
+        }}
+      />
     </svg>
   );
 }
@@ -71,85 +81,95 @@ function PlusMinusIcon() {
 export default function FAQSection() {
   const [openId, setOpenId] = useState<string>("");
 
-  const handleToggle = (id: string) => {
-    setOpenId((prev) => (prev === id ? "" : id));
-  };
-
   return (
     <section
       id="faq"
       data-theme="light"
-      className="faq"
+      className="relative overflow-hidden bg-[var(--color-paper)] text-[#111111] font-sans scroll-mt-24"
       aria-labelledby="faq-heading"
     >
       <HorizontalDivider theme="light" className="absolute top-0" />
       <VerticalGuides theme="light" />
 
-      <div className={CONTAINER_CLASS}>
-        <div className="faq__frame">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-16 items-start">
-            <div>
-              <h2 id="faq-heading" className="faq__headline">
-                Frequently
-                <br />
-                asked questions
-              </h2>
+      <div className={`${CONTAINER_CLASS} relative z-10 py-[88px] lg:py-[120px]`}>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <h2
+              id="faq-heading"
+              className="text-[36px] sm:text-[42px] font-medium leading-[1.08] tracking-[-0.03em] text-black"
+            >
+              Frequently asked
+              <br />
+              questions
+            </h2>
 
-              <p className="mt-10 text-[14px] font-normal leading-[1.4] text-[#666666]">
-                Anything else? Reach out at
-              </p>
-
+            <p className="mt-5 text-[14px] leading-[1.5] text-black/55">
+              Anything else? Reach out at
+              <br />
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="mt-4 inline-flex h-[32px] items-center rounded-full bg-[#F2F2F2] px-4 text-[13px] font-medium text-[#171717] transition-colors duration-150 hover:bg-[#E8E8E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717]"
+                className="text-black/80 hover:text-black underline underline-offset-4 transition-colors"
               >
                 {CONTACT_EMAIL}
               </a>
+            </p>
 
-              <div className="mt-10">
-                <AskAiRow theme="light" />
-              </div>
+            <div className="mt-8">
+              <AskAISummary />
             </div>
+          </div>
 
-            <div>
-              <div className="faq__accordion">
-                {FAQS.map((item) => {
-                  const isOpen = openId === item.id;
-                  return (
-                    <div
-                      key={item.id}
-                      className={`faq-row${isOpen ? " is-open" : ""}`}
+          <div className="lg:col-span-7">
+            <div className="flex flex-col gap-2">
+              {FAQS.map((item) => {
+                const isOpen = openId === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-[12px] bg-black/[0.035] transition-colors hover:bg-black/[0.055]"
+                  >
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-a-${item.id}`}
+                      id={`faq-q-${item.id}`}
+                      onClick={() => setOpenId((prev) => (prev === item.id ? "" : item.id))}
                     >
-                      <button
-                        type="button"
-                        className="faq-question"
-                        aria-expanded={isOpen}
-                        aria-controls={`faq-a-${item.id}`}
-                        id={`faq-q-${item.id}`}
-                        onClick={() => handleToggle(item.id)}
-                      >
-                        <span>{item.q}</span>
-                        <span className="faq-icon" aria-hidden="true">
-                          <PlusMinusIcon />
-                        </span>
-                      </button>
+                      <span className="text-[15px] font-medium tracking-[-0.01em] text-black">
+                        {item.q}
+                      </span>
+                      <PlusMinusIcon open={isOpen} />
+                    </button>
 
-                      <div
-                        id={`faq-a-${item.id}`}
-                        role="region"
-                        aria-labelledby={`faq-q-${item.id}`}
-                        className="faq-answer-wrap"
-                      >
-                        <div className="faq-answer-inner">
-                          <div className="faq-answer">
-                            <p>{item.a}</p>
-                          </div>
+                    <div
+                      id={`faq-a-${item.id}`}
+                      role="region"
+                      aria-labelledby={`faq-q-${item.id}`}
+                      className="grid transition-[grid-template-rows] duration-[580ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                    >
+                      <div className="overflow-hidden">
+                        <div
+                          className="px-5 pb-4"
+                          style={{
+                            opacity: isOpen ? 1 : 0,
+                            filter: isOpen ? "blur(0px)" : "blur(8px)",
+                            transform: isOpen ? "translateY(0)" : "translateY(-6px)",
+                            transition: isOpen
+                              ? "opacity 550ms cubic-bezier(0.16,1,0.3,1) 70ms, filter 550ms cubic-bezier(0.16,1,0.3,1) 70ms, transform 550ms cubic-bezier(0.16,1,0.3,1) 70ms"
+                              : "opacity 340ms cubic-bezier(0.16,1,0.3,1), filter 340ms cubic-bezier(0.16,1,0.3,1), transform 340ms cubic-bezier(0.16,1,0.3,1)",
+                          }}
+                        >
+                          <p className="text-[14px] leading-[1.6] text-black/60">
+                            {item.a}
+                          </p>
                         </div>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,31 +1,43 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { VerticalGuides } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
+type ReelConfig = {
+  from: number;
+  to: number;
+  direction: "up" | "down";
+  cycle?: boolean;
+};
+
 type StatItem = {
-  digits: string;
+  reels: ReelConfig[];
   suffix: string;
   caption: string;
 };
 
 const STATS: StatItem[] = [
   {
-    digits: "48",
+    reels: [
+      { from: 0, to: 4, direction: "up" },
+      { from: 0, to: 8, direction: "up" },
+    ],
     suffix: "h",
-    caption: "Turnaround from raw footage to publish-ready cuts",
+    caption: "Turnaround from raw footage to ready to publish cuts",
   },
   {
-    digits: "60",
+    reels: [
+      { from: 0, to: 6, direction: "up" },
+      { from: 0, to: 0, direction: "up", cycle: true },
+    ],
     suffix: "+",
-    caption: "Native short-form clips shipped across every feed",
+    caption: "Native vertical clips shipped across every feed",
   },
   {
-    digits: "0",
+    reels: [{ from: 8, to: 0, direction: "down" }],
     suffix: "h",
-    caption: "Founder editing time—drop a Loom, we handle the rest",
+    caption: "Founder editing time, drop a Loom, we handle the rest",
   },
 ];
 
@@ -45,121 +57,132 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
-function buildDigitSequence(target: string): string[] {
-  const targetNum = Number(target);
-  const seq: string[] = [];
-  for (let i = 5; i >= 1; i--) {
-    seq.push(String((targetNum - i + 10) % 10));
+function buildReelDigits(reel: ReelConfig): number[] {
+  if (reel.cycle) {
+    return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
   }
-  seq.push(target);
-  return seq;
+  if (reel.direction === "down") {
+    const digits: number[] = [];
+    for (let d = reel.from; d >= reel.to; d--) digits.push(d);
+    return digits;
+  }
+  const digits: number[] = [];
+  for (let d = reel.from; d <= reel.to; d++) digits.push(d);
+  return digits;
 }
 
-function FlipBookDigit({
-  target,
+function RollingDigit({
+  reel,
+  animate,
   delayMs,
-  triggerCount,
   reducedMotion,
 }: {
-  target: string;
+  reel: ReelConfig;
+  animate: boolean;
   delayMs: number;
-  triggerCount: number;
   reducedMotion: boolean;
 }) {
-  const [step, setStep] = useState<{ char: string; key: number }>({
-    char: target,
-    key: 0,
-  });
-
-  useEffect(() => {
-    if (reducedMotion || triggerCount === 0) return;
-
-    const seq = buildDigitSequence(target);
-    const timers: number[] = [];
-
-    const startTimer = window.setTimeout(() => {
-      for (let i = 0; i < seq.length; i++) {
-        const nextChar = seq[i];
-        const t = window.setTimeout(() => {
-          setStep((prev) => ({ char: nextChar, key: prev.key + 1 }));
-        }, i * 70);
-        timers.push(t);
-      }
-    }, delayMs);
-
-    timers.push(startTimer);
-
-    return () => {
-      for (const id of timers) window.clearTimeout(id);
-    };
-  }, [target, delayMs, triggerCount, reducedMotion]);
-
-  if (reducedMotion) {
-    return <span className="inline-block">{target}</span>;
-  }
+  const digits = buildReelDigits(reel);
+  const targetIndex = digits.length - 1;
+  const active = animate && !reducedMotion;
+  const offset = active ? targetIndex : 0;
+  const showFinal = reducedMotion;
 
   return (
-    <span className="inline-block [perspective:500px] overflow-visible">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={step.key}
-          initial={{ rotateX: 75, opacity: 0, y: -8 }}
-          animate={{ rotateX: 0, opacity: 1, y: 0 }}
-          exit={{ rotateX: -75, opacity: 0, y: 8 }}
-          transition={{ duration: 0.085, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block origin-bottom"
-        >
-          {step.char}
-        </motion.span>
-      </AnimatePresence>
+    <span
+      className="inline-flex h-[1em] flex-col overflow-hidden leading-none tabular-nums font-sans"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%)",
+        maskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%)",
+      }}
+    >
+      <span
+        className="block will-change-transform"
+        style={{
+          transform: showFinal
+            ? `translateY(-${targetIndex}em)`
+            : `translateY(-${offset}em)`,
+          transition: active
+            ? `transform 1000ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`
+            : "none",
+        }}
+      >
+        {digits.map((digit, i) => (
+          <span
+            key={`${digit}-${i}`}
+            className="block h-[1em] leading-none"
+            aria-hidden={i !== targetIndex}
+          >
+            {digit}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }
 
-function FlipBookStat({
+function RollingMetric({
+  stat,
+  colIndex,
+  animate,
+  reducedMotion,
+}: {
+  stat: StatItem;
+  colIndex: number;
+  animate: boolean;
+  reducedMotion: boolean;
+}) {
+  const colDelay = colIndex * 110;
+
+  return (
+    <span
+      className="inline-flex items-baseline justify-center font-sans tabular-nums"
+      aria-label={`${stat.reels.map((r) => r.to).join("")}${stat.suffix}`}
+    >
+      {stat.reels.map((reel, i) => (
+        <RollingDigit
+          key={i}
+          reel={reel}
+          animate={animate}
+          delayMs={colDelay + i * 80}
+          reducedMotion={reducedMotion}
+        />
+      ))}
+      <span className="inline-block leading-none">{stat.suffix}</span>
+    </span>
+  );
+}
+
+function MetricColumn({
   stat,
   index,
-  baseDelayMs,
-  inViewTrigger,
+  inView,
   reducedMotion,
 }: {
   stat: StatItem;
   index: number;
-  baseDelayMs: number;
-  inViewTrigger: number;
+  inView: boolean;
   reducedMotion: boolean;
 }) {
-  const [replayCount, setReplayCount] = useState(0);
-  const triggerCount = inViewTrigger > 0 ? inViewTrigger + replayCount : 0;
-
   return (
     <div className="relative flex flex-col items-center px-4 text-center">
       {index > 0 && (
         <span
           aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-14 border-l border-dashed border-black/[0.14]"
+          className="hidden sm:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-14 w-px bg-[linear-gradient(to_bottom,rgba(0,0,0,0.15)_50%,transparent_50%)] bg-[length:1px_10px] bg-repeat-y"
         />
       )}
 
-      <button
-        type="button"
-        onClick={() => setReplayCount((c) => c + 1)}
-        aria-label={`${stat.digits}${stat.suffix} — replay animation`}
-        className="inline-flex cursor-pointer items-baseline justify-center text-[38px] font-medium leading-none tracking-[-0.03em] text-black tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-offset-4 sm:text-[44px]"
-      >
-        <span className="inline-flex">
-          {stat.digits.split("").map((digit, idx) => (
-            <FlipBookDigit
-              key={`${idx}-${digit}`}
-              target={digit}
-              delayMs={replayCount > 0 ? idx * 60 : baseDelayMs + idx * 60}
-              triggerCount={triggerCount}
-              reducedMotion={reducedMotion}
-            />
-          ))}
-        </span>
-        <span>{stat.suffix}</span>
-      </button>
+      <div className="inline-flex cursor-default items-baseline justify-center text-[38px] font-medium leading-none tracking-[-0.03em] text-black sm:text-[44px]">
+        <RollingMetric
+          stat={stat}
+          colIndex={index}
+          animate={inView}
+          reducedMotion={reducedMotion}
+        />
+      </div>
 
       <p className="mx-auto mt-3 max-w-[220px] text-[13px] leading-[1.45] text-black/55">
         {stat.caption}
@@ -170,7 +193,7 @@ function FlipBookStat({
 
 export default function Results() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [inViewTrigger, setInViewTrigger] = useState(0);
+  const [inView, setInView] = useState(false);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -184,7 +207,7 @@ export default function Results() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInViewTrigger((c) => (c === 0 ? 1 : c));
+          setInView(true);
           observer.disconnect();
         }
       },
@@ -205,7 +228,6 @@ export default function Results() {
     >
       <VerticalGuides theme="light" />
 
-      {/* Centered Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1040px] px-6 py-14 text-center sm:px-10 sm:py-16">
         <Reveal>
           <h2
@@ -220,12 +242,11 @@ export default function Results() {
 
         <div className="mt-9 grid grid-cols-1 items-start gap-8 sm:mt-10 sm:grid-cols-3 sm:gap-0">
           {STATS.map((stat, idx) => (
-            <FlipBookStat
+            <MetricColumn
               key={stat.caption}
               stat={stat}
               index={idx}
-              baseDelayMs={idx * 100}
-              inViewTrigger={inViewTrigger}
+              inView={inView}
               reducedMotion={reducedMotion}
             />
           ))}

@@ -9,7 +9,7 @@ import {
 } from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "Weekly Radar — Clip Vault",
+  title: "Weekly Radar | Clip Vault",
   description:
     "Launches on our radar: the sharpest product launches, founder demos, and distribution plays tracked weekly by Clip Vault.",
 };
@@ -39,11 +39,11 @@ export default function RadarPage() {
           </div>
         </section>
 
-        <WeeklyRadar />
+        <WeeklyRadar variant="page" hideHeading />
         <ClosingCta />
       </main>
 
-      <Footer />
+      <Footer withTopDivider={false} />
     </div>
   );
 }

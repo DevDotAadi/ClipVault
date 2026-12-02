@@ -23,10 +23,9 @@ import { BEYOND_SEARCH_URL, BOOKING_URL } from "@/config/site";
 import "./navbar.css";
 
 const SERVICE_LINKS = [
-  { href: "/services/launch-sprints", label: "Launch Week Sprints" },
-  { href: "/services/ugc", label: "UGC & Always-On" },
-  { href: "/services/distribution", label: "Distribution & Clip Network" },
-  { href: "/services/founder-content", label: "Founder Content Engine" },
+  { href: "/services/launch-sprints", label: "Launch Sprints" },
+  { href: "/services/clipping-ugc", label: "Clipping & UGC" },
+  { href: "/services/founder-media", label: "Founder Media" },
 ] as const;
 
 const NAV_LINKS = [
@@ -70,7 +69,7 @@ function DropdownChevron({ open }: { open: boolean }) {
       data-slot="dropdown-menu-chevron"
       data-open={open || undefined}
       aria-hidden="true"
-      className={`flex size-3 shrink-0 items-center justify-center text-[current] transition-transform duration-150 ease-[cubic-bezier(0.645,0.045,0.355,1)] motion-reduce:transition-none translate-y-px ${open ? "rotate-180" : ""
+      className={`flex size-3 shrink-0 items-center justify-center text-[current] transition-transform duration-200 ease-[cubic-bezier(0.645,0.045,0.355,1)] motion-reduce:transition-none translate-y-px ${open ? "rotate-180" : ""
         }`}
     >
       <svg
@@ -161,7 +160,7 @@ function TopLogo({
           : "text-black/60 hover:text-black focus-visible:text-black focus-visible:outline-black"
           }`}
       >
-        by Beyond Search
+        by The Beyond Search
       </a>
     </div>
   );
@@ -195,12 +194,14 @@ function ServicesDropdown({
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const maxLeft = Math.max(24, window.innerWidth - 262);
+    const pill = el.closest(".cv-floating-pill, .cv-top-inner") as HTMLElement | null;
+    const barBottom = pill ? pill.getBoundingClientRect().bottom : rect.bottom;
+    const maxLeft = Math.max(24, window.innerWidth - 232);
     setCoords({
-      top: rect.bottom,
+      top: isDark ? rect.bottom : barBottom,
       left: Math.min(rect.left, maxLeft),
     });
-  }, []);
+  }, [isDark]);
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimeoutRef.current !== null) {
@@ -324,53 +325,87 @@ function ServicesDropdown({
           onMouseLeave={scheduleHoverClose}
           initial={
             prefersReducedMotion
-              ? false
-              : { opacity: 0, y: -4, scale: 0.97 }
+              ? { opacity: 0 }
+              : { opacity: 0, y: -4, scale: 0.97, filter: "blur(3px)" }
           }
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1 }
+              : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+          }
           exit={
             prefersReducedMotion
-              ? { opacity: 0 }
+              ? { opacity: 0, transition: { duration: 0.12 } }
               : {
-                opacity: 0,
-                y: -4,
-                scale: 0.97,
-                transition: { duration: 0.12, ease: LV_EASE },
-              }
+                  opacity: 0,
+                  y: -4,
+                  scale: 0.97,
+                  filter: "blur(3px)",
+                  transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
+                }
           }
-          transition={{ duration: 0.15, ease: LV_EASE }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: "fixed",
             top: coords.top,
             left: coords.left,
-            zIndex: 110,
-            transformOrigin: "top left",
+            zIndex: isDark ? 50 : 999,
+            transformOrigin: "top",
           }}
-          className="pt-1.5"
+          className="pt-2 before:absolute before:inset-x-0 before:top-0 before:h-2 before:content-['']"
         >
           <div
-            className={`cv-dropdown-panel ${isDark ? "cv-dropdown-panel--dark" : "cv-dropdown-panel--light"
-              }`}
+            className={
+              isDark
+                ? "min-w-[208px] rounded-2xl bg-[#0d1017]/78 p-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.5)] backdrop-blur-2xl backdrop-saturate-150"
+                : "min-w-[208px] rounded-2xl border border-black/[0.09] bg-white/88 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_44px_rgba(0,0,0,0.14)] backdrop-blur-2xl backdrop-saturate-150"
+            }
           >
-            {SERVICE_LINKS.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  role="menuitem"
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => {
-                    clearCloseTimer();
-                    setOpen(false);
-                    setOpenedByHover(false);
-                  }}
-                  className="cv-dropdown-item"
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            <div className="flex flex-col gap-0.5">
+              {SERVICE_LINKS.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => {
+                      clearCloseTimer();
+                      setOpen(false);
+                      setOpenedByHover(false);
+                    }}
+                    className={`group flex items-center justify-between rounded-xl px-3.5 py-2 font-sans text-[14px] font-medium tracking-[-0.01em] transition-colors duration-150 ${
+                      isDark
+                        ? isActive
+                          ? "bg-white/[0.08] text-white"
+                          : "text-white/85 hover:bg-white/[0.08] hover:text-white"
+                        : isActive
+                          ? "bg-black/[0.05] text-black"
+                          : "text-black/85 hover:bg-black/[0.05] hover:text-black"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className={`h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 ${
+                        isDark ? "text-white/40" : "text-black/40"
+                      }`}
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </motion.div>
       )}
@@ -396,10 +431,13 @@ function ServicesDropdown({
           }
         }}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-sm bg-transparent text-[13px] font-medium outline-none transition-opacity ${hoverClass} focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${isDark
-          ? "text-white focus-visible:outline-white"
-          : "text-[#171717] focus-visible:outline-black"
-          }`}
+        className={`flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-sm bg-transparent font-sans text-[14px] font-medium outline-none transition-colors ${isDark ? "" : hoverClass} focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${
+          isDark
+            ? "text-white/85 hover:text-white focus-visible:outline-white"
+            : open
+              ? "text-black focus-visible:outline-black"
+              : "text-[#171717] focus-visible:outline-black"
+        }`}
       >
         <span>Services</span>
         <DropdownChevron open={open} />
@@ -697,8 +735,8 @@ export default function Navbar() {
       <header
         className={
           isDarkHeroRoute
-            ? "absolute inset-x-0 top-0 z-30 text-white"
-            : "relative bg-[#FAFAFA] text-black"
+            ? "absolute inset-x-0 top-0 z-50 text-white"
+            : "relative z-50 bg-[#FAFAFA] text-black"
         }
       >
         <div className="cv-top-shell">
@@ -731,10 +769,11 @@ export default function Navbar() {
                     key={link.label}
                     href={link.href}
                     aria-current={pathname === link.href ? "page" : undefined}
-                    className={`rounded-sm transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${isDarkHeroRoute
-                      ? "text-white focus-visible:outline-white"
-                      : "text-black focus-visible:outline-black"
-                      }`}
+                    className={`rounded-sm font-sans text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${
+                      isDarkHeroRoute
+                        ? "text-white/85 hover:text-white focus-visible:outline-white"
+                        : "text-black hover:opacity-65 focus-visible:outline-black"
+                    }`}
                   >
                     {link.label}
                   </Link>

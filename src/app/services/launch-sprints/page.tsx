@@ -4,67 +4,67 @@ import ServicePageTemplate, {
 } from "@/components/ServicePageTemplate";
 
 export const metadata: Metadata = {
-  title: "Launch Week Sprints — Clip Vault",
+  title: "Launch Sprints | Clip Vault",
   description:
-    "Turn your product drop, demo, or keynote into a full week of native clips built to spread across X, Reels, Shorts, and LinkedIn.",
+    "48 hour launch week sprints that turn your product demo or keynote into 30+ native clips across X, Reels, Shorts, and LinkedIn.",
 };
 
 const DATA: ServicePageData = {
-  eyebrow: "Launch Week Sprints",
+  eyebrow: "Launch Sprints",
   headlineLine1: "One launch drop.",
-  headlineLine2: "A full week of clips.",
+  headlineLine2: "Thirty native clips.",
   description:
-    "We turn your product demo, keynote, or raw walkthrough into native short-form clips engineered to own launch week across X, Reels, Shorts, and LinkedIn.",
-  ctaLabel: "Book launch sprint",
-  featuresTitle: "What’s included in Launch Week Sprints",
+    "In 48 hours we turn your product demo, keynote, or walkthrough into 30+ native clips with tested hooks and a full multi platform rollout across X, Reels, Shorts, and LinkedIn.",
+  ctaLabel: "Book a call",
+  featuresTitle: "What's included in a Launch Sprint",
   featuresSubtitle:
-    "Everything required to turn a single product release into sustained multi-feed momentum.",
+    "A 48 hour sprint built to make one launch drop own the week across every feed.",
   features: [
     {
-      title: "Launch Narrative & Hook Mapping",
+      title: "Hook Variations Built to Test",
       description:
-        "We extract the sharpest product moments, contrarian angles, and scroll-stopping opening 3 seconds before a single frame is cut.",
+        "We pull the sharpest moments from your demo or keynote, then cut multiple opening hooks so the best angle wins fast.",
     },
     {
-      title: "Multi-Format Native Editing",
+      title: "30+ Native Clips Per Sprint",
       description:
-        "Every clip is cut and paced natively for X video, YouTube Shorts, Instagram Reels, and LinkedIn—never lazy cross-posts.",
+        "Every clip is cut, paced, and captioned for its platform instead of cropped from one master file.",
     },
     {
-      title: "Motion Graphics & UI Callouts",
+      title: "Multi Platform Rollout",
       description:
-        "Clean zoom pans, crisp typography, and product UI highlights that make complex workflows effortless to follow on mobile.",
+        "We sequence delivery for X, Reels, Shorts, and LinkedIn so your launch stays in feed across the week.",
     },
     {
-      title: "7-Day Launch Rollout Cadence",
+      title: "48 Hour Turnaround",
       description:
-        "Sequenced daily deliverables timed around your launch announcement, follow-up threads, and customer proof moments.",
+        "Send raw footage and launch notes, and receive an organized pack of launch ready clips within two days.",
     },
   ],
   stats: [
-    { value: "12–18", label: "Native clips shipped per launch sprint" },
-    { value: "72h", label: "From raw demo handoff to launch-ready pack" },
-    { value: "4", label: "Native aspect & pacing formats covered" },
+    { value: "30+", label: "Native clips delivered per launch sprint" },
+    { value: "48h", label: "From raw footage to launch ready pack" },
+    { value: "4", label: "Platforms covered: X, Reels, Shorts, LinkedIn" },
   ],
   stepsTitle: "How a Launch Sprint runs",
   steps: [
     {
       step: "Step 01",
-      title: "Drop raw footage & launch notes",
+      title: "Send footage and launch notes",
       description:
-        "Send us your announcement script, Loom walkthrough, or Figma prototype along with your target launch date.",
+        "Share your demo, keynote, or walkthrough along with the date and message for launch day.",
     },
     {
       step: "Step 02",
-      title: "We cut, pace & polish",
+      title: "We cut hooks and native edits",
       description:
-        "Our editors build your hero cutdowns, vertical spin-offs, and motion callouts with zero heavy review bottlenecks.",
+        "Our team builds hook variations and platform specific cuts with clean motion callouts.",
     },
     {
       step: "Step 03",
       title: "Publish across every feed",
       description:
-        "Receive organized, platform-ready files and hook copy so your launch stays top-of-feed all week long.",
+        "You get organized, platform ready files and copy so the rollout starts on time.",
     },
   ],
 };

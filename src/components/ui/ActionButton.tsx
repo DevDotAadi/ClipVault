@@ -5,7 +5,8 @@ export type ActionButtonVariant =
   | "primary-light"
   | "secondary-light"
   | "primary-dark"
-  | "secondary-dark";
+  | "secondary-dark"
+  | "secondary-dark-glass";
 
 const BASE_CLASSES =
   "group/btn inline-flex h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-medium tracking-[-0.01em] transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:transition-none";
@@ -19,6 +20,8 @@ const VARIANT_CLASSES: Record<ActionButtonVariant, string> = {
     "bg-white text-[#0A0A0A] hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-black",
   "secondary-dark":
     "border border-white/[0.12] bg-white/[0.08] text-white backdrop-blur-[3px] hover:bg-white/[0.16] focus-visible:ring-white focus-visible:ring-offset-black",
+  "secondary-dark-glass":
+    "bg-white/[0.14] text-white backdrop-blur-md transition-colors hover:bg-white/[0.22]",
 };
 
 const CHEVRON_CLASSES: Record<ActionButtonVariant, string> = {
@@ -26,6 +29,7 @@ const CHEVRON_CLASSES: Record<ActionButtonVariant, string> = {
   "secondary-light": "text-[#737373] group-hover/btn:text-[#0A0A0A]",
   "primary-dark": "text-[#0A0A0A]/70 group-hover/btn:text-[#0A0A0A]",
   "secondary-dark": "text-white/75 group-hover/btn:text-white",
+  "secondary-dark-glass": "text-white/75 group-hover/btn:text-white",
 };
 
 function ActionChevron({ className }: { className?: string }) {

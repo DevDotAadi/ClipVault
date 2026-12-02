@@ -1,6 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/services/ugc",
+        destination: "/services/clipping-ugc",
+        permanent: true,
+      },
+      {
+        source: "/services/distribution",
+        destination: "/services/clipping-ugc",
+        permanent: true,
+      },
+      {
+        source: "/services/founder-content",
+        destination: "/services/founder-media",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     qualities: [95],
     remotePatterns: [

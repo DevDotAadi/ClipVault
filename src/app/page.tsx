@@ -31,7 +31,7 @@ export default function Home() {
     email: CONTACT_EMAIL,
     parentOrganization: {
       "@type": "Organization",
-      name: "Beyond Search",
+      name: "The Beyond Search",
       url: BEYOND_SEARCH_URL,
     },
   };
@@ -81,39 +81,68 @@ export default function Home() {
               priority
               quality={100}
               unoptimized
-              className="object-cover object-center h-full w-full"
+              className="h-full w-full object-cover object-center"
             />
           </div>
 
-          {/* Top overlay for navbar contrast */}
-          <div className="absolute inset-x-0 top-0 z-10 h-[240px] pointer-events-none bg-gradient-to-b from-black/55 to-transparent" />
-          {/* Existing left and bottom overlays */}
-          <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 z-10 h-28 pointer-events-none bg-gradient-to-t from-black/55 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 z-10 h-24 pointer-events-none bg-gradient-to-t from-[#0A0A0A] to-transparent" />
+          {/* Contrast scrims */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.52)_42%,rgba(0,0,0,0.14)_68%,transparent_100%)]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45" />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-28 bg-gradient-to-b from-black/45 to-transparent"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 hidden sm:block"
+          >
+            <div className="mx-auto h-full w-full max-w-[1240px] px-2 sm:px-4">
+              <div className="relative h-full w-full">
+                <div
+                  className="rail-v absolute bottom-0 left-0 top-0"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to bottom, rgba(255,255,255,0.24) 50%, transparent 50%)",
+                  }}
+                />
+                <div
+                  className="rail-v absolute bottom-0 right-0 top-0"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to bottom, rgba(255,255,255,0.24) 50%, transparent 50%)",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
 
           <div className="relative z-20 flex h-full w-full flex-col">
             <div className="h-24 shrink-0" />
 
-            <div className="flex flex-1 items-center pb-12">
-              <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-14">
-                <div className="max-w-[720px] text-left">
-                  <h1 className="-ml-[0.04em] text-[44px] sm:text-[52px] lg:text-[60px] font-normal tracking-[-0.03em] leading-[1.05] text-white">
+            <div className="flex flex-1 items-center pb-12 sm:pb-16">
+              <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12">
+                <div className="max-w-[600px] text-left">
+                  <h1 className="font-sans text-[38px] font-medium leading-[1.06] tracking-[-0.032em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.3)] sm:text-[48px] lg:text-[54px]">
                     <span className="block">We clip your launch.</span>
                     <span className="block">And make it spread.</span>
                   </h1>
 
-                  <p className="mt-7 max-w-[34rem] text-balance text-[16px] sm:text-[17px] lg:text-[18px] font-normal tracking-[-0.005em] leading-[1.55] text-white/80">
-                    Short-form distribution for startups and builders across{" "}
-                    {PLATFORMS_LIST_TEXT}.
+                  <p className="mt-4 max-w-[52ch] font-sans text-[15px] font-normal leading-[1.52] tracking-[-0.01em] text-white/80 sm:text-[16px]">
+                    Short form distribution for startups and builders across
+                    <br className="hidden sm:block" />
+                    YouTube Shorts, Instagram Reels, TikTok, LinkedIn, and X.
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
                     <ActionButton href={BOOKING_URL} variant="primary-dark" external>
                       Book a call
                     </ActionButton>
 
-                    <ActionButton href="#how-it-works" variant="secondary-dark">
+                    <ActionButton href="#how-it-works" variant="secondary-dark-glass" icon={false}>
                       How it works
                     </ActionButton>
                   </div>
@@ -134,7 +163,7 @@ export default function Home() {
         <ClosingCta />
       </main>
 
-      <Footer />
+      <Footer withTopDivider={false} />
     </>
   );
 }

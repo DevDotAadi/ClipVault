@@ -1,51 +1,32 @@
 "use client";
 
 import { useRef, useState } from "react";
+import {
+  Cpu,
+  Film,
+  Megaphone,
+  MonitorPlay,
+  PenLine,
+  Presentation,
+  Scissors,
+  Share2,
+  TrendingUp,
+} from "lucide-react";
 import { Section, SegmentedLine } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
-import { CASE_STUDIES, type CaseStudy } from "@/content/case-studies";
+import { CASE_STUDIES, type CaseStudy, type LaunchMixIcon } from "@/content/case-studies";
 import { ActionButton } from "@/components/ui/ActionButton";
 
-function CornerDownRight({ className }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <polyline points="15 10 20 15 15 20" />
-      <path d="M4 4v7a4 4 0 0 0 4 4h12" />
-    </svg>
-  );
-}
-
-function PlaybookTagIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <rect x="3" y="3" width="18" height="18" rx="3" />
-      <path d="M8 8h8" />
-      <path d="M8 12h5" />
-    </svg>
-  );
-}
+const LAUNCH_MIX_ICONS: Record<LaunchMixIcon, typeof MonitorPlay> = {
+  MonitorPlay,
+  PenLine,
+  Megaphone,
+  Presentation,
+  Scissors,
+  Share2,
+  Cpu,
+  Film,
+};
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -359,7 +340,7 @@ export default function CaseStudies() {
             </div>
 
             <ActionButton
-              href="#book-call"
+              href="/case-studies"
               variant="secondary-light"
               className="self-start sm:self-end"
             >
@@ -400,27 +381,31 @@ export default function CaseStudies() {
                         {item.headline}
                       </h3>
 
-                      <ul className="mt-5 space-y-3.5 text-[13px] font-normal leading-[1.55] tracking-[-0.005em] text-[#666666]">
-                        <li className="flex items-start gap-2.5">
-                          <CornerDownRight className="mt-[3px] h-3.5 w-3.5 shrink-0 text-[#8A8A8E]" />
-                          <span className="inline-flex items-center gap-2 font-normal text-[#525252]">
-                            <PlaybookTagIcon className="h-[13.5px] w-[13.5px] shrink-0 text-[#525252]" />
-                            {item.playbookTag}
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                          <CornerDownRight className="mt-[3px] h-3.5 w-3.5 shrink-0 text-[#8A8A8E]" />
+                      <div className="mt-5 space-y-3.5 text-[13px] font-normal leading-[1.55] tracking-[-0.005em] text-[#666666]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-black/60">
+                          {item.launchMix.map((mix) => {
+                            const Icon = LAUNCH_MIX_ICONS[mix.icon];
+                            return (
+                              <span key={mix.label} className="inline-flex items-center gap-1.5">
+                                <Icon className="h-3.5 w-3.5 shrink-0 text-black/45" strokeWidth={1.8} aria-hidden="true" />
+                                <span>{mix.label}</span>
+                              </span>
+                            );
+                          })}
+                        </div>
+                        <div className="flex items-start gap-2.5">
+                          <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0 text-black/45" strokeWidth={1.8} aria-hidden="true" />
                           <span>{item.resultMetric}</span>
-                        </li>
-                        <li className="flex items-start gap-2.5">
-                          <CornerDownRight className="mt-[3px] h-3.5 w-3.5 shrink-0 text-[#8A8A8E]" />
+                        </div>
+                        <div className="flex items-start gap-2.5">
+                          <Scissors className="mt-0.5 h-3.5 w-3.5 shrink-0 text-black/45" strokeWidth={1.8} aria-hidden="true" />
                           <span>{item.ourPlaybook}</span>
-                        </li>
-                      </ul>
+                        </div>
+                      </div>
 
                       <div className="mt-7 flex flex-wrap items-center gap-2.5">
                         <ActionButton
-                          href={item.breakdownHref}
+                          href={`/case-studies/${item.slug}`}
                           variant="primary-light"
                         >
                           Read breakdown
@@ -470,7 +455,7 @@ export default function CaseStudies() {
                       </div>
 
                       <ActionButton
-                        href={item.breakdownHref}
+                        href={`/case-studies/${item.slug}#playbook`}
                         variant="secondary-light"
                       >
                         See our playbook
@@ -483,6 +468,10 @@ export default function CaseStudies() {
             );
           })}
         </div>
+
+        <p className="mt-8 text-[11.5px] leading-[1.5] text-black/40">
+          Reference launches. Playbooks we replicate.
+        </p>
       </div>
     </Section>
   );

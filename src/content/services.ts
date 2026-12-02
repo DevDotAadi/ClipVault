@@ -25,8 +25,8 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const CROSS_SELL = {
-  title: "Built your product with Beyond Search?",
+  title: "Built your product with The Beyond Search?",
   body: "Clip Vault is the launch add-on.",
-  linkText: "Meet Beyond Search",
+  linkText: "Meet The Beyond Search",
   linkHref: BEYOND_SEARCH_URL,
 };

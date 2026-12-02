@@ -20,9 +20,10 @@ export const SOCIAL = {
   youtube: "https://youtube.com",
   instagram: "https://instagram.com",
   tiktok: "https://tiktok.com",
+  linkedin: "https://linkedin.com",
   x: "https://x.com",
 } as const;
 
 export const SITE_NAME = "Clip Vault";
-export const SITE_TITLE = "Clip Vault | Short-form distribution by Beyond Search";
-export const SITE_DESCRIPTION = `Short-form distribution for startups and builders across ${PLATFORMS_LIST_TEXT}.`;
+export const SITE_TITLE = "Clip Vault | Short form distribution by The Beyond Search";
+export const SITE_DESCRIPTION = `Short form distribution for startups and builders across ${PLATFORMS_LIST_TEXT}.`;

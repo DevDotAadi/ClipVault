@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
           />
           <span>Clip Vault</span>
           <span style={{ color: "rgba(255,255,255,0.5)", fontWeight: 400 }}>
-            by Beyond Search
+            by The Beyond Search
           </span>
         </div>
 
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            {`Short-form distribution for startups and builders across ${PLATFORMS_LIST_TEXT}.`}
+            {`Short form distribution for startups and builders across ${PLATFORMS_LIST_TEXT}.`}
           </div>
         </div>
 

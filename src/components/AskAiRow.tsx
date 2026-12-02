@@ -3,7 +3,7 @@
 import { PLATFORMS_LIST_TEXT, SITE_NAME } from "@/config/site";
 
 const PROMPT = encodeURIComponent(
-  `Tell me about ${SITE_NAME} by Beyond Search — how they clip startup launch videos and distribute them across ${PLATFORMS_LIST_TEXT}.`
+  `Tell me about ${SITE_NAME} by The Beyond Search, how they clip startup launch videos and distribute them across ${PLATFORMS_LIST_TEXT}.`
 );
 
 const items = [
@@ -33,7 +33,13 @@ const items = [
   },
 ];
 
-export function AskAiRow({ theme = "light" }: { theme?: "light" | "dark" }) {
+export function AskAiRow({
+  theme = "light",
+  showLabel = true,
+}: {
+  theme?: "light" | "dark";
+  showLabel?: boolean;
+}) {
   const isLight = theme === "light";
 
   return (
@@ -65,13 +71,15 @@ export function AskAiRow({ theme = "light" }: { theme?: "light" | "dark" }) {
         ))}
       </div>
 
-      <p
-        className={`mt-3 text-[13px] font-medium tracking-[-0.01em] ${
-          isLight ? "text-black/85" : "text-white"
-        }`}
-      >
-        Ask AI about {SITE_NAME}
-      </p>
+      {showLabel && (
+        <p
+          className={`mt-3 text-[13px] font-medium tracking-[-0.01em] ${
+            isLight ? "text-black/85" : "text-white"
+          }`}
+        >
+          Ask AI about {SITE_NAME}
+        </p>
+      )}
     </div>
   );
 }

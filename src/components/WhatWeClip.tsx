@@ -137,15 +137,13 @@ export default function WhatWeClip() {
                 return (
                   <div
                     key={name}
-                    aria-label={`${name} — ${format}`}
-                    className={`group relative flex flex-col items-center justify-center gap-2.5 px-4 py-7 transition-colors duration-200 hover:bg-black/[0.02] ${
+                    aria-label={`${name}, ${format}`}
+                    className={`relative flex flex-col items-center justify-center gap-2.5 px-4 py-7 ${
                       isLastDesktop ? "col-span-2 sm:col-span-1" : ""
                     }`}
                   >
                     <span className="flex h-6 w-6 items-center justify-center">
-                      <Icon
-                        className={`${iconSize} text-black/80 transition-colors duration-200 group-hover:text-black`}
-                      />
+                      <Icon className={`${iconSize} text-black/80`} />
                     </span>
                     <span className="text-[12px] font-medium tracking-[-0.01em] text-black/45">
                       {format}

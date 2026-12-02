@@ -61,15 +61,15 @@ export const PLAYBOOKS: PlaybookItem[] = [
   {
     id: "beyond-search-addon",
     tag: "Playbook 03",
-    cadence: "Beyond Search",
+    cadence: "The Beyond Search",
     title: "Build the product. Plan the launch alongside it.",
     bullets: [
-      "Available as the launch add-on for Beyond Search clients",
+      "Available as the launch add-on for The Beyond Search clients",
       "Capture product milestones while the build is happening",
       "Ship day-one distribution the moment you go live",
     ],
     visualType: "sync",
-    captionTitle: "Beyond Search Add-On",
+    captionTitle: "The Beyond Search Add-On",
     captionSubtitle: "Build-to-launch sync",
   },
 ];
@@ -170,7 +170,7 @@ export const COMPARISON_COLUMNS: ComparisonColumn[] = [
       "Send existing demos, Looms, or raw founder footage",
       "Edited with hooks, captions, and pacing for the feed",
       `Published natively across ${PLATFORMS_LIST_TEXT}`,
-      "Built as the launch add-on for Beyond Search",
+      "Built as the launch add-on for The Beyond Search",
     ],
   },
 ];

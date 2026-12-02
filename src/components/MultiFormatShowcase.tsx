@@ -56,7 +56,7 @@ const FORMATS: FormatConfig[] = [
     avatar: "/showcase/farza-avatar.jpg",
     authorName: "farza954",
     handle: "farza954",
-    footerCaption: "i wanna show you some new stuff — @_heyclicky",
+    footerCaption: "i wanna show you some new stuff @_heyclicky",
     aspectSpec: "9:16 Vertical",
     framingSpec: "Center-locked product motion",
     hookSpec: "2s scroll-stopper + safe-zone captions",
@@ -106,7 +106,7 @@ const FORMATS: FormatConfig[] = [
     handle: "figma",
     subtitle: "Design & Product · 1.2M followers",
     postCopy:
-      "Figma Motion is here — live from Config 2026. Bring interfaces, prototypes, and product stories to life directly on the canvas.",
+      "Figma Motion is here, live from Config 2026. Bring interfaces, prototypes, and product stories to life directly on the canvas.",
     aspectSpec: "4:5 Portrait",
     framingSpec: "Editorial B2B feed crop",
     hookSpec: "Muted-autoplay hook bar",
@@ -116,41 +116,29 @@ const FORMATS: FormatConfig[] = [
   },
 ];
 
-const CARD_SPRING = {
-  type: "spring" as const,
-  stiffness: 280,
-  damping: 30,
-  mass: 0.85,
-};
-
 const PILL_SPRING = {
   type: "spring" as const,
-  stiffness: 360,
-  damping: 32,
+  stiffness: 420,
+  damping: 34,
 };
 
-const CHROME_EASE = [0.22, 1, 0.36, 1] as const;
-
-const CHROME_TRANSITION = {
-  duration: 0.16,
-  ease: CHROME_EASE,
+const CROSSFADE = {
+  duration: 0.28,
+  ease: [0.22, 1, 0.36, 1] as const,
 };
 
-function PlayIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
-    </svg>
-  );
-}
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
 
-function PauseIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <rect x="6" y="5" width="4" height="14" rx="1" />
-      <rect x="14" y="5" width="4" height="14" rx="1" />
-    </svg>
-  );
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return reduced;
 }
 
 function VerifiedBadge({ className }: { className?: string }) {
@@ -298,6 +286,10 @@ function TypeIcon({ className }: { className?: string }) {
   );
 }
 
+function aspectClassFor(kind: FormatConfig["kind"]) {
+  return kind === "16:9" ? "aspect-[16/9]" : kind === "9:16" ? "aspect-[9/16]" : "aspect-[4/5]";
+}
+
 export default function MultiFormatShowcase() {
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<FormatKey, HTMLVideoElement | null>>({
@@ -309,13 +301,11 @@ export default function MultiFormatShowcase() {
   });
 
   const [activeKey, setActiveKey] = useState<FormatKey>("x");
-  const [isPaused, setIsPaused] = useState(false);
   const [inView, setInView] = useState(false);
-  const [stageWidth, setStageWidth] = useState(0);
+  const reducedMotion = usePrefersReducedMotion();
 
   const activeFormat =
     FORMATS.find((f) => f.key === activeKey) ?? FORMATS[0];
-  const isPlaying = inView && !isPaused;
 
   useEffect(() => {
     const el = stageRef.current;
@@ -329,16 +319,7 @@ export default function MultiFormatShowcase() {
     );
     io.observe(el);
 
-    const ro = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect.width ?? 0;
-      setStageWidth(width);
-    });
-    ro.observe(el);
-
-    return () => {
-      io.disconnect();
-      ro.disconnect();
-    };
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -346,19 +327,13 @@ export default function MultiFormatShowcase() {
       const video = videoRefs.current[fmt.key];
       if (!video) continue;
 
-      if (fmt.key === activeKey && isPlaying) {
+      if (fmt.key === activeKey && inView) {
         video.play().catch(() => {});
       } else {
         video.pause();
       }
     }
-  }, [activeKey, isPlaying]);
-
-  const responsiveScale =
-    stageWidth > 0 && stageWidth < activeFormat.maxWidth
-      ? stageWidth / activeFormat.maxWidth
-      : 1;
-  const targetVideoHeight = Math.round(activeFormat.videoHeight * responsiveScale);
+  }, [activeKey, inView]);
 
   return (
     <section
@@ -370,9 +345,10 @@ export default function MultiFormatShowcase() {
       <HorizontalDivider theme="light" className="absolute top-0" />
       <VerticalGuides theme="light" />
 
-      <div className={`relative z-10 ${CONTAINER_CLASS}`}>
+      <div className={`relative z-10 flex flex-col ${CONTAINER_CLASS}`}>
+        {/* Block 1: Header */}
         <Reveal>
-          <div className="flex flex-col gap-5 pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
               <p className="text-[13px] font-medium tracking-[-0.01em] text-black/45">
                 Multi-format engine
@@ -385,232 +361,146 @@ export default function MultiFormatShowcase() {
               </h2>
             </div>
 
-            {/* Light-Mode Header Controls */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              {/* Platform Segmented Pill */}
-              <div
-                role="tablist"
-                aria-label="Select platform format"
-                className="inline-flex flex-wrap items-center rounded-full border border-black/[0.07] bg-black/[0.04] p-1"
-              >
-                {FORMATS.map((fmt) => {
-                  const isActive = fmt.key === activeKey;
-                  return (
-                    <button
-                      key={fmt.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveKey(fmt.key)}
-                      className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
-                        isActive
-                          ? "text-black"
-                          : "text-black/50 hover:text-black/80"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="multiFormatActiveTab"
-                          transition={PILL_SPRING}
-                          className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
-                        />
-                      )}
-                      <span className="relative z-10">{fmt.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Play / Pause Circular Button */}
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={isPlaying ? "Pause preview" : "Play preview"}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/[0.09] bg-white text-black/70 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:border-black/[0.16] hover:text-black"
-              >
-                {isPlaying ? (
-                  <PauseIcon className="h-3.5 w-3.5" />
-                ) : (
-                  <PlayIcon className="h-3.5 w-3.5 translate-x-[0.5px]" />
-                )}
-              </button>
+            {/* Platform Segmented Pill */}
+            <div
+              role="tablist"
+              aria-label="Select platform format"
+              className="mt-4 inline-flex flex-wrap items-center self-start rounded-full border border-black/[0.07] bg-black/[0.04] p-1 md:mt-0 md:self-auto"
+            >
+              {FORMATS.map((fmt) => {
+                const isActive = fmt.key === activeKey;
+                return (
+                  <button
+                    key={fmt.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveKey(fmt.key)}
+                    className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
+                      isActive
+                        ? "text-black"
+                        : "text-black/50 hover:text-black/80"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="multiFormatActiveTab"
+                        transition={PILL_SPRING}
+                        className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                      />
+                    )}
+                    <span className="relative z-10">{fmt.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </Reveal>
 
+        {/* Block 2: Preview Stage (CSS Grid Stack, no absolute positioning) */}
         <Reveal delay={60}>
-          {/* Locked Stage Height (Zero Vertical Page Jump) */}
           <div
             ref={stageRef}
-            className="flex min-h-[680px] items-center justify-center py-8 sm:min-h-[720px]"
+            className="mt-10 grid w-full place-items-center"
           >
-            {/* Persistent Card Shell with Explicit maxWidth Spring */}
-            <motion.div
-              animate={{ maxWidth: activeFormat.maxWidth }}
-              transition={CARD_SPRING}
-              className="w-full overflow-hidden rounded-[20px] border border-black/[0.08] bg-white p-4 shadow-[0_6px_24px_rgba(0,0,0,0.04)]"
-            >
-              {/* Smooth Header Crossfade */}
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeKey}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={CHROME_TRANSITION}
-                  className="mb-3"
+            {FORMATS.map((fmt) => {
+              const isActive = fmt.key === activeKey;
+              const transitionClass = reducedMotion
+                ? "transition-opacity duration-[180ms] ease-out"
+                : "will-change-[opacity,transform,filter] transition-all duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+              const stateClass = isActive
+                ? "opacity-100 scale-100 blur-0 pointer-events-auto z-10"
+                : reducedMotion
+                  ? "opacity-0 scale-100 blur-0 pointer-events-none z-0"
+                  : "opacity-0 scale-[0.96] blur-[12px] pointer-events-none z-0";
+
+              return (
+                <div
+                  key={fmt.key}
+                  aria-hidden={!isActive}
+                  className={`col-start-1 row-start-1 flex w-full justify-center ${transitionClass} ${stateClass}`}
                 >
-                  {activeKey === "x" && (
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <img
-                          src={activeFormat.avatar}
-                          alt={activeFormat.authorName}
-                          className="h-9 w-9 shrink-0 rounded-full object-cover"
-                        />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1">
-                            <span className="truncate text-[14px] font-semibold leading-tight text-black">
-                              {activeFormat.authorName}
-                            </span>
-                            <VerifiedBadge className="h-3.5 w-3.5 shrink-0 text-[#1D9BF0]" />
-                          </div>
-                          <p className="truncate text-[12.5px] text-black/45">
-                            {activeFormat.handle}
-                          </p>
-                        </div>
-                      </div>
-                      <XLogo className="h-4 w-4 shrink-0 text-black/80" />
-                    </div>
-                  )}
-
-                  {activeKey === "reels" && (
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <img
-                          src={activeFormat.avatar}
-                          alt={activeFormat.authorName}
-                          className="h-8 w-8 shrink-0 rounded-full object-cover"
-                        />
-                        <div className="flex min-w-0 items-center gap-1.5">
-                          <span className="truncate text-[13.5px] font-semibold text-black">
-                            {activeFormat.handle}
-                          </span>
-                          <VerifiedBadge className="h-3.5 w-3.5 shrink-0 text-[#1D9BF0]" />
-                          <span className="text-black/30">·</span>
-                          <span className="text-[12.5px] font-medium text-[#2B50FF]">
-                            Follow
-                          </span>
-                        </div>
-                      </div>
-                      <InstagramLogo className="h-4 w-4 shrink-0 text-black/80" />
-                    </div>
-                  )}
-
-                  {activeKey === "tiktok" && (
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <img
-                          src={activeFormat.avatar}
-                          alt={activeFormat.authorName}
-                          className="h-8 w-8 shrink-0 rounded-full object-cover"
-                        />
-                        <div className="flex min-w-0 items-center gap-1">
-                          <span className="truncate text-[13.5px] font-semibold text-black">
-                            {activeFormat.handle}
-                          </span>
-                          <VerifiedBadge className="h-3.5 w-3.5 shrink-0 text-[#20D5EC]" />
-                        </div>
-                      </div>
-                      <TikTokLogo className="h-4 w-4 shrink-0 text-black/80" />
-                    </div>
-                  )}
-
-                  {activeKey === "shorts" && (
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <img
-                          src={activeFormat.avatar}
-                          alt={activeFormat.authorName}
-                          className="h-8 w-8 shrink-0 rounded-full object-cover"
-                        />
-                        <span className="truncate text-[13.5px] font-semibold text-black">
-                          {activeFormat.authorName}
-                        </span>
-                        <span className="rounded-full bg-black px-2.5 py-0.5 text-[11px] font-medium text-white">
-                          Subscribe
-                        </span>
-                      </div>
-                      <YouTubeLogo className="h-4 w-4 shrink-0 text-black/80" />
-                    </div>
-                  )}
-
-                  {activeKey === "linkedin" && (
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <img
-                          src={activeFormat.avatar}
-                          alt={activeFormat.authorName}
-                          className="h-9 w-9 shrink-0 rounded-full object-cover"
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate text-[14px] font-semibold leading-tight text-black">
-                            {activeFormat.authorName}
-                          </p>
-                          <p className="truncate text-[12px] text-black/50">
-                            {activeFormat.subtitle}
-                          </p>
-                        </div>
-                      </div>
-                      <LinkedInLogo className="h-4 w-4 shrink-0 text-black/80" />
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Smooth Collapsible Post Copy (X & LinkedIn only) */}
-              <AnimatePresence initial={false}>
-                {activeFormat.postCopy && (
-                  <motion.div
-                    key="post-copy"
-                    initial={{ height: 0, opacity: 0, marginBottom: 0 }}
-                    animate={{ height: "auto", opacity: 1, marginBottom: 12 }}
-                    exit={{ height: 0, opacity: 0, marginBottom: 0 }}
-                    transition={{ duration: 0.24, ease: CHROME_EASE }}
-                    className="overflow-hidden"
+                  <div
+                    style={{ maxWidth: fmt.maxWidth }}
+                    className="w-full overflow-hidden rounded-[20px] border border-black/[0.08] bg-white p-4 shadow-[0_6px_24px_rgba(0,0,0,0.04)]"
                   >
-                    <p
-                      className={`leading-[1.45] text-black/85 ${
-                        activeKey === "x" ? "text-[14px]" : "text-[13.5px]"
-                      }`}
-                    >
-                      {activeFormat.postCopy}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    <div className="mb-3">
+                      {fmt.key === "x" && (
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <img src={fmt.avatar} alt={fmt.authorName} className="h-9 w-9 shrink-0 rounded-full object-cover" />
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1">
+                                <span className="truncate text-[14px] font-semibold leading-tight text-black">{fmt.authorName}</span>
+                                <VerifiedBadge className="h-3.5 w-3.5 shrink-0 text-[#1D9BF0]" />
+                              </div>
+                              <p className="truncate text-[12.5px] text-black/45">{fmt.handle}</p>
+                            </div>
+                          </div>
+                          <XLogo className="h-4 w-4 shrink-0 text-black/80" />
+                        </div>
+                      )}
 
-              {/* Pre-Mounted Video Stack with Explicit Height Spring & Zero-Flash Crossfade */}
-              <motion.div
-                animate={{ height: targetVideoHeight }}
-                transition={CARD_SPRING}
-                style={{
-                  WebkitMaskImage: "-webkit-radial-gradient(white, black)",
-                }}
-                className="relative isolate w-full overflow-hidden rounded-[12px] bg-black/[0.04]"
-              >
-                {FORMATS.map((fmt) => {
-                  const isActive = fmt.key === activeKey;
-                  return (
-                    <motion.div
-                      key={fmt.key}
-                      initial={false}
-                      animate={{ opacity: isActive ? 1 : 0 }}
-                      transition={{ duration: 0.28, ease: CHROME_EASE }}
-                      className={`absolute inset-0 ${
-                        isActive ? "" : "pointer-events-none"
-                      }`}
-                    >
+                      {fmt.key === "reels" && (
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-2">
+                            <img src={fmt.avatar} alt={fmt.authorName} className="h-8 w-8 shrink-0 rounded-full object-cover" />
+                            <div className="flex min-w-0 items-center gap-1.5">
+                              <span className="truncate text-[13.5px] font-semibold text-black">{fmt.handle}</span>
+                              <VerifiedBadge className="h-3.5 w-3.5 shrink-0 text-[#1D9BF0]" />
+                              <span className="text-black/30">·</span>
+                              <span className="text-[12.5px] font-medium text-[#2B50FF]">Follow</span>
+                            </div>
+                          </div>
+                          <InstagramLogo className="h-4 w-4 shrink-0 text-black/80" />
+                        </div>
+                      )}
+
+                      {fmt.key === "tiktok" && (
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-2">
+                            <img src={fmt.avatar} alt={fmt.authorName} className="h-8 w-8 shrink-0 rounded-full object-cover" />
+                            <div className="flex min-w-0 items-center gap-1">
+                              <span className="truncate text-[13.5px] font-semibold text-black">{fmt.handle}</span>
+                              <VerifiedBadge className="h-3.5 w-3.5 shrink-0 text-[#20D5EC]" />
+                            </div>
+                          </div>
+                          <TikTokLogo className="h-4 w-4 shrink-0 text-black/80" />
+                        </div>
+                      )}
+
+                      {fmt.key === "shorts" && (
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-2">
+                            <img src={fmt.avatar} alt={fmt.authorName} className="h-8 w-8 shrink-0 rounded-full object-cover" />
+                            <span className="truncate text-[13.5px] font-semibold text-black">{fmt.authorName}</span>
+                            <span className="rounded-full bg-black px-2.5 py-0.5 text-[11px] font-medium text-white">Subscribe</span>
+                          </div>
+                          <YouTubeLogo className="h-4 w-4 shrink-0 text-black/80" />
+                        </div>
+                      )}
+
+                      {fmt.key === "linkedin" && (
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <img src={fmt.avatar} alt={fmt.authorName} className="h-9 w-9 shrink-0 rounded-full object-cover" />
+                            <div className="min-w-0">
+                              <p className="truncate text-[14px] font-semibold leading-tight text-black">{fmt.authorName}</p>
+                              <p className="truncate text-[12px] text-black/50">{fmt.subtitle}</p>
+                            </div>
+                          </div>
+                          <LinkedInLogo className="h-4 w-4 shrink-0 text-black/80" />
+                        </div>
+                      )}
+                    </div>
+
+                    {fmt.postCopy && (
+                      <p className={`mb-3 leading-[1.45] text-black/85 ${fmt.key === "x" ? "text-[14px]" : "text-[13.5px]"}`}>
+                        {fmt.postCopy}
+                      </p>
+                    )}
+
+                    <div className={`relative isolate w-full overflow-hidden rounded-[12px] bg-black/[0.04] ${aspectClassFor(fmt.kind)}`}>
                       <video
                         ref={(el) => {
                           videoRefs.current[fmt.key] = el;
@@ -623,213 +513,146 @@ export default function MultiFormatShowcase() {
                         preload="auto"
                         className="block h-full w-full object-cover object-center"
                       />
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
-
-              {/* Smooth Footer & Stats Crossfade */}
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeKey}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={CHROME_TRANSITION}
-                  className="mt-3"
-                >
-                  {activeKey === "x" && (
-                    <div className="flex items-center justify-between text-[12.5px] text-black/45 tabular-nums">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ReplyIcon className="h-3.5 w-3.5" />
-                        <span>1.2K</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <RepostIcon className="h-3.5 w-3.5" />
-                        <span>3.4K</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <HeartIcon className="h-3.5 w-3.5" />
-                        <span>28.6K</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <EyeIcon className="h-3.5 w-3.5" />
-                        <span>4.1M</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <BookmarkIcon className="h-3.5 w-3.5" />
-                        <span>4.8K</span>
-                      </span>
                     </div>
-                  )}
 
-                  {activeKey === "reels" && (
-                    <div>
-                      <div className="flex items-center justify-between text-[12.5px] text-black/50 tabular-nums">
-                        <div className="flex items-center gap-4">
-                          <span className="inline-flex items-center gap-1.5">
-                            <HeartIcon className="h-3.5 w-3.5" />
-                            <span>18.6K</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <ReplyIcon className="h-3.5 w-3.5" />
-                            <span>120</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <ShareIcon className="h-3.5 w-3.5" />
-                            <span>840</span>
-                          </span>
+                    <div className="mt-3">
+                      {fmt.key === "x" && (
+                        <div className="flex items-center justify-between text-[12.5px] text-black/45 tabular-nums">
+                          <span className="inline-flex items-center gap-1.5"><ReplyIcon className="h-3.5 w-3.5" /><span>1.2K</span></span>
+                          <span className="inline-flex items-center gap-1.5"><RepostIcon className="h-3.5 w-3.5" /><span>3.4K</span></span>
+                          <span className="inline-flex items-center gap-1.5"><HeartIcon className="h-3.5 w-3.5" /><span>28.6K</span></span>
+                          <span className="inline-flex items-center gap-1.5"><EyeIcon className="h-3.5 w-3.5" /><span>4.1M</span></span>
+                          <span className="inline-flex items-center gap-1.5"><BookmarkIcon className="h-3.5 w-3.5" /><span>4.8K</span></span>
                         </div>
-                        <BookmarkIcon className="h-3.5 w-3.5" />
-                      </div>
-                      <p className="mt-2 truncate text-[12.5px] text-black/70">
-                        {activeFormat.footerCaption}
-                      </p>
-                    </div>
-                  )}
+                      )}
 
-                  {activeKey === "tiktok" && (
-                    <div>
-                      <div className="flex items-center justify-between text-[12.5px] text-black/50 tabular-nums">
-                        <span className="inline-flex items-center gap-1.5">
-                          <HeartIcon className="h-3.5 w-3.5" />
-                          <span>1.6K</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <ReplyIcon className="h-3.5 w-3.5" />
-                          <span>112</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <BookmarkIcon className="h-3.5 w-3.5" />
-                          <span>420</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <ShareIcon className="h-3.5 w-3.5" />
-                          <span>190</span>
-                        </span>
-                      </div>
-                      <p className="mt-2 truncate text-[12.5px] text-black/65">
-                        {activeFormat.footerCaption}
-                      </p>
-                    </div>
-                  )}
-
-                  {activeKey === "shorts" && (
-                    <div>
-                      <div className="flex items-center justify-between text-[12.5px] text-black/45 tabular-nums">
-                        <div className="flex items-center gap-4">
-                          <span className="inline-flex items-center gap-1.5">
-                            <ThumbUpIcon className="h-3.5 w-3.5" />
-                            <span>31</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <ReplyIcon className="h-3.5 w-3.5" />
-                            <span>5</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <ShareIcon className="h-3.5 w-3.5" />
-                            <span>14</span>
-                          </span>
+                      {fmt.key === "reels" && (
+                        <div>
+                          <div className="flex items-center justify-between text-[12.5px] text-black/50 tabular-nums">
+                            <div className="flex items-center gap-4">
+                              <span className="inline-flex items-center gap-1.5"><HeartIcon className="h-3.5 w-3.5" /><span>18.6K</span></span>
+                              <span className="inline-flex items-center gap-1.5"><ReplyIcon className="h-3.5 w-3.5" /><span>120</span></span>
+                              <span className="inline-flex items-center gap-1.5"><ShareIcon className="h-3.5 w-3.5" /><span>840</span></span>
+                            </div>
+                            <BookmarkIcon className="h-3.5 w-3.5" />
+                          </div>
+                          <p className="mt-2 truncate text-[12.5px] text-black/70">{fmt.footerCaption}</p>
                         </div>
-                        <span>1.2K views</span>
-                      </div>
-                      <p className="mt-2 truncate text-[12.5px] text-black/70">
-                        {activeFormat.footerCaption}
-                      </p>
-                    </div>
-                  )}
+                      )}
 
-                  {activeKey === "linkedin" && (
-                    <div>
-                      <div className="flex items-center justify-between border-b border-black/[0.06] pb-2.5 text-[12px] text-black/45 tabular-nums">
-                        <span>23,624 reactions</span>
-                        <span>847 comments · 2,817 reposts</span>
-                      </div>
-                      <div className="grid grid-cols-4 pt-2.5 text-[12.5px] font-medium text-black/55">
-                        <span className="inline-flex items-center justify-center gap-1.5">
-                          <ThumbUpIcon className="h-3.5 w-3.5" />
-                          <span>Like</span>
-                        </span>
-                        <span className="inline-flex items-center justify-center gap-1.5">
-                          <ReplyIcon className="h-3.5 w-3.5" />
-                          <span>Comment</span>
-                        </span>
-                        <span className="inline-flex items-center justify-center gap-1.5">
-                          <RepostIcon className="h-3.5 w-3.5" />
-                          <span>Repost</span>
-                        </span>
-                        <span className="inline-flex items-center justify-center gap-1.5">
-                          <ShareIcon className="h-3.5 w-3.5" />
-                          <span>Send</span>
-                        </span>
-                      </div>
+                      {fmt.key === "tiktok" && (
+                        <div>
+                          <div className="flex items-center justify-between text-[12.5px] text-black/50 tabular-nums">
+                            <span className="inline-flex items-center gap-1.5"><HeartIcon className="h-3.5 w-3.5" /><span>1.6K</span></span>
+                            <span className="inline-flex items-center gap-1.5"><ReplyIcon className="h-3.5 w-3.5" /><span>112</span></span>
+                            <span className="inline-flex items-center gap-1.5"><BookmarkIcon className="h-3.5 w-3.5" /><span>420</span></span>
+                            <span className="inline-flex items-center gap-1.5"><ShareIcon className="h-3.5 w-3.5" /><span>190</span></span>
+                          </div>
+                          <p className="mt-2 truncate text-[12.5px] text-black/65">{fmt.footerCaption}</p>
+                        </div>
+                      )}
+
+                      {fmt.key === "shorts" && (
+                        <div>
+                          <div className="flex items-center justify-between text-[12.5px] text-black/45 tabular-nums">
+                            <div className="flex items-center gap-4">
+                              <span className="inline-flex items-center gap-1.5"><ThumbUpIcon className="h-3.5 w-3.5" /><span>31</span></span>
+                              <span className="inline-flex items-center gap-1.5"><ReplyIcon className="h-3.5 w-3.5" /><span>5</span></span>
+                              <span className="inline-flex items-center gap-1.5"><ShareIcon className="h-3.5 w-3.5" /><span>14</span></span>
+                            </div>
+                            <span>1.2K views</span>
+                          </div>
+                          <p className="mt-2 truncate text-[12.5px] text-black/70">{fmt.footerCaption}</p>
+                        </div>
+                      )}
+
+                      {fmt.key === "linkedin" && (
+                        <div>
+                          <div className="flex items-center justify-between border-b border-black/[0.06] pb-2.5 text-[12px] text-black/45 tabular-nums">
+                            <span>23,624 reactions</span>
+                            <span>847 comments · 2,817 reposts</span>
+                          </div>
+                          <div className="grid grid-cols-4 pt-2.5 text-[12.5px] font-medium text-black/55">
+                            <span className="inline-flex items-center justify-center gap-1.5"><ThumbUpIcon className="h-3.5 w-3.5" /><span>Like</span></span>
+                            <span className="inline-flex items-center justify-center gap-1.5"><ReplyIcon className="h-3.5 w-3.5" /><span>Comment</span></span>
+                            <span className="inline-flex items-center justify-center gap-1.5"><RepostIcon className="h-3.5 w-3.5" /><span>Repost</span></span>
+                            <span className="inline-flex items-center justify-center gap-1.5"><ShareIcon className="h-3.5 w-3.5" /><span>Send</span></span>
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
-      </div>
 
-      {/* Flush Edge-to-Edge Light-Mode Spec Strip */}
-      <div className="relative z-10 mx-auto mt-8 w-full max-w-[1240px] px-2 sm:px-4">
-        <HorizontalDivider theme="light" contained={false} />
-        <div className="grid grid-cols-1 sm:grid-cols-3">
-          {[
-            {
-              label: "Aspect Ratio",
-              value: activeFormat.aspectSpec,
-              Icon: Maximize2Icon,
-            },
-            {
-              label: "Framing",
-              value: activeFormat.framingSpec,
-              Icon: FocusIcon,
-            },
-            {
-              label: "Hook & Captions",
-              value: activeFormat.hookSpec,
-              Icon: TypeIcon,
-            },
-          ].map(({ label, value, Icon }, idx) => {
-            const isLast = idx === 2;
-            return (
-              <div key={label} className="relative px-6 py-6 sm:px-8">
-                <div className="flex items-center gap-2">
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-black/40" />
-                  <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-black/40">
-                    {label}
-                  </p>
-                </div>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.p
-                    key={`${activeKey}-${label}`}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={CHROME_TRANSITION}
-                    className="mt-2 text-[14.5px] font-medium tracking-[-0.015em] text-black/90"
-                  >
-                    {value}
-                  </motion.p>
-                </AnimatePresence>
+        {/* Block 3: Bottom Row */}
+        <div className="mt-6">
+          <p className="text-center text-[11.5px] tracking-[-0.01em] text-black/40">
+            Not our posts. Examples of the native formats we build.
+          </p>
 
-                {!isLast && (
-                  <>
-                    <div
-                      aria-hidden="true"
-                      className="rail-v rail-v--light pointer-events-none absolute top-0 right-0 bottom-0 hidden sm:block"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="rail-h rail-h--light pointer-events-none absolute right-0 bottom-0 left-0 sm:hidden"
-                    />
-                  </>
-                )}
-              </div>
-            );
-          })}
+          <div className="-mx-4 mt-6 sm:-mx-6 lg:-mx-10">
+            <HorizontalDivider theme="light" contained={false} />
+            <div className="grid grid-cols-1 sm:grid-cols-3">
+              {[
+                {
+                  label: "Aspect Ratio",
+                  value: activeFormat.aspectSpec,
+                  Icon: Maximize2Icon,
+                },
+                {
+                  label: "Framing",
+                  value: activeFormat.framingSpec,
+                  Icon: FocusIcon,
+                },
+                {
+                  label: "Hook & Captions",
+                  value: activeFormat.hookSpec,
+                  Icon: TypeIcon,
+                },
+              ].map(({ label, value, Icon }, idx) => {
+                const isLast = idx === 2;
+                return (
+                  <div key={label} className="relative px-6 py-6 sm:px-8">
+                    <div className="flex items-center gap-2">
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-black/40" />
+                      <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-black/40">
+                        {label}
+                      </p>
+                    </div>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.p
+                        key={`${activeKey}-${label}`}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={CROSSFADE}
+                        className="mt-2 text-[14.5px] font-medium tracking-[-0.015em] text-black/90"
+                      >
+                        {value}
+                      </motion.p>
+                    </AnimatePresence>
+
+                    {!isLast && (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="rail-v rail-v--light pointer-events-none absolute top-0 right-0 bottom-0 hidden sm:block"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="rail-h rail-h--light pointer-events-none absolute right-0 bottom-0 left-0 sm:hidden"
+                        />
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

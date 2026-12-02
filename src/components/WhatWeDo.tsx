@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { FaXTwitter, FaInstagram, FaYoutube } from "react-icons/fa6";
-import { BOOKING_URL, BEYOND_SEARCH_URL } from "@/config/site";
+import { BOOKING_URL } from "@/config/site";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { Section } from "@/components/Section";
@@ -22,120 +21,6 @@ function EyeFilledIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
       className={className}
     >
       <path d="M16.603 7.517C15.542 5.644 13.143 3 8.995 3S2.448 5.644 1.387 7.517a2.98 2.98 0 0 0 0 2.966C2.448 12.356 4.847 15 8.995 15s6.547-2.644 7.608-4.517a2.98 2.98 0 0 0 0-2.966M8.995 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
-    </svg>
-  );
-}
-
-function ScissorsIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="6" cy="6" r="3" />
-      <path d="M8.12 8.12 12 12" />
-      <path d="M20 4 8.12 15.88" />
-      <circle cx="6" cy="18" r="3" />
-      <path d="M14.8 14.8 20 20" />
-    </svg>
-  );
-}
-
-function ClapperboardIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
-      <path d="m6.2 5.3 3.1 3.9" />
-      <path d="m12.4 3.4 3.1 4" />
-      <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-    </svg>
-  );
-}
-
-function ClockIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-}
-
-function Share2Icon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="18" cy="5" r="3" />
-      <circle cx="6" cy="12" r="3" />
-      <circle cx="18" cy="19" r="3" />
-      <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
-      <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
-    </svg>
-  );
-}
-
-function MonitorSmartphoneIcon({
-  className = "h-3.5 w-3.5",
-}: {
-  className?: string;
-}) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
-      <path d="M10 19v-3.96 3.15" />
-      <path d="M7 19h5" />
-      <rect width="6" height="10" x="16" y="12" rx="2" />
     </svg>
   );
 }
@@ -229,6 +114,7 @@ interface LaunchSlide {
 
 const VIRAL_CASE_CONFIG: Array<{
   id: string;
+  title: string;
   localPoster?: string;
   localVideo?: string;
   views: string;
@@ -239,6 +125,7 @@ const VIRAL_CASE_CONFIG: Array<{
 }> = [
   {
     id: "gpt-6-astra",
+    title: "GPT 6 Astra",
     localPoster: "/case-studies/gpt-6-astra-thumb.jpg",
     localVideo: "/case-studies/gpt-6-astra-clip.mp4",
     views: "140M",
@@ -249,6 +136,7 @@ const VIRAL_CASE_CONFIG: Array<{
   },
   {
     id: "subvocal",
+    title: "Subvocal",
     views: "12.2M",
     replies: "2.4K",
     reposts: "2.8K",
@@ -257,6 +145,7 @@ const VIRAL_CASE_CONFIG: Array<{
   },
   {
     id: "manus",
+    title: "Manus",
     localPoster: "/case-studies/manus-poster.jpg",
     localVideo: "/case-studies/manus.mp4",
     views: "5.7M",
@@ -267,13 +156,14 @@ const VIRAL_CASE_CONFIG: Array<{
   },
   {
     id: "devin",
+    title: "Devin",
     localPoster: "/case-studies/devin-poster.jpg",
     localVideo: "/case-studies/devin-cognition.mp4",
-    views: "20M+",
-    replies: "—",
-    reposts: "—",
-    likes: "—",
-    bookmarks: "—",
+    views: "31.5M",
+    replies: "4K",
+    reposts: "9.5K",
+    likes: "42K",
+    bookmarks: "25K",
   },
 ];
 
@@ -281,7 +171,7 @@ const LAUNCH_SLIDES: LaunchSlide[] = VIRAL_CASE_CONFIG.map((cfg) => {
   const cs = CASE_STUDIES.find((entry) => entry.id === cfg.id);
   return {
     id: cfg.id,
-    label: cs ? `${cs.company} launch clip preview` : `${cfg.id} launch clip`,
+    label: cfg.title,
     image: cfg.localPoster ?? cs?.mediaUrl ?? "/case-studies/gpt-6-astra-thumb.jpg",
     video: cfg.localVideo ?? cs?.videoUrl ?? "/case-studies/gpt-6-astra-clip.mp4",
     views: cfg.views,
@@ -304,27 +194,6 @@ function usePrefersReducedMotion() {
   }, []);
 
   return reduced;
-}
-
-function FlipNumber({
-  value,
-  className = "",
-}: {
-  value: string;
-  className?: string;
-}) {
-  return (
-    <span className={`inline-flex overflow-hidden tabular-nums ${className}`}>
-      {value.split("").map((ch, i) => (
-        <span
-          key={`${i}-${ch}`}
-          className="clipvault-flip-digit inline-block whitespace-pre motion-reduce:animate-none"
-        >
-          {ch}
-        </span>
-      ))}
-    </span>
-  );
 }
 
 function MetricBar() {
@@ -370,9 +239,9 @@ function MetricBar() {
   return (
     <div ref={ref} className="flex w-full flex-col gap-3">
       <div className="flex w-full items-center justify-between px-0.5 text-[13px] font-medium leading-none text-[#f2f2f2]">
-        <span className="truncate">Launch-week output</span>
+        <span className="truncate">Native clips delivered in 48 hours</span>
         <span className="ml-3 shrink-0 tabular-nums">
-          {reduced ? 30 : cutCount}+ cuts / 48h
+          {reduced ? 30 : cutCount}+
         </span>
       </div>
       <div
@@ -394,44 +263,109 @@ function MetricBar() {
 }
 
 function LaunchPreview() {
+  const SLIDE_DURATION = 4500;
   const [activeIndex, setActiveIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [isPaused, setIsPaused] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const reduced = usePrefersReducedMotion();
   const clearPrevRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const cycleStartRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+  const fillRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const activeIndexRef = useRef(0);
+  const goToSlideRef = useRef<(nextIdx: number, dir?: "next" | "prev") => void>(() => {});
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const goToSlide = (nextIdx: number, dir?: "next" | "prev") => {
+    const total = LAUNCH_SLIDES.length;
+    const normalized = ((nextIdx % total) + total) % total;
     setActiveIndex((curr) => {
-      if (curr === nextIdx) return curr;
-      setDirection(dir ?? (nextIdx > curr ? "next" : "prev"));
+      if (curr === normalized) {
+        cycleStartRef.current = performance.now();
+        const fill = fillRefs.current[curr];
+        if (fill) {
+          fill.style.transform = "scaleX(0)";
+          fill.dataset.progress = "0";
+        }
+        return curr;
+      }
+      const nextDir = dir ?? (normalized > curr ? "next" : "prev");
+      setDirection(nextDir);
       setPrevIndex(curr);
       if (clearPrevRef.current) clearTimeout(clearPrevRef.current);
       clearPrevRef.current = setTimeout(() => setPrevIndex(null), 470);
-      return nextIdx;
+      activeIndexRef.current = normalized;
+      cycleStartRef.current = performance.now();
+      fillRefs.current.forEach((fill, i) => {
+        if (fill) {
+          fill.style.transform = "scaleX(0)";
+          fill.dataset.progress = i === normalized ? "0" : "0";
+        }
+      });
+      return normalized;
     });
   };
+
+  goToSlideRef.current = goToSlide;
 
   useEffect(() => {
     return () => {
       if (clearPrevRef.current) clearTimeout(clearPrevRef.current);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
   useEffect(() => {
-    if (isPaused || reduced) return;
-    const timer = setInterval(() => {
-      setActiveIndex((curr) => {
-        const nextIdx = (curr + 1) % LAUNCH_SLIDES.length;
-        setDirection("next");
-        setPrevIndex(curr);
-        if (clearPrevRef.current) clearTimeout(clearPrevRef.current);
-        clearPrevRef.current = setTimeout(() => setPrevIndex(null), 470);
-        return nextIdx;
+    cycleStartRef.current = performance.now();
+  }, []);
+
+  useEffect(() => {
+    if (reduced) {
+      fillRefs.current.forEach((fill) => {
+        if (fill) {
+          fill.style.transform = "scaleX(0)";
+          fill.dataset.progress = "0";
+        }
       });
-    }, 4500);
-    return () => clearInterval(timer);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      return;
+    }
+
+    const tick = (now: number) => {
+      const paused = isPaused || document.hidden;
+      if (paused) {
+        const currentProgress = parseFloat(fillRefs.current[activeIndexRef.current]?.dataset.progress ?? "0");
+        cycleStartRef.current = now - currentProgress * SLIDE_DURATION;
+      } else {
+        const elapsed = now - cycleStartRef.current;
+        const progress = Math.min(1, Math.max(0, elapsed / SLIDE_DURATION));
+        const fill = fillRefs.current[activeIndexRef.current];
+        if (fill) {
+          fill.style.transform = `scaleX(${progress})`;
+          fill.dataset.progress = String(progress);
+        }
+        if (progress >= 1) {
+          const nextIdx = (activeIndexRef.current + 1) % LAUNCH_SLIDES.length;
+          goToSlideRef.current(nextIdx, "next");
+        }
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    };
   }, [isPaused, reduced]);
 
   useEffect(() => {
@@ -494,20 +428,22 @@ function LaunchPreview() {
                 aria-hidden={!isActive}
                 className={`absolute inset-0 ${
                   animateEnter
-                    ? `z-20 ${enterAnim}`
+                    ? enterAnim
                     : animateExit
-                      ? `z-10 ${exitAnim} pointer-events-none`
-                      : isActive
-                        ? "z-20 opacity-100"
-                        : "z-0 opacity-0 pointer-events-none"
+                    ? exitAnim
+                    : isActive
+                    ? "z-[2] opacity-100"
+                    : "z-0 opacity-0"
                 }`}
               >
                 <Image
                   src={slide.image}
                   alt={slide.label}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 406px"
-                  className="object-cover"
+                  sizes="(min-width: 640px) 396px, calc(100vw - 80px)"
+                  quality={100}
+                  unoptimized
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
                 {!reduced && (
                   <video
@@ -519,33 +455,29 @@ function LaunchPreview() {
                     muted
                     loop
                     playsInline
-                    preload={isActive ? "auto" : "none"}
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                    preload={index === 0 ? "metadata" : "none"}
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 )}
               </div>
             );
           })}
 
-          {/* Atomik signature frosted bottom mask blur + gradient contrast */}
+          {/* Bottom gradient overlay + post stats */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] bg-black/30 backdrop-blur-[24px] [mask-image:linear-gradient(to_bottom,transparent_48%,black_80%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[102px] bg-gradient-to-t from-black/80 via-black/25 to-transparent"
           />
-
-          {/* Top-left Frosted Views Pill (clean eye + count only) */}
-          <div className="pointer-events-none absolute left-4 top-4 z-30 flex h-[30px] items-center gap-1.5 overflow-hidden rounded-full bg-white/85 px-3 text-[14px] font-semibold leading-none text-black shadow-[0_0_16px_rgba(0,0,0,0.3)] backdrop-blur-xs tabular-nums">
-            <EyeFilledIcon className="h-[15px] w-[15px] shrink-0 text-black" />
-            <span
-              key={`views-${currentSlide.id}`}
-              className="clipvault-stat-tick inline-block"
-            >
-              {currentSlide.views}
+          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-center gap-4 px-3 pb-3.5 text-[13px] font-medium leading-[1.2] text-white sm:gap-5">
+            <span className="inline-flex items-center gap-1.5 overflow-hidden">
+              <EyeFilledIcon className="h-[15px] w-[15px] shrink-0 text-white" />
+              <span
+                key={`views-${currentSlide.id}`}
+                className="clipvault-stat-tick inline-block"
+              >
+                {currentSlide.views}
+              </span>
             </span>
-          </div>
-
-          {/* Bottom Filled White Engagement Row with Keyed Roll */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-12 items-center justify-between px-5 text-[13px] font-medium text-white tabular-nums">
             <span className="inline-flex items-center gap-1.5 overflow-hidden">
               <MessageCircleFilledIcon className="h-[15px] w-[15px] shrink-0 text-white" />
               <span
@@ -595,39 +527,48 @@ function LaunchPreview() {
           />
         </button>
 
-        {/* Interactive 4-Dot Carousel Indicator with Live Sweep */}
-        <div
-          role="tablist"
-          aria-label="Featured launch previews"
-          className="relative z-10 flex shrink-0 items-center justify-center gap-1.5"
-        >
+        {/* Slide indicators */}
+        <div className="relative z-10 flex shrink-0 items-center justify-center gap-1.5">
           {LAUNCH_SLIDES.map((slide, index) => {
-            const selected = index === activeIndex;
+            const isActive = index === activeIndex;
+            const showLabel = hoveredIndex === index;
             return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-label={`Show ${slide.label}`}
-                onClick={() => goToSlide(index)}
-                className={`relative h-2 cursor-pointer overflow-hidden rounded-full bg-white/20 transition-all duration-300 hover:bg-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 motion-reduce:transition-none ${
-                  selected ? "w-5" : "w-2"
-                }`}
-              >
-                {selected && (
-                  <span
-                    key={`${slide.id}-${activeIndex}`}
-                    className="clipvault-dot-progress absolute inset-0 origin-left bg-white"
-                    style={{
-                      animationPlayState: isPaused ? "paused" : "running",
-                    }}
-                  />
+              <div key={slide.id} className="relative flex items-center justify-center">
+                {showLabel && (
+                  <span className="pointer-events-none absolute bottom-full mb-2 whitespace-nowrap rounded-full bg-[#0d1017]/85 px-2.5 py-1 font-sans text-[11.5px] font-medium tracking-[-0.01em] text-white/90 backdrop-blur-md">
+                    {slide.label}
+                  </span>
                 )}
-              </button>
+                <button
+                  type="button"
+                  aria-label={`Show slide ${index + 1} of ${LAUNCH_SLIDES.length}: ${slide.label}`}
+                  aria-pressed={isActive}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  onFocus={() => setHoveredIndex(index)}
+                  onBlur={() => setHoveredIndex(null)}
+                  onClick={() => goToSlide(index)}
+                  className={`relative h-2 cursor-pointer overflow-hidden rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 motion-reduce:transition-none ${
+                    isActive ? "w-8 bg-white/20" : "w-2 bg-white/25 hover:bg-white/45"
+                  }`}
+                >
+                  <span
+                    ref={(el) => {
+                      fillRefs.current[index] = el;
+                    }}
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-left bg-white"
+                    style={{ transform: "scaleX(0)" }}
+                  />
+                </button>
+              </div>
             );
           })}
         </div>
+
+        <p className="relative z-20 mt-3 text-center text-[11px] tracking-[-0.01em] text-white/45">
+          Reference launches. Playbooks we replicate.
+        </p>
 
         {/* Peeking Skeleton Cards Inside Bottom of Phone */}
         <div
@@ -637,225 +578,6 @@ function LaunchPreview() {
           <div className="h-20 w-full rounded-xl bg-white/10" />
           <div className="h-20 w-full rounded-xl bg-white/10" />
         </div>
-      </div>
-    </div>
-  );
-}
-
-function OngoingVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [capacity, setCapacity] = useState(75);
-  const [isDragging, setIsDragging] = useState(false);
-  const reduced = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const updateCapacityFromClientX = (clientX: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const rawPct = ((clientX - rect.left) / rect.width) * 100;
-    const clamped = Math.round(Math.max(25, Math.min(100, rawPct)));
-    setCapacity(clamped);
-  };
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setIsDragging(true);
-    updateCapacityFromClientX(e.clientX);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    updateCapacityFromClientX(e.clientX);
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-    setIsDragging(false);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-      e.preventDefault();
-      setCapacity((c) => Math.min(100, c + 5));
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-      e.preventDefault();
-      setCapacity((c) => Math.max(25, c - 5));
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      setCapacity(25);
-    } else if (e.key === "End") {
-      e.preventDefault();
-      setCapacity(100);
-    }
-  };
-
-  const monthlyClips = Math.round((capacity / 100) * 120);
-  const weeklyClips = Math.round(monthlyClips / 4);
-
-  const staggerStyle = (_step: number): React.CSSProperties | undefined =>
-    undefined;
-
-  return (
-    <div
-      ref={ref}
-      className="relative mx-auto mt-4 w-full max-w-[335px] divide-y divide-white/[0.08] overflow-hidden rounded-[20px] bg-gradient-to-b from-[#1C1F26]/85 via-[#111318]/82 to-[#0A0B0E]/90 shadow-[0_28px_64px_-12px_rgba(0,0,0,0.8),0_6px_20px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/[0.14] backdrop-blur-2xl sm:mt-0 sm:absolute sm:left-1/2 sm:top-[calc(50%-62px)] sm:z-10 sm:-translate-x-1/2 sm:-translate-y-1/2"
-    >
-      {/* Top-edge specular sheen */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
-      />
-
-      {/* Header with monochrome Clip Vault mark */}
-      <div className="flex items-center gap-3.5 p-4" style={staggerStyle(0)}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-white/15 to-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] ring-1 ring-white/15">
-          <ScissorsIcon className="h-4 w-4 text-white" />
-        </div>
-        <div className="flex min-w-0 flex-col gap-0.5 leading-normal">
-          <p className="truncate text-[14px] font-medium text-white">
-            Clip Vault Engine
-          </p>
-          <p className="text-xs font-normal text-white/60">
-            Standard monthly cadence
-          </p>
-        </div>
-      </div>
-
-      {/* 2x2 Metric Grid with unique icons & platform badges */}
-      <div className="grid grid-cols-2">
-        <div
-          style={staggerStyle(1)}
-          className="group/cell flex min-w-0 flex-col items-start gap-1.5 border-b border-r border-white/[0.08] p-4 transition-colors duration-150 hover:bg-white/[0.04]"
-        >
-          <div className="flex w-full items-center justify-between gap-2">
-            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
-              Monthly output
-            </p>
-            <ClapperboardIcon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
-          </div>
-          <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
-            <FlipNumber value={`${monthlyClips}`} /> clips
-          </p>
-        </div>
-
-        <div
-          style={staggerStyle(2)}
-          className="group/cell flex min-w-0 flex-col items-start gap-1.5 border-b border-white/[0.08] p-4 transition-colors duration-150 hover:bg-white/[0.04]"
-        >
-          <div className="flex w-full items-center justify-between gap-2">
-            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
-              Turnaround
-            </p>
-            <ClockIcon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
-          </div>
-          <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
-            48 hours
-          </p>
-        </div>
-
-        <div
-          style={staggerStyle(3)}
-          className="group/cell flex min-w-0 flex-col items-start gap-1.5 border-r border-white/[0.08] p-4 transition-colors duration-150 hover:bg-white/[0.04]"
-        >
-          <div className="flex w-full items-center justify-between gap-2">
-            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
-              Active channels
-            </p>
-            <Share2Icon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
-          </div>
-          <div className="flex items-center gap-1.5 pt-0.5 text-white/90">
-            <FaXTwitter size={13} aria-label="X" />
-            <span className="text-[11px] text-white/35" aria-hidden="true">
-              ·
-            </span>
-            <FaInstagram size={13} aria-label="Instagram" />
-            <span className="text-[11px] text-white/35" aria-hidden="true">
-              ·
-            </span>
-            <FaYoutube size={14} aria-label="YouTube" />
-          </div>
-        </div>
-
-        <div
-          style={staggerStyle(4)}
-          className="group/cell flex min-w-0 flex-col items-start gap-1.5 p-4 transition-colors duration-150 hover:bg-white/[0.04]"
-        >
-          <div className="flex w-full items-center justify-between gap-2">
-            <p className="truncate text-xs font-medium leading-none text-white/60 transition-colors duration-150 group-hover/cell:text-white/80">
-              Formats
-            </p>
-            <MonitorSmartphoneIcon className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors duration-150 group-hover/cell:text-white/85" />
-          </div>
-          <p className="whitespace-nowrap text-[14px] font-semibold leading-[1.5] text-white tabular-nums">
-            9:16 &amp; 16:9
-          </p>
-        </div>
-      </div>
-
-      {/* Pointer-Draggable Weekly Ship Queue Slider */}
-      <div className="flex flex-col gap-[11px] p-5 sm:p-6">
-        <div
-          className="flex items-center justify-between whitespace-nowrap text-xs leading-none text-white"
-          style={staggerStyle(5)}
-        >
-          <span className="font-medium">Weekly ship queue</span>
-          <FlipNumber value={`${capacity}%`} className="font-medium" />
-        </div>
-
-        <div
-          ref={trackRef}
-          role="slider"
-          tabIndex={0}
-          aria-label="Weekly ship queue capacity"
-          aria-valuemin={25}
-          aria-valuemax={100}
-          aria-valuenow={capacity}
-          aria-valuetext={`${capacity}% — ${weeklyClips} clips per week`}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onKeyDown={handleKeyDown}
-          style={staggerStyle(6)}
-          className="relative flex h-6 w-full touch-none select-none cursor-grab items-center outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#111318] rounded-full"
-        >
-          <div className="pointer-events-none relative h-2 w-full rounded-[32px] bg-white/10">
-            <div
-              className="absolute inset-y-0 left-0 rounded-[64px] bg-white/30"
-              style={{ width: `${capacity}%` }}
-            />
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute top-1/2 h-2 w-4 -translate-x-1/2 -translate-y-1/2 rounded-[64px] bg-white shadow-[0_0_0_3px_rgba(255,255,255,0.3)] transition-transform duration-150 ${
-                isDragging ? "scale-110" : "scale-100"
-              }`}
-              style={{ left: `${capacity}%` }}
-            />
-          </div>
-        </div>
-
-        <p
-          className="whitespace-nowrap text-xs font-medium leading-none text-white/85 tabular-nums"
-          style={staggerStyle(7)}
-        >
-          <FlipNumber value={`${weeklyClips}`} /> clips / week
-        </p>
       </div>
     </div>
   );
@@ -875,16 +597,16 @@ export default function WhatWeDo() {
           <div className="flex flex-col gap-5 pb-10 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
               <p className="text-[13px] font-normal tracking-[-0.01em] text-[#737373]">
-                What we do
+                Our services
               </p>
               <h2
                 id="what-we-do-heading"
                 className="mt-2 text-[34px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.08] text-[#0A0A0A]"
                 style={{ fontSize: "clamp(2.125rem, 3.2vw, 2.5rem)" }}
               >
-                Distribution is the moat.
+                You ship the product.
                 <br />
-                We build yours.
+                We own the feed.
               </h2>
             </div>
             <ActionButton
@@ -899,7 +621,7 @@ export default function WhatWeDo() {
         </Reveal>
 
         <div className="flex flex-col gap-2.5">
-          {/* Card 1: Launch Week Sprints */}
+          {/* Card 1: Launch Sprints */}
           <Reveal delay={40}>
             <article className="group relative overflow-hidden rounded-[16px] bg-[#06101a] text-white ring-1 ring-inset ring-white/[0.08] transition-[box-shadow] duration-300 hover:ring-white/[0.16] lg:h-[560px]">
               <div
@@ -926,15 +648,15 @@ export default function WhatWeDo() {
                 <div className="flex shrink-0 justify-center px-8 py-12 sm:px-12 lg:h-full lg:items-center lg:py-0">
                   <div className="flex w-full max-w-[400px] flex-col items-start gap-7">
                     <h3 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] leading-normal text-white">
-                      Launch Week Sprints
+                      Launch Sprints
                     </h3>
                     <p className="text-[15px] font-normal leading-[1.5] text-white/70">
-                      We turn your product drop, demo, or keynote into a full
-                      week of native clips for X, Reels, Shorts &amp; LinkedIn.
+                      Product launches, demos, and keynotes cut into native
+                      clips across X, Reels, Shorts, and LinkedIn.
                     </p>
                     <MetricBar />
-                    <ActionButton href={BOOKING_URL} variant="secondary-dark" external>
-                      Book launch sprint
+                    <ActionButton href="/services/launch-sprints" variant="secondary-dark-glass">
+                      Learn more
                     </ActionButton>
                   </div>
                 </div>
@@ -960,36 +682,27 @@ export default function WhatWeDo() {
                     sizes="(max-width: 1024px) 100vw, 620px"
                     className="h-full w-full object-cover object-[50%_20%]"
                   />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(to bottom, rgba(0,0,0,0) 42%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.92) 88%, #000000 100%)",
-                    }}
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                 </div>
-
-                <OngoingVisual />
 
                 <div className="relative z-20 mt-auto flex flex-col gap-3 pt-6">
                   <h3 className="text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] leading-normal text-white">
-                    UGC &amp; Always-On
+                    Clipping &amp; UGC
                   </h3>
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <p className="max-w-[330px] text-[14px] sm:text-[15px] font-normal leading-[1.5] text-white/80">
-                      Vetted creators, weekly hook testing, and native edits
-                      shipped across Reels, TikTok &amp; Shorts—zero founder
-                      filming.
+                    <p className="max-w-[330px] text-[14px] sm:text-[14.5px] font-normal leading-[1.5] text-white/80">
+                      Daily clips and creator videos shipped natively across
+                      Reels, TikTok, and Shorts.
                     </p>
-                    <ActionButton href="/services/ugc" variant="secondary-dark">
-                      Explore UGC
+                    <ActionButton href="/services/clipping-ugc" variant="secondary-dark-glass">
+                      Learn more
                     </ActionButton>
                   </div>
                 </div>
               </article>
             </Reveal>
 
-            {/* Card 3: Beyond Search Builds */}
+            {/* Card 3: Founder Media */}
             <Reveal delay={90} className="h-full">
               <article className="group relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-[16px] bg-black p-6 text-white ring-1 ring-inset ring-white/[0.08] transition-[box-shadow] duration-300 hover:ring-white/[0.16] sm:aspect-square sm:min-h-0 sm:p-8">
                 <div
@@ -1003,31 +716,23 @@ export default function WhatWeDo() {
                     sizes="(max-width: 1024px) 100vw, 620px"
                     className="h-full w-full object-cover object-[50%_20%]"
                   />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(to bottom, #000000 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.82) 78%, #000000 100%)",
-                    }}
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                 </div>
 
                 <div className="relative z-20 mt-auto flex flex-col gap-3 pt-6">
                   <h3 className="text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] leading-normal text-white">
-                    Beyond Search Builds
+                    Founder Media
                   </h3>
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <p className="max-w-[330px] text-[14px] sm:text-[15px] font-normal leading-[1.5] text-white/80">
-                      Launch spikes fade in a week. We pair your video engine
-                      with AI search visibility so buyers still find you months
-                      later.
+                    <p className="max-w-[330px] text-[14px] sm:text-[14.5px] font-normal leading-[1.5] text-white/80">
+                      Executive video, podcast clips, and founder distribution
+                      across X, LinkedIn, and YouTube.
                     </p>
                     <ActionButton
-                      href={BEYOND_SEARCH_URL}
-                      variant="secondary-dark"
-                      external
+                      href="/services/founder-media"
+                      variant="secondary-dark-glass"
                     >
-                      Beyond Search
+                      Learn more
                     </ActionButton>
                   </div>
                 </div>
