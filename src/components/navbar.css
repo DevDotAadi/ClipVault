@@ -1,0 +1,125 @@
+.cv-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+}
+
+.cv-top-links {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cv-top-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cv-top-cta {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cv-top-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .cv-top-links {
+    display: flex;
+  }
+
+  .cv-top-actions {
+    justify-self: end;
+  }
+
+  .cv-top-cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cv-top-nav {
+    column-gap: 0.5rem;
+  }
+
+  .cv-top-cta {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cv-top-links {
+    gap: 2rem;
+  }
+}
+
+.cv-floating-wrap {
+  pointer-events: none;
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  z-index: 60;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 639px) {
+  .cv-floating-wrap {
+    top: 1rem;
+  }
+}
+
+.cv-floating-pill {
+  pointer-events: auto;
+  display: flex;
+  width: min(800px, calc(100vw - 48px));
+  transform-origin: top center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  overflow: clip;
+  border-radius: 80px;
+  border: 1px solid #ebebeb;
+  background-color: rgb(255 255 255 / 0.8);
+  padding: 8px 8px 8px 18px;
+  color: #000000;
+  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.08);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.cv-floating-links {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .cv-floating-pill {
+    gap: 1rem;
+  }
+
+  .cv-floating-links {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .cv-floating-links {
+    gap: 18px;
+  }
+}

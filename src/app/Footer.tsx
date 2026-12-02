@@ -53,28 +53,60 @@ export default function Footer() {
               <h3 className="text-[13px] font-medium text-white">Explore</h3>
               <ul className="mt-4 flex flex-col gap-3 text-[14px] text-white/60">
                 <li>
-                  <a
-                    href="#what-we-do"
+                  <Link
+                    href="/services/launch-sprints"
                     className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
                   >
-                    What we do
-                  </a>
+                    Launch Week Sprints
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#how-it-works"
+                  <Link
+                    href="/services/ugc"
                     className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
                   >
-                    How it works
-                  </a>
+                    UGC &amp; Always-On
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#faq"
+                  <Link
+                    href="/services/distribution"
                     className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
                   >
-                    FAQ
-                  </a>
+                    Distribution &amp; Clip Network
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/founder-content"
+                    className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
+                  >
+                    Founder Content Engine
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/radar"
+                    className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
+                  >
+                    Radar
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/case-studies"
+                    className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
+                  >
+                    Case Studies
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A1F] rounded-sm"
+                  >
+                    About
+                  </Link>
                 </li>
                 <li>
                   <a

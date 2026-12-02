@@ -2,12 +2,13 @@
 
 import { BOOKING_URL } from "@/config/site";
 import { CONTAINER_CLASS, VerticalGuides } from "@/components/Section";
-import { Button } from "@/components/Button";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Reveal } from "@/components/Reveal";
 
 export default function ClosingCta() {
   return (
     <section
+      id="footer-cta"
       data-theme="dark"
       aria-labelledby="closing-cta-heading"
       className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden bg-[var(--color-black)] py-[clamp(80px,10vw,136px)]"
@@ -40,9 +41,9 @@ export default function ClosingCta() {
             where to post it.
           </p>
           <div className="mt-9 flex justify-center">
-            <Button href={BOOKING_URL} variant="light" size="lg" external>
+            <ActionButton href={BOOKING_URL} variant="primary-dark" external>
               Book a call
-            </Button>
+            </ActionButton>
           </div>
         </Reveal>
       </div>

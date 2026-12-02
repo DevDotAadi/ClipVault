@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
-import { VerticalGuides } from "@/components/Section";
+import { ActionButton } from "@/components/ui/ActionButton";
 import WhatWeClip from "@/components/WhatWeClip";
 import WhatWeDo from "@/components/WhatWeDo";
 import MultiFormatShowcase from "@/components/MultiFormatShowcase";
@@ -21,25 +21,6 @@ import {
   SITE_URL,
 } from "@/config/site";
 import { FAQS } from "@/content/faq";
-
-function HeroChevron() {
-  return (
-    <svg
-      width="13"
-      height="13"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
 
 export default function Home() {
   const organizationJsonLd = {
@@ -111,14 +92,12 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-0 z-10 h-28 pointer-events-none bg-gradient-to-t from-black/55 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 z-10 h-24 pointer-events-none bg-gradient-to-t from-[#0A0A0A] to-transparent" />
 
-          <VerticalGuides theme="dark" />
-
           <div className="relative z-20 flex h-full w-full flex-col">
             <div className="h-24 shrink-0" />
 
             <div className="flex flex-1 items-center pb-12">
               <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-14">
-                <div className="hero-fade-in max-w-[720px] text-left">
+                <div className="max-w-[720px] text-left">
                   <h1 className="-ml-[0.04em] text-[44px] sm:text-[52px] lg:text-[60px] font-normal tracking-[-0.03em] leading-[1.05] text-white">
                     <span className="block">We clip your launch.</span>
                     <span className="block">And make it spread.</span>
@@ -130,23 +109,13 @@ export default function Home() {
                   </p>
 
                   <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-5 text-[14px] font-medium text-[#0A0A0A] transition-[color,background-color,opacity] duration-150 ease-out hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                    >
+                    <ActionButton href={BOOKING_URL} variant="primary-dark" external>
                       Book a call
-                      <HeroChevron />
-                    </a>
+                    </ActionButton>
 
-                    <a
-                      href="#how-it-works"
-                      className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/35 bg-transparent px-5 text-[14px] font-medium text-white transition-[color,background-color,border-color,opacity] duration-150 ease-out hover:border-white/60 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                    >
+                    <ActionButton href="#how-it-works" variant="secondary-dark">
                       How it works
-                      <HeroChevron />
-                    </a>
+                    </ActionButton>
                   </div>
                 </div>
               </div>
@@ -155,12 +124,12 @@ export default function Home() {
         </section>
 
         <WhatWeClip />
-        <WeeklyRadar />
         <WhatWeDo />
         <MultiFormatShowcase />
         <CaseStudies />
         <HowItWorks />
         <Results />
+        <WeeklyRadar />
         <FAQSection />
         <ClosingCta />
       </main>

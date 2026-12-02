@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Section, SegmentedLine } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { CASE_STUDIES, type CaseStudy } from "@/content/case-studies";
+import { ActionButton } from "@/components/ui/ActionButton";
 
 function CornerDownRight({ className }: { className?: string }) {
   return (
@@ -42,25 +43,6 @@ function PlaybookTagIcon({ className }: { className?: string }) {
       <rect x="3" y="3" width="18" height="18" rx="3" />
       <path d="M8 8h8" />
       <path d="M8 12h5" />
-    </svg>
-  );
-}
-
-function ChevronRight({ className }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="m9 18 6-6-6-6" />
     </svg>
   );
 }
@@ -142,11 +124,6 @@ function MaximizeIcon() {
     </svg>
   );
 }
-
-const PRIMARY_PILL =
-  "inline-flex h-[38px] items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#262626]";
-const SECONDARY_PILL =
-  "inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-[#F3F3F5] px-4 text-[13px] font-medium text-[#0A0A0A] transition-colors duration-150 hover:bg-[#E7E7EB]";
 
 function CaseStudyVideo({
   src,
@@ -381,13 +358,13 @@ export default function CaseStudies() {
               </p>
             </div>
 
-            <a
+            <ActionButton
               href="#book-call"
-              className={`${SECONDARY_PILL} self-start sm:self-end`}
+              variant="secondary-light"
+              className="self-start sm:self-end"
             >
-              <span>All breakdowns</span>
-              <ChevronRight className="h-3.5 w-3.5 text-[#737373]" />
-            </a>
+              All breakdowns
+            </ActionButton>
           </div>
         </Reveal>
 
@@ -442,23 +419,26 @@ export default function CaseStudies() {
                       </ul>
 
                       <div className="mt-7 flex flex-wrap items-center gap-2.5">
-                        <a href={item.breakdownHref} className={PRIMARY_PILL}>
-                          <span>Read breakdown</span>
-                          <ChevronRight className="h-3.5 w-3.5 text-white/75" />
-                        </a>
-                        <a
-                          href={item.launchUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={SECONDARY_PILL}
+                        <ActionButton
+                          href={item.breakdownHref}
+                          variant="primary-light"
                         >
-                          <span>View launch</span>
-                          {item.platform === "youtube" ? (
-                            <YouTubeIcon className="h-[13px] w-[13px] text-[#0A0A0A]" />
-                          ) : (
-                            <XIcon className="h-3 w-3 text-[#0A0A0A]" />
-                          )}
-                        </a>
+                          Read breakdown
+                        </ActionButton>
+                        <ActionButton
+                          href={item.launchUrl}
+                          variant="secondary-light"
+                          external
+                          icon={
+                            item.platform === "youtube" ? (
+                              <YouTubeIcon className="h-[13px] w-[13px] text-[#0A0A0A]" />
+                            ) : (
+                              <XIcon className="h-3 w-3 text-[#0A0A0A]" />
+                            )
+                          }
+                        >
+                          View launch
+                        </ActionButton>
                       </div>
                     </div>
                   </div>
@@ -489,10 +469,12 @@ export default function CaseStudies() {
                         </div>
                       </div>
 
-                      <a href={item.breakdownHref} className={SECONDARY_PILL}>
-                        <span>See our playbook</span>
-                        <ChevronRight className="h-3.5 w-3.5 text-[#737373]" />
-                      </a>
+                      <ActionButton
+                        href={item.breakdownHref}
+                        variant="secondary-light"
+                      >
+                        See our playbook
+                      </ActionButton>
                     </div>
                   </div>
                 </article>

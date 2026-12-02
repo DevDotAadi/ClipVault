@@ -20,11 +20,20 @@
   --guide-color-light: rgba(0, 0, 0, 0.15);
   --guide-color-dark: rgba(255, 255, 255, 0.16);
 
+  /* Site navigation height (1:1 LaunchVideo) */
+  --site-nav-height: 92px;
+
   /* Legacy aliases used by rail animations/classes */
   --grid-line-size: var(--guide-step);
   --grid-line-duration: 0.8s;
   --grid-line-light: var(--guide-color-light);
   --grid-line-dark: var(--guide-color-dark);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-nav-height: 112px;
+  }
 }
 
 @theme {
@@ -62,17 +71,6 @@ body {
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
@@ -102,19 +100,6 @@ body {
 .mask-gradient {
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-
-@keyframes heroFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.hero-fade-in {
-  animation: heroFadeIn 400ms ease-out both;
 }
 
 @keyframes railMoveV {
@@ -344,7 +329,6 @@ body {
   .animate-scroll-left,
   .animate-spin-slow,
   .animate-spin-reverse-slow,
-  .hero-fade-in,
   .rail-v,
   .rail-h,
   .clipvault-slide-in-next,

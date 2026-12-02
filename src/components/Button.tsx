@@ -47,7 +47,6 @@ export function Button({
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="transition-transform duration-150 group-hover:translate-x-[2px]"
     >
       <path d="m9 18 6-6-6-6" />
     </svg>

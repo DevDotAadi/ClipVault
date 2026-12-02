@@ -2,34 +2,30 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Section } from "@/components/Section";
+import { VerticalGuides } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 type StatItem = {
   digits: string;
   suffix: string;
-  label: string;
-  subcopy: string;
+  caption: string;
 };
 
 const STATS: StatItem[] = [
   {
     digits: "48",
     suffix: "h",
-    label: "Turnaround",
-    subcopy: "Raw footage to publish-ready cuts.",
+    caption: "Turnaround from raw footage to publish-ready cuts",
   },
   {
     digits: "60",
     suffix: "+",
-    label: "Clips / month",
-    subcopy: "Shipped natively across every feed.",
+    caption: "Native short-form clips shipped across every feed",
   },
   {
     digits: "0",
     suffix: "h",
-    label: "Founder editing",
-    subcopy: "Drop a Loom or launch film, we handle the rest.",
+    caption: "Founder editing time—drop a Loom, we handle the rest",
   },
 ];
 
@@ -137,18 +133,19 @@ function FlipBookStat({
   const triggerCount = inViewTrigger > 0 ? inViewTrigger + replayCount : 0;
 
   return (
-    <div className={index > 0 ? "relative sm:pl-10" : undefined}>
+    <div className="relative flex flex-col items-center px-4 text-center">
       {index > 0 && (
-        <div
+        <span
           aria-hidden="true"
-          className="segmented-line-y segmented-line-light pointer-events-none absolute top-0 bottom-0 left-0 hidden sm:block"
+          className="hidden sm:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-14 border-l border-dashed border-black/[0.14]"
         />
       )}
+
       <button
         type="button"
         onClick={() => setReplayCount((c) => c + 1)}
-        aria-label={`${stat.digits}${stat.suffix} ${stat.label} — replay animation`}
-        className="inline-flex cursor-pointer items-baseline text-left text-[56px] font-medium leading-none tracking-[-0.04em] text-black tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-offset-4 sm:text-[72px]"
+        aria-label={`${stat.digits}${stat.suffix} — replay animation`}
+        className="inline-flex cursor-pointer items-baseline justify-center text-[38px] font-medium leading-none tracking-[-0.03em] text-black tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-offset-4 sm:text-[44px]"
       >
         <span className="inline-flex">
           {stat.digits.split("").map((digit, idx) => (
@@ -164,18 +161,15 @@ function FlipBookStat({
         <span>{stat.suffix}</span>
       </button>
 
-      <h3 className="mt-4 text-[15px] font-medium tracking-[-0.015em] text-black">
-        {stat.label}
-      </h3>
-      <p className="mt-1 text-[13.5px] leading-[1.5] text-black/50">
-        {stat.subcopy}
+      <p className="mx-auto mt-3 max-w-[220px] text-[13px] leading-[1.45] text-black/55">
+        {stat.caption}
       </p>
     </div>
   );
 }
 
 export default function Results() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [inViewTrigger, setInViewTrigger] = useState(0);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -184,7 +178,7 @@ export default function Results() {
   );
 
   useEffect(() => {
-    const el = containerRef.current;
+    const el = sectionRef.current;
     if (!el) return;
 
     const observer = new IntersectionObserver(
@@ -202,31 +196,32 @@ export default function Results() {
   }, []);
 
   return (
-    <Section
+    <section
+      ref={sectionRef}
       id="results"
-      theme="light"
-      labelledBy="results-heading"
-      withTopDivider
+      data-theme="light"
+      aria-labelledby="results-heading"
+      className="relative w-full overflow-hidden bg-[var(--color-paper)] text-neutral-950"
     >
-      <div ref={containerRef}>
+      <VerticalGuides theme="light" />
+
+      {/* Centered Content */}
+      <div className="relative z-10 mx-auto w-full max-w-[1040px] px-6 py-14 text-center sm:px-10 sm:py-16">
         <Reveal>
-          <div>
-            <p className="text-[13px] font-medium tracking-[-0.01em] text-black/45">
-              By the numbers
-            </p>
-            <h2
-              id="results-heading"
-              className="mt-1.5 text-[32px] sm:text-[40px] font-medium tracking-[-0.03em] leading-[1.08] text-black"
-            >
-              Distribution, built for speed.
-            </h2>
-          </div>
+          <h2
+            id="results-heading"
+            className="mx-auto max-w-[520px] text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-black sm:text-[42px]"
+          >
+            Distribution, built
+            <br />
+            for speed.
+          </h2>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-10">
+        <div className="mt-9 grid grid-cols-1 items-start gap-8 sm:mt-10 sm:grid-cols-3 sm:gap-0">
           {STATS.map((stat, idx) => (
             <FlipBookStat
-              key={stat.label}
+              key={stat.caption}
               stat={stat}
               index={idx}
               baseDelayMs={idx * 100}
@@ -236,6 +231,6 @@ export default function Results() {
           ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

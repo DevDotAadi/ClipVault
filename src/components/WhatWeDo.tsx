@@ -4,30 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { FaXTwitter, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { BOOKING_URL, BEYOND_SEARCH_URL } from "@/config/site";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 const HELVETICA = '"Helvetica Neue", Helvetica, Arial, sans-serif';
-
-function ChevronRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
 
 function EyeFilledIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -726,25 +708,12 @@ function OngoingVisual() {
   const monthlyClips = Math.round((capacity / 100) * 120);
   const weeklyClips = Math.round(monthlyClips / 4);
 
-  const staggerStyle = (step: number) => ({
-    opacity: reduced || inView ? 1 : 0,
-    transform: reduced || inView ? "translateY(0)" : "translateY(5px)",
-    transition: reduced
-      ? "none"
-      : `opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) ${step * 55}ms, transform 420ms cubic-bezier(0.22, 1, 0.36, 1) ${step * 55}ms`,
-  });
+  const staggerStyle = (_step: number): React.CSSProperties | undefined =>
+    undefined;
 
   return (
     <div
       ref={ref}
-      style={{
-        opacity: reduced || inView ? 1 : 0,
-        transform:
-          reduced || inView ? undefined : "translateY(8px) scale(0.97)",
-        transition: reduced
-          ? "none"
-          : "opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
       className="relative mx-auto mt-4 w-full max-w-[335px] divide-y divide-white/[0.08] overflow-hidden rounded-[20px] bg-gradient-to-b from-[#1C1F26]/85 via-[#111318]/82 to-[#0A0B0E]/90 shadow-[0_28px_64px_-12px_rgba(0,0,0,0.8),0_6px_20px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/[0.14] backdrop-blur-2xl sm:mt-0 sm:absolute sm:left-1/2 sm:top-[calc(50%-62px)] sm:z-10 sm:-translate-x-1/2 sm:-translate-y-1/2"
     >
       {/* Top-edge specular sheen */}
@@ -918,15 +887,14 @@ export default function WhatWeDo() {
                 We build yours.
               </h2>
             </div>
-            <a
+            <ActionButton
               href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/btn inline-flex h-[38px] shrink-0 items-center gap-1.5 self-start rounded-full bg-[#F3F3F5] px-4 text-[13px] font-medium text-[#0A0A0A] transition-[background-color,transform] duration-150 hover:bg-[#E7E7EB] active:scale-[0.98] sm:self-end"
+              variant="secondary-light"
+              external
+              className="self-start sm:self-end"
             >
-              <span>Book a call</span>
-              <ChevronRight className="h-3.5 w-3.5 text-[#737373] transition-[transform,color] duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover/btn:translate-x-[2px] group-hover/btn:text-[#0A0A0A] motion-reduce:transition-none" />
-            </a>
+              Book a call
+            </ActionButton>
           </div>
         </Reveal>
 
@@ -965,15 +933,9 @@ export default function WhatWeDo() {
                       week of native clips for X, Reels, Shorts &amp; LinkedIn.
                     </p>
                     <MetricBar />
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-white/[0.08] px-4 text-[13px] font-medium text-white backdrop-blur-[3px] transition-[background-color,transform] duration-150 hover:bg-white/[0.15] active:scale-[0.98]"
-                    >
-                      <span>Book launch sprint</span>
-                      <ChevronRight className="h-3.5 w-3.5 text-white/75 transition-[transform,color] duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover/btn:translate-x-[2px] group-hover/btn:text-white motion-reduce:transition-none" />
-                    </a>
+                    <ActionButton href={BOOKING_URL} variant="secondary-dark" external>
+                      Book launch sprint
+                    </ActionButton>
                   </div>
                 </div>
 
@@ -1011,22 +973,17 @@ export default function WhatWeDo() {
 
                 <div className="relative z-20 mt-auto flex flex-col gap-3 pt-6">
                   <h3 className="text-[22px] sm:text-[24px] font-medium tracking-[-0.02em] leading-normal text-white">
-                    Clipping
+                    UGC &amp; Always-On
                   </h3>
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <p className="max-w-[330px] text-[14px] sm:text-[15px] font-normal leading-[1.5] text-white/80">
-                      Drop your raw demos, podcasts, or founder calls. We cut
-                      the sharpest moments and ship daily.
+                      Vetted creators, weekly hook testing, and native edits
+                      shipped across Reels, TikTok &amp; Shorts—zero founder
+                      filming.
                     </p>
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.08] px-4 text-[13px] font-medium text-white backdrop-blur-[3px] transition-[background-color,transform] duration-150 hover:bg-white/[0.15] active:scale-[0.98]"
-                    >
-                      <span>Learn more</span>
-                      <ChevronRight className="h-3.5 w-3.5 text-white/75 transition-[transform,color] duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover/btn:translate-x-[2px] group-hover/btn:text-white motion-reduce:transition-none" />
-                    </a>
+                    <ActionButton href="/services/ugc" variant="secondary-dark">
+                      Explore UGC
+                    </ActionButton>
                   </div>
                 </div>
               </article>
@@ -1065,15 +1022,13 @@ export default function WhatWeDo() {
                       with AI search visibility so buyers still find you months
                       later.
                     </p>
-                    <a
+                    <ActionButton
                       href={BEYOND_SEARCH_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.08] px-4 text-[13px] font-medium text-white backdrop-blur-[3px] transition-[background-color,transform] duration-150 hover:bg-white/[0.15] active:scale-[0.98]"
+                      variant="secondary-dark"
+                      external
                     >
-                      <span>Beyond Search</span>
-                      <ChevronRight className="h-3.5 w-3.5 text-white/75 transition-[transform,color] duration-150 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover/btn:translate-x-[2px] group-hover/btn:text-white motion-reduce:transition-none" />
-                    </a>
+                      Beyond Search
+                    </ActionButton>
                   </div>
                 </div>
               </article>
