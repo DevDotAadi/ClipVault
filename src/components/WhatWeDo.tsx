@@ -266,14 +266,14 @@ const VIRAL_CASE_CONFIG: Array<{
     bookmarks: "11K",
   },
   {
-    id: "rabbit-r1",
-    localPoster: "/case-studies/rabbit-r1-poster.jpg",
-    localVideo: "/case-studies/rabbit-r1.mp4",
-    views: "5.4M",
-    replies: "1.9K",
-    reposts: "5.1K",
-    likes: "62K",
-    bookmarks: "9.4K",
+    id: "devin",
+    localPoster: "/case-studies/devin-poster.jpg",
+    localVideo: "/case-studies/devin-cognition.mp4",
+    views: "20M+",
+    replies: "—",
+    reposts: "—",
+    likes: "—",
+    bookmarks: "—",
   },
 ];
 
