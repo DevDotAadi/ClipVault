@@ -58,7 +58,7 @@ const floatingVariants = {
 
 function useIsClient() {
   return useSyncExternalStore(
-    () => () => {},
+    () => () => { },
     () => true,
     () => false
   );
@@ -70,9 +70,8 @@ function DropdownChevron({ open }: { open: boolean }) {
       data-slot="dropdown-menu-chevron"
       data-open={open || undefined}
       aria-hidden="true"
-      className={`flex size-3 shrink-0 items-center justify-center text-[current] transition-transform duration-150 ease-[cubic-bezier(0.645,0.045,0.355,1)] motion-reduce:transition-none translate-y-px ${
-        open ? "rotate-180" : ""
-      }`}
+      className={`flex size-3 shrink-0 items-center justify-center text-[current] transition-transform duration-150 ease-[cubic-bezier(0.645,0.045,0.355,1)] motion-reduce:transition-none translate-y-px ${open ? "rotate-180" : ""
+        }`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -99,13 +98,16 @@ function ButtonChevronRight() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
+      width="8"
+      height="8"
       fill="none"
       viewBox="0 0 12 12"
       aria-hidden="true"
-      className="size-2 -rotate-90 shrink-0"
+      className="shrink-0"
     >
       <path
         fill="currentColor"
+        transform="rotate(-90 6 6)"
         d="M.996 4.248a.75.75 0 0 1 1.281-.53l3.72 3.72 3.72-3.72a.75.75 0 1 1 1.061 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0l-4.25-4.25a.75.75 0 0 1-.22-.53z"
       />
     </svg>
@@ -143,11 +145,10 @@ function TopLogo({
       <Link
         href="/"
         onClick={onHomeClick}
-        className={`text-sm sm:text-[16px] leading-[1.05] font-bold tracking-[0.01em] transition-opacity duration-150 ease-[ease] hover:opacity-65 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none whitespace-nowrap ${
-          lightText
-            ? "text-white focus-visible:outline-white"
-            : "text-black focus-visible:outline-black"
-        }`}
+        className={`text-sm sm:text-[16px] leading-[1.05] font-bold tracking-[0.01em] transition-opacity duration-150 ease-[ease] hover:opacity-65 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none whitespace-nowrap ${lightText
+          ? "text-white focus-visible:outline-white"
+          : "text-black focus-visible:outline-black"
+          }`}
       >
         Clip Vault
       </Link>
@@ -155,11 +156,10 @@ function TopLogo({
         href={BEYOND_SEARCH_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`text-xs leading-none font-medium transition-colors duration-150 ease-[ease] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none whitespace-nowrap ${
-          lightText
-            ? "text-white/60 hover:text-white focus-visible:text-white focus-visible:outline-white"
-            : "text-black/60 hover:text-black focus-visible:text-black focus-visible:outline-black"
-        }`}
+        className={`text-xs leading-none font-medium transition-colors duration-150 ease-[ease] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none whitespace-nowrap ${lightText
+          ? "text-white/60 hover:text-white focus-visible:text-white focus-visible:outline-white"
+          : "text-black/60 hover:text-black focus-visible:text-black focus-visible:outline-black"
+          }`}
       >
         by Beyond Search
       </a>
@@ -332,11 +332,11 @@ function ServicesDropdown({
             prefersReducedMotion
               ? { opacity: 0 }
               : {
-                  opacity: 0,
-                  y: -4,
-                  scale: 0.97,
-                  transition: { duration: 0.12, ease: LV_EASE },
-                }
+                opacity: 0,
+                y: -4,
+                scale: 0.97,
+                transition: { duration: 0.12, ease: LV_EASE },
+              }
           }
           transition={{ duration: 0.15, ease: LV_EASE }}
           style={{
@@ -349,11 +349,8 @@ function ServicesDropdown({
           className="pt-1.5"
         >
           <div
-            className={`w-[238px] max-w-[calc(100vw-48px)] overflow-x-hidden overflow-y-auto rounded-xl border p-1 shadow-xl outline-none ${
-              isDark
-                ? "border-white/10 bg-[#171717]/95 text-white backdrop-blur-sm"
-                : "border-[#ebebeb] bg-white text-[#666666]"
-            }`}
+            className={`cv-dropdown-panel ${isDark ? "cv-dropdown-panel--dark" : "cv-dropdown-panel--light"
+              }`}
           >
             {SERVICE_LINKS.map((item) => {
               const isActive = pathname === item.href;
@@ -368,11 +365,7 @@ function ServicesDropdown({
                     setOpen(false);
                     setOpenedByHover(false);
                   }}
-                  className={`relative flex h-8 cursor-pointer items-center gap-1.5 overflow-hidden rounded-md pl-2 pr-3 py-1 text-[13px] font-[450] leading-none outline-none select-none transition-colors ${
-                    isDark
-                      ? "text-white hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:text-white"
-                      : "text-[#666666] hover:bg-[#f2f2f2] hover:text-[#171717] focus-visible:bg-[#f2f2f2] focus-visible:text-[#171717]"
-                  }`}
+                  className="cv-dropdown-item"
                 >
                   {item.label}
                 </Link>
@@ -403,11 +396,10 @@ function ServicesDropdown({
           }
         }}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-sm bg-transparent text-[13px] font-medium outline-none transition-opacity ${hoverClass} focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${
-          isDark
-            ? "text-white focus-visible:outline-white"
-            : "text-[#171717] focus-visible:outline-black"
-        }`}
+        className={`flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-sm bg-transparent text-[13px] font-medium outline-none transition-opacity ${hoverClass} focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${isDark
+          ? "text-white focus-visible:outline-white"
+          : "text-[#171717] focus-visible:outline-black"
+          }`}
       >
         <span>Services</span>
         <DropdownChevron open={open} />
@@ -579,11 +571,10 @@ function MobileNavigation({
         aria-expanded={open}
         aria-controls={dialogId}
         onClick={() => setOpen(true)}
-        className={`-mr-2.5 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:hidden ${
-          darkTone
-            ? "text-white focus-visible:ring-white focus-visible:ring-offset-black"
-            : "text-black focus-visible:ring-black focus-visible:ring-offset-[#FAFAFA]"
-        }`}
+        className={`-mr-2.5 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:hidden ${darkTone
+          ? "text-white focus-visible:ring-white focus-visible:ring-offset-black"
+          : "text-black focus-visible:ring-black focus-visible:ring-offset-[#FAFAFA]"
+          }`}
       >
         <HamburgerLines isOpen={false} />
       </button>
@@ -682,7 +673,7 @@ function FloatingPillNav({ pathname }: { pathname: string }) {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-[7px] whitespace-nowrap rounded-full border-0 bg-[#171717] px-3 py-2 text-[13px] leading-[0.89] font-medium text-white shadow-none backdrop-blur-[3px] transition-colors duration-150 hover:bg-black active:scale-[0.97] outline-none focus-visible:ring-[3px] focus-visible:ring-black/15 motion-reduce:transition-none"
+              className="cv-floating-cta outline-none focus-visible:ring-[3px] focus-visible:ring-black/15 motion-reduce:transition-none"
             >
               <span>Book a call</span>
               <ButtonChevronRight />
@@ -710,8 +701,8 @@ export default function Navbar() {
             : "relative bg-[#FAFAFA] text-black"
         }
       >
-        <div className="mx-auto h-[var(--site-nav-height)] w-full max-w-[1240px] px-2 sm:px-4">
-          <div className="relative flex h-full w-full items-center px-4 sm:px-6 lg:px-10">
+        <div className="cv-top-shell">
+          <div className="cv-top-inner">
             {!isDarkHeroRoute && (
               <>
                 <div
@@ -740,11 +731,10 @@ export default function Navbar() {
                     key={link.label}
                     href={link.href}
                     aria-current={pathname === link.href ? "page" : undefined}
-                    className={`rounded-sm transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${
-                      isDarkHeroRoute
-                        ? "text-white focus-visible:outline-white"
-                        : "text-black focus-visible:outline-black"
-                    }`}
+                    className={`rounded-sm transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none ${isDarkHeroRoute
+                      ? "text-white focus-visible:outline-white"
+                      : "text-black focus-visible:outline-black"
+                      }`}
                   >
                     {link.label}
                   </Link>
@@ -756,11 +746,10 @@ export default function Navbar() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`cv-top-cta h-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full pr-3 pl-3.5 text-[13px] font-medium transition-all outline-none focus-visible:ring-[3px] ${
-                    isDarkHeroRoute
-                      ? "bg-[#F2F2F2] text-black hover:bg-white focus-visible:ring-white/30"
-                      : "bg-[#171717] text-white hover:bg-black focus-visible:ring-black/15"
-                  }`}
+                  className={`cv-top-cta cursor-pointer transition-all outline-none focus-visible:ring-[3px] ${isDarkHeroRoute
+                    ? "bg-[#F2F2F2] text-black hover:bg-white focus-visible:ring-white/30"
+                    : "bg-[#171717] text-white hover:bg-black focus-visible:ring-black/15"
+                    }`}
                 >
                   <span>Book a call</span>
                   <ButtonChevronRight />
