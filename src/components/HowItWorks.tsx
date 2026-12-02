@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BOOKING_URL } from "@/config/site";
-import { Section } from "@/components/Section";
+import { CONTAINER_CLASS, HorizontalDivider, VerticalGuides } from "@/components/Section";
 
 type Step = {
   id: string;
@@ -40,6 +40,7 @@ const STEPS: Step[] = [
 ];
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 function subscribeReducedMotion(callback: () => void) {
   const mq = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -67,7 +68,7 @@ function ChevronRight() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="h-3.5 w-3.5 text-white/80"
+      className="h-3.5 w-3.5"
     >
       <path d="m9 18 6-6-6-6" />
     </svg>
@@ -124,31 +125,27 @@ const WAVEFORM_BARS = [
 function StepOneScene({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <div className="flex flex-1 flex-col justify-between gap-6">
-      {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-black/40">
-            HOOK MAPPING
+            Hook mapping
           </p>
-          <p className="mt-1 text-[15px] font-medium text-black">
+          <p className="mt-0.5 text-[15px] font-medium tracking-[-0.015em] text-black">
             Loom_launch_raw.mp4
           </p>
         </div>
-        <span className="rounded-full border border-black/[0.06] bg-black/[0.04] px-2.5 py-1 font-mono text-[11.5px] tabular-nums text-black/55">
+        <span className="rounded-full border border-black/[0.07] bg-black/[0.03] px-2.5 py-0.5 text-[11.5px] font-medium tabular-nums text-black/55">
           00:00:04:12
         </span>
       </div>
 
-      {/* 3-Track Light NLE Timeline */}
       <div className="relative rounded-[14px] border border-black/[0.07] bg-white p-4">
-        {/* Time Ruler */}
         <div className="mb-4 flex items-center justify-between pl-14 font-mono text-[10.5px] tabular-nums text-black/35">
           {["0:00", "0:04", "0:08", "0:12", "0:16"].map((tick) => (
             <span key={tick}>{tick}</span>
           ))}
         </div>
 
-        {/* Cut Point Pill Tags */}
         <div className="relative mb-2.5 h-6 pl-14">
           <span className="absolute left-14 top-0 rounded-full bg-black px-2 py-0.5 text-[11px] font-medium text-white">
             0:00 Hook
@@ -161,9 +158,7 @@ function StepOneScene({ reducedMotion }: { reducedMotion: boolean }) {
           </span>
         </div>
 
-        {/* Tracks Container with Sweeping Playhead */}
         <div className="relative space-y-2.5">
-          {/* Playhead */}
           <motion.div
             aria-hidden="true"
             initial={reducedMotion ? { left: "36%" } : { left: "12%" }}
@@ -180,7 +175,6 @@ function StepOneScene({ reducedMotion }: { reducedMotion: boolean }) {
             <span className="absolute -top-1.5 -left-[3.5px] h-2 w-2 rotate-45 bg-black" />
           </motion.div>
 
-          {/* Video Track */}
           <div className="flex items-center gap-3">
             <span className="w-11 shrink-0 text-[11px] font-medium text-black/45">
               Video
@@ -192,7 +186,6 @@ function StepOneScene({ reducedMotion }: { reducedMotion: boolean }) {
             </div>
           </div>
 
-          {/* Captions Track */}
           <div className="flex items-center gap-3">
             <span className="w-11 shrink-0 text-[11px] font-medium text-black/45">
               Captions
@@ -204,7 +197,6 @@ function StepOneScene({ reducedMotion }: { reducedMotion: boolean }) {
             </div>
           </div>
 
-          {/* Audio Track */}
           <div className="flex items-center gap-3">
             <span className="w-11 shrink-0 text-[11px] font-medium text-black/45">
               Audio
@@ -227,8 +219,7 @@ function StepOneScene({ reducedMotion }: { reducedMotion: boolean }) {
         </div>
       </div>
 
-      {/* Subtle Footer Note */}
-      <div className="flex items-center justify-between text-[11.5px] text-black/45">
+      <div className="flex items-center justify-between text-[11.5px] font-medium text-black/45">
         <span>3 high-retention cut points flagged</span>
         <span className="tabular-nums">00:16 selected</span>
       </div>
@@ -260,13 +251,12 @@ const STEP_TWO_CLIPS = [
 function StepTwoScene() {
   return (
     <div className="flex flex-1 flex-col justify-between gap-5">
-      {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-black/40">
-            NATIVE EDITING
+            Native editing
           </p>
-          <p className="mt-1 text-[15px] font-medium text-black">
+          <p className="mt-0.5 text-[15px] font-medium tracking-[-0.015em] text-black">
             Platform-specific cuts
           </p>
         </div>
@@ -274,7 +264,7 @@ function StepTwoScene() {
           {["9:16", "4:5", "16:9"].map((ratio) => (
             <span
               key={ratio}
-              className="rounded-full border border-black/[0.07] bg-black/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-black/60"
+              className="rounded-full border border-black/[0.07] bg-black/[0.03] px-2.5 py-0.5 text-[11.5px] font-medium text-black/55 tabular-nums"
             >
               {ratio}
             </span>
@@ -282,7 +272,6 @@ function StepTwoScene() {
         </div>
       </div>
 
-      {/* 3 Real Looping Video Previews */}
       <div className="grid grid-cols-3 items-center gap-3 sm:gap-4">
         {STEP_TWO_CLIPS.map((clip) => (
           <div key={clip.label} className="flex flex-col items-center">
@@ -358,23 +347,21 @@ const QUEUE_ROWS = [
 function StepThreeScene({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <div className="flex flex-1 flex-col justify-between gap-5">
-      {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-black/40">
-            DISTRIBUTION QUEUE
+            Distribution queue
           </p>
-          <p className="mt-1 text-[15px] font-medium text-black">
+          <p className="mt-0.5 text-[15px] font-medium tracking-[-0.015em] text-black">
             Native multi-feed drops
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] px-2.5 py-1 text-[11px] font-medium text-black/60">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-black/[0.03] px-2.5 py-0.5 text-[11.5px] font-medium text-black/55">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
           5 channels active
         </span>
       </div>
 
-      {/* 5 Staggered Queue Rows */}
       <div className="space-y-2">
         {QUEUE_ROWS.map((row, idx) => {
           const Icon = row.Icon;
@@ -389,7 +376,7 @@ function StepThreeScene({ reducedMotion }: { reducedMotion: boolean }) {
                   : {
                       duration: 0.2,
                       delay: idx * 0.045,
-                      ease: [0.22, 1, 0.36, 1],
+                      ease: EASE,
                     }
               }
               className="flex items-center justify-between gap-3 rounded-[12px] border border-black/[0.07] bg-white px-3.5 py-2.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
@@ -413,10 +400,10 @@ function StepThreeScene({ reducedMotion }: { reducedMotion: boolean }) {
                   {row.time}
                 </span>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                  className={`rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium ${
                     row.live
-                      ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-700"
-                      : "border border-black/[0.06] bg-black/[0.04] text-black/50"
+                      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700"
+                      : "border-black/[0.07] bg-black/[0.03] text-black/55"
                   }`}
                 >
                   {row.status}
@@ -437,13 +424,12 @@ function StepFourScene({ reducedMotion }: { reducedMotion: boolean }) {
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-5">
-      {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-black/40">
-            COMPOUNDING REACH
+            Compounding reach
           </p>
-          <p className="mt-1 text-[15px] font-medium text-black">
+          <p className="mt-0.5 text-[15px] font-medium tracking-[-0.015em] text-black">
             Post-launch momentum
           </p>
         </div>
@@ -451,13 +437,12 @@ function StepFourScene({ reducedMotion }: { reducedMotion: boolean }) {
           <p className="text-[20px] font-medium leading-none tracking-[-0.02em] text-black tabular-nums">
             1.4M+
           </p>
-          <p className="mt-1 text-[11px] text-black/45">
+          <p className="mt-1 text-[11px] font-medium text-black/45">
             30-day organic views
           </p>
         </div>
       </div>
 
-      {/* Minimal SVG Views Curve */}
       <div className="relative flex-1 rounded-[14px] border border-black/[0.07] bg-white p-4">
         <svg
           viewBox="0 0 600 220"
@@ -477,7 +462,6 @@ function StepFourScene({ reducedMotion }: { reducedMotion: boolean }) {
             </linearGradient>
           </defs>
 
-          {/* Subtle Horizontal Dashed Gridlines */}
           {[45, 95, 145, 195].map((y) => (
             <line
               key={y}
@@ -490,7 +474,6 @@ function StepFourScene({ reducedMotion }: { reducedMotion: boolean }) {
             />
           ))}
 
-          {/* Soft Area Fill */}
           <motion.path
             d={areaPath}
             fill="url(#hw-compounding-area-light)"
@@ -499,7 +482,6 @@ function StepFourScene({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ duration: 0.6, delay: 0.25 }}
           />
 
-          {/* Compounding Line */}
           <motion.path
             d={curvePath}
             fill="none"
@@ -511,11 +493,10 @@ function StepFourScene({ reducedMotion }: { reducedMotion: boolean }) {
             transition={
               reducedMotion
                 ? undefined
-                : { duration: 0.9, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 0.9, ease: EASE }
             }
           />
 
-          {/* 3 Milestone Dots + Callout Pills */}
           {[
             { x: 24, y: 185, label: "Launch day · 120K", boxX: 16, boxY: 145, width: 108 },
             { x: 260, y: 115, label: "Day 7 · 540K", boxX: 214, boxY: 75, width: 92 },
@@ -577,127 +558,138 @@ export default function HowItWorks() {
   };
 
   return (
-    <Section
+    <section
       id="how-it-works"
-      theme="light"
-      labelledBy="how-it-works-heading"
-      withScrollMargin
-      withTopDivider
+      data-theme="light"
+      aria-labelledby="how-it-works-heading"
+      className="relative w-full scroll-mt-[96px] bg-[var(--color-paper)] py-20 text-neutral-950 sm:py-24 lg:py-28"
     >
-      <div
-        className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <div className="lg:col-span-5">
-          <h2
-            id="how-it-works-heading"
-            className="text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-black sm:text-[42px]"
-          >
-            How we run
-            <br />
-            launches end-to-end
-          </h2>
+      <HorizontalDivider theme="light" className="absolute top-0" />
+      <VerticalGuides theme="light" />
 
-          <div className="mt-12 space-y-6">
-            {STEPS.map((step, i) => {
-              const isActive = i === activeStep;
-              return (
-                <button
-                  key={step.id}
-                  type="button"
-                  onClick={() => handleStepClick(i)}
-                  className="block w-full text-left"
-                  aria-current={isActive ? "step" : undefined}
-                >
-                  <span
-                    className={`block text-[18px] transition-colors duration-200 ${
-                      isActive
-                        ? "font-medium text-black"
-                        : "font-medium text-black/35 hover:text-black/65"
-                    }`}
+      <div className={`relative z-10 ${CONTAINER_CLASS}`}>
+        <div
+          className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div className="lg:col-span-5">
+            <p className="text-[13px] font-medium tracking-[-0.01em] text-black/45">
+              How it works
+            </p>
+            <h2
+              id="how-it-works-heading"
+              className="mt-1.5 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-black sm:text-[40px]"
+            >
+              How we run launches end-to-end.
+            </h2>
+
+            <div className="mt-10 divide-y divide-dashed divide-black/[0.08]">
+              {STEPS.map((step, i) => {
+                const isActive = i === activeStep;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => handleStepClick(i)}
+                    aria-current={isActive ? "step" : undefined}
+                    className="group w-full py-3.5 text-left transition-colors"
                   >
-                    {step.number} - {step.title}
-                  </span>
-                  <span
-                    className={`grid transition-all duration-300 ease-out ${
-                      isActive
-                        ? "mt-2.5 grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <span className="overflow-hidden">
-                      <span className="block max-w-sm text-[14px] leading-[1.6] text-black/55">
-                        {step.body}
+                    <span className="flex items-center gap-3">
+                      <span
+                        className={`text-[13px] font-medium tabular-nums transition-colors ${
+                          isActive ? "text-black" : "text-black/35"
+                        }`}
+                      >
+                        {step.number}
+                      </span>
+                      <span
+                        className={`text-[15.5px] font-medium tracking-[-0.015em] transition-colors ${
+                          isActive
+                            ? "text-black"
+                            : "text-black/40 group-hover:text-black/75"
+                        }`}
+                      >
+                        {step.title}
                       </span>
                     </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
 
-          <div className="mt-10">
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.span
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.24, ease: EASE }}
+                          className="block overflow-hidden"
+                        >
+                          <span className="block max-w-[380px] pl-[calc(2ch+0.75rem)] pt-2 text-[13.5px] leading-[1.55] text-black/55">
+                            {step.body}
+                          </span>
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                );
+              })}
+            </div>
+
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-black px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors duration-150 hover:bg-black/85"
+              className="mt-7 inline-flex items-center gap-1.5 rounded-full bg-black px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-black/85 active:scale-[0.98]"
             >
               <span>Book a call</span>
               <ChevronRight />
             </a>
           </div>
-        </div>
 
-        <div className="lg:col-span-7">
-          <div className="flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[20px] border border-black/[0.08] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] sm:p-6">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={STEPS[activeStep].id}
-                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-1 flex-col justify-between"
-              >
-                {activeStep === 0 && (
-                  <StepOneScene reducedMotion={reducedMotion} />
-                )}
-                {activeStep === 1 && <StepTwoScene />}
-                {activeStep === 2 && (
-                  <StepThreeScene reducedMotion={reducedMotion} />
-                )}
-                {activeStep === 3 && (
-                  <StepFourScene reducedMotion={reducedMotion} />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          <div className="lg:col-span-7">
+            <div className="flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[20px] border border-black/[0.08] bg-white p-5 shadow-[0_6px_24px_rgba(0,0,0,0.04)] sm:p-6">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={STEPS[activeStep].id}
+                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: EASE }}
+                  className="flex flex-1 flex-col justify-between"
+                >
+                  {activeStep === 0 && (
+                    <StepOneScene reducedMotion={reducedMotion} />
+                  )}
+                  {activeStep === 1 && <StepTwoScene />}
+                  {activeStep === 2 && (
+                    <StepThreeScene reducedMotion={reducedMotion} />
+                  )}
+                  {activeStep === 3 && (
+                    <StepFourScene reducedMotion={reducedMotion} />
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-          <div className="mt-6 flex items-center justify-center gap-2">
-            {STEPS.map((step, i) => (
-              <button
-                key={step.id}
-                type="button"
-                onClick={() => handleStepClick(i)}
-                aria-label={`Go to step ${i + 1}`}
-                className="group/bar relative h-[3px] w-12 cursor-pointer overflow-hidden rounded-full bg-black/[0.12] transition-colors hover:bg-black/25"
-              >
-                <span
-                  className={`block h-full rounded-full transition-all duration-300 ${
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {STEPS.map((step, i) => (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => handleStepClick(i)}
+                  aria-label={`Go to step ${i + 1}`}
+                  className={`h-[3px] rounded-full transition-all duration-300 ${
                     i === activeStep
-                      ? "w-full bg-black"
-                      : i < activeStep
-                        ? "w-full bg-black/35"
-                        : "w-0 bg-black"
+                      ? "w-8 bg-black"
+                      : "w-4 bg-black/[0.12] hover:bg-black/30"
                   }`}
                 />
-              </button>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </Section>
+
+      <HorizontalDivider theme="light" className="absolute bottom-0" />
+    </section>
   );
 }

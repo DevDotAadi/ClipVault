@@ -6,100 +6,26 @@ import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 
 export default function ClosingCta() {
-  const ticks = Array.from({ length: 72 });
-
   return (
     <section
       data-theme="dark"
       aria-labelledby="closing-cta-heading"
       className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden bg-[var(--color-black)] py-[clamp(80px,10vw,136px)]"
     >
-      <VerticalGuides theme="dark" />
-
-      {/* Soft low accent glow at bottom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[260px]"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 100% at 50% 100%, rgba(255, 90, 31, 0.14), transparent 70%)",
-        }}
-      />
-
-      {/* Faint vault-dial SVG behind text */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        style={{
-          opacity: 0.34,
-          WebkitMaskImage:
-            "radial-gradient(circle at center, black 35%, transparent 72%)",
-          maskImage:
-            "radial-gradient(circle at center, black 35%, transparent 72%)",
-        }}
-      >
-        <svg
-          viewBox="0 0 600 600"
-          className="h-[540px] w-[540px] max-w-[92vw] max-h-[92vw]"
-          fill="none"
-        >
-          {/* Outer ring with 72 tick marks + 1 accent marker, rotating clockwise */}
-          <g className="origin-center animate-spin-slow">
-            <circle
-              cx="300"
-              cy="300"
-              r="260"
-              stroke="rgba(255,255,255,0.16)"
-              strokeWidth="1"
+      {/* Background image */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <div className="mx-auto h-full w-full max-w-[1240px] px-2 sm:px-4">
+          <div className="relative h-full w-full overflow-hidden">
+            <img
+              src="/horizon.webp"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            {ticks.map((_, i) => {
-              const angle = (i * 360) / 72;
-              const isMajor = i % 6 === 0;
-              return (
-                <line
-                  key={i}
-                  x1="300"
-                  y1={isMajor ? "32" : "36"}
-                  x2="300"
-                  y2="46"
-                  stroke={
-                    i === 0
-                      ? "#FF5A1F"
-                      : isMajor
-                        ? "rgba(255,255,255,0.45)"
-                        : "rgba(255,255,255,0.2)"
-                  }
-                  strokeWidth={i === 0 ? "2.5" : "1"}
-                  transform={`rotate(${angle} 300 300)`}
-                />
-              );
-            })}
-            <circle cx="300" cy="40" r="4" fill="#FF5A1F" />
-          </g>
-
-          {/* Dashed middle ring */}
-          <circle
-            cx="300"
-            cy="300"
-            r="205"
-            stroke="rgba(255,255,255,0.18)"
-            strokeWidth="1"
-            strokeDasharray="6 8"
-          />
-
-          {/* Solid inner ring, rotating counter-clockwise */}
-          <g className="origin-center animate-spin-reverse-slow">
-            <circle
-              cx="300"
-              cy="300"
-              r="148"
-              stroke="rgba(255,255,255,0.14)"
-              strokeWidth="1"
-            />
-            <circle cx="300" cy="152" r="2.5" fill="rgba(255,255,255,0.4)" />
-          </g>
-        </svg>
+          </div>
+        </div>
       </div>
+
+      <VerticalGuides theme="dark" />
 
       <div className={`relative z-10 ${CONTAINER_CLASS} text-center`}>
         <Reveal>

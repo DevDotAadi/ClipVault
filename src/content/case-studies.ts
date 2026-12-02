@@ -83,27 +83,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     breakdownHref: "#book-call",
   },
   {
-    id: "humane-ai-pin",
-    company: "Humane AI Pin",
-    companyIcon: "/case-studies/logos/humane.png",
-    date: "Nov 2023",
-    headline: "Cinematic hardware reveal that sparked a cycle-defining debate.",
-    playbookTag: "Cinematic narrative launch",
-    resultMetric:
-      "557K official YouTube views + massive quote-tweet and reaction-clip velocity on X",
-    ourPlaybook:
-      "Our playbook: engineer high-contrast visual hooks that trigger quote-tweets, stitches, and organic debate",
-    mediaUrl: "https://i.ytimg.com/vi/9lNIwOOMVHk/maxresdefault.jpg",
-    fallbackMediaUrl: "https://i.ytimg.com/vi/9lNIwOOMVHk/hqdefault.jpg",
-    videoUrl: "/case-studies/humane.mp4?v=2",
-    platform: "youtube",
-    founderName: "Imran Chaudhri & Bethany Bongiorno",
-    founderRole: "Co-founders, Humane",
-    founderAvatar: "/case-studies/avatars/imran-chaudhri.png",
-    launchUrl: "https://www.youtube.com/watch?v=9lNIwOOMVHk",
-    breakdownHref: "#book-call",
-  },
-  {
     id: "devin",
     company: "Devin",
     companyIcon: "/case-studies/logos/devin.png",
